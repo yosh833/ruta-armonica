@@ -1,0 +1,989 @@
+/* ==========================================================================
+   Ruta Armónica · Widgets interactivos
+   Piano, explorador de escalas, constructor de acordes, intervalos,
+   progresiones funcionales, círculo de quintas, entrenamiento auditivo,
+   laboratorio de especies (1:1), matriz dodecafónica y calculadora de conjuntos.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const T = window.Theory, S = window.Sound;
+  const esc = T.esc, mod = T.mod;
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const PIANO_W = 34, PIANO_H = 168, BLACK_W = 22, BLACK_H = 104;
+  const WHITE_PCS = [0, 2, 4, 5, 7, 9, 11];
+  const FLAT_KEYS = { 1: 1, 3: 1, 5: 1, 8: 1, 10: 1 };
+
+  function pcOptions(selected) {
+    const names = ["Do", "Do♯ / Re♭", "Re", "Mi♭", "Mi", "Fa", "Fa♯ / Sol♭", "Sol", "La♭", "La", "Si♭", "Si"];
+    return names.map((n, i) => `<option value="${i}" ${i === selected ? "selected" : ""}>${n}</option>`).join("");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Teclado de piano reutilizable                                      */
+  /* ------------------------------------------------------------------ */
+  function buildPiano(container, opts) {
+    opts = opts || {};
+    const startOct = opts.startOct || 4, octaves = opts.octaves || 3;
+    const whiteCount = octaves * 7;
+    const avail = Math.max(260, container.clientWidth || 700);
+    const kw = Math.max(20, Math.min(PIANO_W, Math.floor(avail / whiteCount)));
+    const bw = Math.round(kw * 0.64), bh = 104;
+    const totalW = whiteCount * kw;
+    const wrap = document.createElement("div");
+    wrap.className = "piano-wrap";
+    const piano = document.createElement("div");
+    piano.className = "piano";
+    piano.style.width = totalW + "px";
+    let wIdx = 0;
+    const blackAfter = { 0: 1, 1: 3, 3: 6, 4: 8, 5: 10 }; // índice de blanca dentro de la octava → pc negro
+    for (let o = 0; o < octaves; o++) {
+      const oct = startOct + o;
+      for (let w = 0; w < 7; w++) {
+        const pc = WHITE_PCS[w];
+        const midi = 12 * (oct + 1) + pc;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "pkey white"; b.dataset.pc = pc; b.dataset.midi = midi;
+        b.style.left = (wIdx * kw) + "px"; b.style.width = kw + "px";
+        b.setAttribute("aria-label", T.prettyPc(pc) + " " + oct);
+        b.title = T.prettyPc(pc) + oct;
+        b.innerHTML = `<span class="pk-label">${pc === 0 ? "Do" + oct : (kw >= 27 ? T.prettyPc(pc) : "")}</span>`;
+        b.addEventListener("click", () => { S.playMidi(midi, { dur: 1.1 }); if (opts.onKey) opts.onKey(midi, pc); });
+        piano.appendChild(b);
+        if (blackAfter[w] !== undefined) {
+          const bpc = blackAfter[w];
+          const bm = 12 * (oct + 1) + bpc;
+          const bb = document.createElement("button");
+          bb.type = "button"; bb.className = "pkey black"; bb.dataset.pc = bpc; bb.dataset.midi = bm;
+          bb.style.left = ((wIdx + 1) * kw - bw / 2) + "px"; bb.style.width = bw + "px"; bb.style.height = bh + "px";
+          bb.title = T.prettyPc(bpc) + oct;
+          bb.setAttribute("aria-label", T.prettyPc(bpc) + " " + oct);
+          bb.innerHTML = `<span class="pk-label">${bw >= 20 ? T.prettyPc(bpc) : ""}</span>`;
+          bb.addEventListener("click", () => { S.playMidi(bm, { dur: 1.1 }); if (opts.onKey) opts.onKey(bm, bpc); });
+          piano.appendChild(bb);
+        }
+        wIdx++;
+      }
+    }
+    wrap.appendChild(piano);
+    container.appendChild(wrap);
+    return {
+      el: wrap,
+      setPcs(pcs, rootPc) {
+        $$(".pkey", piano).forEach(k => {
+          const pc = +k.dataset.pc;
+          k.classList.toggle("on", pcs.indexOf(pc) !== -1);
+          k.classList.toggle("root", rootPc !== undefined && pc === rootPc);
+        });
+      },
+      clear() { $$(".pkey", piano).forEach(k => k.classList.remove("on", "root")); }
+    };
+  }
+
+  function miniStaff(spec) {
+    const d = document.createElement("div");
+    d.className = "w-staff-mini";
+    try { d.appendChild(window.Staff.render(spec)); } catch (e) { console.warn(e); }
+    return d;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  1. Explorador de escalas y colecciones                             */
+  /* ------------------------------------------------------------------ */
+  function explorador(el, props) {
+    props = props || {};
+    const state = { root: props.root || 0, kind: props.kind || (props.chord ? "chord:" + props.chord : "scale:" + (props.scale || "mayor")) };
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field">Tónica<select data-x="root">${pcOptions(state.root)}</select></label>
+        <label class="w-field">Escala o acorde<select data-x="kind">
+          <optgroup label="Escalas y modos">${Object.keys(T.SCALES).map(k => `<option value="scale:${k}">${T.SCALES[k].name}</option>`).join("")}</optgroup>
+          <optgroup label="Acordes">${Object.keys(T.CHORDS).map(k => `<option value="chord:${k}">${T.CHORDS[k].name}</option>`).join("")}</optgroup>
+        </select></label>
+      </div>
+      <div class="w-panel" style="margin-bottom:14px;padding:10px 12px 4px"><div data-x="piano"></div></div>
+      <div class="w-split">
+        <div class="w-panel"><h5>En la partitura</h5><div data-x="staff"></div></div>
+        <div class="w-result" data-x="out" style="margin-top:0"></div>
+      </div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm primary" data-x="play">▶ Escuchar</button>
+        <button class="btn sm soft" data-x="play2">▶ Descendente / Arpegio</button>
+      </div>`;
+    const selRoot = $('[data-x="root"]', el), selKind = $('[data-x="kind"]', el);
+    selRoot.value = state.root; selKind.value = state.kind;
+    const piano = buildPiano($('[data-x="piano"]', el), { octaves: 3 });
+    let current = null;
+    function update() {
+      state.root = +selRoot.value; state.kind = selKind.value;
+      const [type, key] = state.kind.split(":");
+      const flats = !!FLAT_KEYS[state.root];
+      let midis, pcs, rootPc = state.root, info = "", staffSpec;
+      if (type === "scale") {
+        const sc = T.SCALES[key];
+        const steps = sc.steps, n = steps.length;
+        midis = steps.map((s, i) => 60 + state.root + s);
+        pcs = midis.map(m => mod(m, 12));
+        const names = steps.map(s => T.prettyPc((state.root + s) % 12, flats));
+        info = `<div class="notesline">${names.join(" · ")}${n < 12 ? " · (octava)" : ""}</div><div>${sc.info}</div><div class="w-hint">${n} sonidos · ${n > 1 ? "estructura en semitonos desde la tónica: " + steps.join(" – ") : ""}</div>`;
+        staffSpec = { clef: "treble", events: midis.map((m, i) => ({ n: [T.midiToPitch(m, flats)], s: sc.degrees[i] || "" })) };
+        current = { play: midis, play2: midis.slice().reverse() };
+      } else {
+        const ch = T.CHORDS[key];
+        midis = T.chordMidis(state.root, key, 0, 4);
+        pcs = midis.map(m => mod(m, 12));
+        const names = midis.map(m => T.prettyPc(mod(m, 12), flats));
+        info = `<div class="notesline">${names.join(" · ")}</div><div><strong>${T.chordName(state.root, key, flats)}</strong> — ${ch.name}. ${ch.info || ""}</div><div class="w-hint">Estructura en semitonos desde la fundamental: ${ch.iv.join(" – ")} (${ch.iv.length} sonidos${ch.iv.some(x => x > 11) ? ", con extensión" : ""}).</div>`;
+        staffSpec = { clef: "treble", events: [{ n: midis.map(m => T.midiToPitch(m, flats)), l: T.chordName(state.root, key, flats) }] };
+        current = { play: midis, play2: midis.slice().sort((a, b) => a - b) };
+      }
+      piano.setPcs(pcs, rootPc);
+      const st = $('[data-x="staff"]', el); st.innerHTML = ""; st.appendChild(miniStaff(staffSpec));
+      $('[data-x="out"]', el).innerHTML = info;
+    }
+    selRoot.addEventListener("change", update); selKind.addEventListener("change", update);
+    $('[data-x="play"]', el).addEventListener("click", () => { if (!current) return; if (state.kind.startsWith("scale")) S.seq(current.play, { step: 0.26, dur: 0.8 }); else S.chord(current.play, { dur: 1.8 }); });
+    $('[data-x="play2"]', el).addEventListener("click", () => {
+      if (!current) return;
+      if (state.kind.startsWith("scale")) S.seq(current.play2.concat([current.play[0]]), { step: 0.24, dur: 0.75 });
+      else S.seq(current.play, { step: 0.2, dur: 1.0 });
+    });
+    update();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  2. Constructor de acordes (con inversiones)                        */
+  /* ------------------------------------------------------------------ */
+  function constructor(el, props) {
+    props = props || {};
+    const state = { root: props.root || 0, quality: props.quality || "maj", inv: props.inversion || 0 };
+    const invNames = ["Estado fundamental", "1.ª inversión", "2.ª inversión", "3.ª inversión"];
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field">Fundamental<select data-x="root">${pcOptions(state.root)}</select></label>
+        <label class="w-field">Tipo de acorde<select data-x="quality">${Object.keys(T.CHORDS).map(k => `<option value="${k}">${T.CHORDS[k].name}</option>`).join("")}</select></label>
+        <label class="w-field">Estado<select data-x="inv">${invNames.map((n, i) => `<option value="${i}">${n}</option>`).join("")}</select></label>
+      </div>
+      <div class="w-panel" style="margin-bottom:14px;padding:10px 12px 4px"><div data-x="piano"></div></div>
+      <div class="w-split">
+        <div class="w-panel"><h5>Disposición en el pentagrama</h5><div data-x="staff"></div></div>
+        <div class="w-result" data-x="out" style="margin-top:0"></div>
+      </div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm primary" data-x="play">▶ Escuchar acorde</button>
+        <button class="btn sm soft" data-x="arp">▶ Arpegio</button>
+        <button class="btn sm ghost" data-x="up">Subir una octava</button>
+      </div>
+      <div class="w-hint">Consejo: prueba a cambiar el estado del acorde y observa cómo cambia la nota más grave (el bajo) sin cambiar la función del acorde.</div>`;
+    const selRoot = $('[data-x="root"]', el), selQ = $('[data-x="quality"]', el), selInv = $('[data-x="inv"]', el);
+    selRoot.value = state.root; selQ.value = state.quality; selInv.value = state.inv;
+    const piano = buildPiano($('[data-x="piano"]', el), { octaves: 3 });
+    let octave = 4, currentMidis = [];
+    function update() {
+      state.root = +selRoot.value; state.quality = selQ.value; state.inv = +selInv.value;
+      const ch = T.CHORDS[state.quality];
+      const maxInv = ch.iv.length - 1;
+      if (state.inv > maxInv) { state.inv = maxInv; selInv.value = maxInv; }
+      $$("option", selInv).forEach((o, i) => { o.disabled = i > maxInv; });
+      const flats = !!FLAT_KEYS[state.root] || ["dom7", "min7", "hdim7", "dim7", "aug7", "dom9b", "minMaj7"].includes(state.quality);
+      currentMidis = T.chordMidis(state.root, state.quality, state.inv, octave);
+      const pcs = currentMidis.map(m => mod(m, 12));
+      const names = currentMidis.map(m => T.prettyPc(mod(m, 12), flats));
+      const bass = T.prettyPc(mod(currentMidis[0], 12), flats);
+      const invTxt = state.inv === 0 ? "la fundamental está en el bajo" : state.inv === 1 ? "la tercera está en el bajo (cifrado 6 o 6/3)" : state.inv === 2 ? "la quinta está en el bajo (cifrado 6/4)" : "la séptima está en el bajo (cifrado 2 o 4/2)";
+      const fnMap = { maj: "T (si es tónica) / D (si es dominante) / S", min: "t / s / SII…", dim: "sII / DVII", aug: "DIII en menor", dom7: "D7", maj7: "T7 / S7…", min7: "SII7…", hdim7: "D/9 (sin fundamental)", dim7: "D/9♭ (sin fundamental)", add6: "T6 / S6…" };
+      $('[data-x="out"]', el).innerHTML = `<div class="notesline">${names.join(" · ")}</div><div><strong>${T.chordName(state.root, state.quality, flats)}${state.inv && state.inv !== 0 ? " / " + bass : ""}</strong> — ${ch.name}. En esta disposición, ${invTxt}.</div><div class="w-hint">Intervalos desde la fundamental: ${ch.iv.join(" – ")} semitonos. ${fnMap[state.quality] ? "Uso funcional habitual: " + fnMap[state.quality] + "." : ""}</div>`;
+      piano.setPcs(pcs, state.root);
+      const st = $('[data-x="staff"]', el); st.innerHTML = "";
+      st.appendChild(miniStaff({ clef: "treble", events: [{ n: currentMidis.map(m => T.midiToPitch(m, flats)), l: T.chordName(state.root, state.quality, flats), s: invNames[state.inv].split(" ")[0] }] }));
+    }
+    selRoot.addEventListener("change", update); selQ.addEventListener("change", () => { state.inv = 0; selInv.value = 0; update(); }); selInv.addEventListener("change", update);
+    $('[data-x="play"]', el).addEventListener("click", () => S.chord(currentMidis, { dur: 2.0 }));
+    $('[data-x="arp"]', el).addEventListener("click", () => S.seq(currentMidis, { step: 0.22, dur: 1.2 }));
+    $('[data-x="up"]', el).addEventListener("click", () => { octave = octave === 4 ? 5 : 4; update(); });
+    update();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  3. Explorador de intervalos                                        */
+  /* ------------------------------------------------------------------ */
+  function spellAbove(baseNote, ivKey) {
+    const base = T.parsePitch(baseNote);
+    const info = T.INTERVALS[ivKey];
+    const m = /^(\d+)(.+)$/.exec(ivKey);
+    const num = +m[1], qual = m[2];
+    const simpleNum = ((num - 1) % 7) + 1;
+    const octs = Math.floor((num - 1) / 7);
+    const li = T.LETTERS.indexOf(base.letter);
+    const targetIdx = li + (simpleNum - 1);
+    const letter = T.LETTERS[targetIdx % 7];
+    const oct = base.oct + octs + Math.floor(targetIdx / 7);
+    const targetMidi = base.midi + info.semis;
+    const natMidi = 12 * (oct + 1) + T.NAT[letter];
+    const alt = targetMidi - natMidi;
+    const acc = alt > 0 ? "#".repeat(alt) : alt < 0 ? "b".repeat(-alt) : "";
+    return { pitch: letter + acc + oct, midi: targetMidi };
+  }
+
+  function intervalos(el, props) {
+    props = props || {};
+    const bases = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
+    const baseNames = { C4: "Do4", D4: "Re4", E4: "Mi4", F4: "Fa4", G4: "Sol4", A4: "La4", B4: "Si4" };
+    const keys = Object.keys(T.INTERVALS);
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field">Nota de partida<select data-x="base">${bases.map(b => `<option value="${b}">${baseNames[b]}</option>`).join("")}</select></label>
+        <label class="w-field">Intervalo<select data-x="iv">${keys.map(k => `<option value="${k}">${T.INTERVALS[k].short} — ${T.INTERVALS[k].name}</option>`).join("")}</select></label>
+      </div>
+      <div class="int-notes" data-x="notes"></div>
+      <div class="int-facts" data-x="facts"></div>
+      <div class="w-panel" style="margin-top:10px"><h5>En el pentagrama</h5><div data-x="staff"></div></div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm primary" data-x="p1">▶ Melódico ascendente</button>
+        <button class="btn sm soft" data-x="p2">▶ Armónico (a la vez)</button>
+        <button class="btn sm ghost" data-x="p3">▶ Melódico descendente</button>
+      </div>`;
+    const selBase = $('[data-x="base"]', el), selIv = $('[data-x="iv"]', el);
+    selBase.value = props.base || "C4"; selIv.value = props.interval || "3M";
+    let cur = null;
+    function update() {
+      const base = selBase.value, key = selIv.value;
+      const target = spellAbove(base, key);
+      const b = T.parsePitch(base), t = T.parsePitch(target.pitch);
+      const iv = T.intervalBetween(base, target.pitch);
+      const semis = iv.semis;
+      const simpleSemis = ((semis - 1) % 12) + 1;
+      let cons = "Disonancia";
+      if ([0, 7].includes(simpleSemis % 12) || simpleSemis === 12 || semis === 0) cons = "Consonancia perfecta";
+      else if ([3, 4, 8, 9].includes(simpleSemis)) cons = "Consonancia imperfecta";
+      const invInfo = T.INTERVALS[iv.inversion.split(" ")[0]] || { name: iv.inversion };
+      cur = { low: Math.min(b.midi, t.midi), high: Math.max(b.midi, t.midi), parent: base };
+      $('[data-x="notes"]', el).innerHTML = `<span class="inote">${T.pretty(base)}</span><span class="iplus">+ ${iv.label} →</span><span class="inote">${T.pretty(target.pitch)}</span>`;
+      const invSimpleNum = 9 - iv.simpleNum;
+      const invQual = ({ P: "P", M: "m", m: "M", A: "d", d: "A" })[iv.qual[0]] || "P";
+      const qWord = { P: "justa", M: "mayor", m: "menor", A: "aumentada", d: "disminuida" };
+      $('[data-x="facts"]', el).innerHTML = `
+        <div class="int-fact"><b>Semitonos</b><span>${semis}</span></div>
+        <div class="int-fact"><b>Inversión</b><span>${iv.simpleNum}ª ${qWord[iv.qual[0]]} ⇄ ${invSimpleNum}ª ${qWord[invQual]}</span></div>
+        <div class="int-fact"><b>Carácter</b><span>${cons}</span></div>
+        <div class="int-fact"><b>Tritono</b><span>${semis % 12 === 6 ? "Sí (6 semitonos)" : "No"}</span></div>`;
+      const st = $('[data-x="staff"]', el); st.innerHTML = "";
+      st.appendChild(miniStaff({ clef: "treble", key: 0, events: [{ n: [base], l: T.pretty(base) }, { n: [target.pitch], l: T.pretty(target.pitch), s: iv.label }] }));
+    }
+    selBase.addEventListener("change", update); selIv.addEventListener("change", update);
+    $('[data-x="p1"]', el).addEventListener("click", () => S.seq([cur.low, cur.high], { step: 0.42, dur: 1.4 }));
+    $('[data-x="p3"]', el).addEventListener("click", () => S.seq([cur.high, cur.low], { step: 0.42, dur: 1.4 }));
+    $('[data-x="p2"]', el).addEventListener("click", () => S.chord([cur.low, cur.high], { dur: 2.0 }));
+    update();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  4. Progresiones funcionales                                        */
+  /* ------------------------------------------------------------------ */
+  const PROGS = {
+    major: [
+      { id: "basica", name: "Cadencia básica (T – S – D – T)", desc: "El esquema funcional mínimo: tónica, subdominante, dominante y retorno a la tónica.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "semi", name: "Semicadencia (T – S – D)", desc: "La frase queda suspendida en la dominante, con sensación de pregunta o pausa abierta.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 7, q: "maj", fn: "D" }] },
+      { id: "gran", name: "Gran cadencia perfecta (T – S – T64 – D7 – T)", desc: "La cadencia conclusiva por excelencia. El 6/4 cadencial (T64) retrasa la dominante; luego D7 resuelve en T.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 0, q: "maj", inv: 2, fn: "T 6/4" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "plagal", name: "Cadencia plagal (T – S – T)", desc: "El enlace S–T, de carácter suave y solemne; por eso se le llama también eclesiástica.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "rota", name: "Cadencia rota (T – S – D7 – TVI)", desc: "La dominante engaña: en lugar de resolver en la tónica desciende a la tríada de VI, sustituto de tónica.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 7, q: "dom7", fn: "D7" }, { root: 9, q: "min", fn: "TVI" }] },
+      { id: "sii", name: "Substituto de subdominante (T – SII – D7 – T)", desc: "El II grado (SII) reemplaza al IV: comparte dos notas con la subdominante y conduce naturalmente a la dominante.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 2, q: "min", fn: "SII" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "sec", name: "Dominante secundaria (T – (D7)D – D7 – T)", desc: "El D7 del V (V7/V) convierte momentáneamente a la dominante en tónica secundaria: es una desviación modulativa.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 2, q: "dom7", fn: "(D7)D" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "nap", name: "Sexta napolitana (T – sII♭ – D – T)", desc: "La subdominante menor sobre el II rebajado (sII♭), en primera inversión, baja al bajo hacia la dominante.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 1, q: "maj", inv: 1, fn: "sII♭" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "maj", fn: "T" }] },
+      { id: "quintas", name: "Círculo de quintas (T – S – DVII – DIII – TVI – SII – D – T)", desc: "Cadena de acordes por relación de quinta: cada fundamental desciende una quinta (o asciende una cuarta) hacia la siguiente.", steps: [{ root: 0, q: "maj", fn: "T" }, { root: 5, q: "maj", fn: "S" }, { root: 11, q: "dim", fn: "DVII" }, { root: 4, q: "min", fn: "DIII" }, { root: 9, q: "min", fn: "TVI" }, { root: 2, q: "min", fn: "SII" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "maj", fn: "T" }] }
+    ],
+    minor: [
+      { id: "basica", name: "Cadencia básica en menor (t – s – D – t)", desc: "En modo menor la tónica y la subdominante son menores; la dominante es mayor gracias a la sensible de la escala armónica.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 5, q: "min", fn: "s" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "min", fn: "t" }] },
+      { id: "gran", name: "Gran cadencia en menor (t – s – t64 – D7 – t)", desc: "El mismo arco cadencial que en mayor, con las funciones menores y la dominante mayor con séptima.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 5, q: "min", fn: "s" }, { root: 0, q: "min", inv: 2, fn: "t 6/4" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "min", fn: "t" }] },
+      { id: "sii", name: "Subdominante menor sobre II (t – sII – D7 – t)", desc: "En la escala armónica el II grado es una tríada disminuida (sII); suele usarse en primera inversión con la tercera duplicada.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 2, q: "dim", inv: 1, fn: "sII" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "min", fn: "t" }] },
+      { id: "dorica", name: "Giro dórico (t – SII – D – t)", desc: "Con la escala menor dórica, el II grado es menor (SII) y su sexta dórica asciende a la sensible de la dominante.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 2, q: "min", fn: "SII" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "min", fn: "t" }] },
+      { id: "rota", name: "Cadencia rota en menor (t – s – D – tVI)", desc: "La dominante resuelve en el VI grado, que en menor es un acorde mayor (tVI): la tónica queda sustituida.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 5, q: "min", fn: "s" }, { root: 7, q: "maj", fn: "D" }, { root: 8, q: "maj", fn: "tVI" }] },
+      { id: "andaluza", name: "Cadencia andaluza (t – dVII – tVI – D)", desc: "Descenso de bajo por grados conjuntos: i – VII – VI – V. El acorde de VII es aquí dominante menor (dVII) y se encadena con s (d–s–D).", steps: [{ root: 0, q: "min", fn: "t" }, { root: 10, q: "maj", fn: "dVII" }, { root: 8, q: "maj", fn: "tVI" }, { root: 7, q: "maj", fn: "D" }] },
+      { id: "sec", name: "Dominante secundaria (t – (D7)D – D7 – t)", desc: "El D7 del V desvía la atención hacia la dominante antes de la cadencia final.", steps: [{ root: 0, q: "min", fn: "t" }, { root: 2, q: "dom7", fn: "(D7)D" }, { root: 7, q: "dom7", fn: "D7" }, { root: 0, q: "min", fn: "t" }] },
+      { id: "nap", name: "Napolitano en menor (t – sII♭ – D – t)", desc: "El napolitano es idéntico en mayor y en menor: acorde mayor sobre el II grado rebajado (sII♭).", steps: [{ root: 0, q: "min", fn: "t" }, { root: 1, q: "maj", inv: 1, fn: "sII♭" }, { root: 7, q: "maj", fn: "D" }, { root: 0, q: "min", fn: "t" }] }
+    ]
+  };
+
+  function progresiones(el, props) {
+    props = props || {};
+    const state = { key: props.key !== undefined ? props.key : 0, mode: props.mode || "major", prog: props.prog || "basica" };
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field">Tonalidad<select data-x="key">${pcOptions(state.key)}</select></label>
+        <label class="w-field">Modo<select data-x="mode"><option value="major">Mayor</option><option value="minor">Menor</option></select></label>
+        <label class="w-field" style="flex:1;min-width:220px">Progresión<select data-x="prog"></select></label>
+      </div>
+      <div data-x="desc" class="w-hint" style="font-size:0.9rem;margin:4px 0 6px"></div>
+      <div class="prog-steps" data-x="steps"></div>
+      <div class="w-panel"><h5>Realización (acordes en bloque)</h5><div data-x="staff"></div></div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm primary" data-x="play">▶ Escuchar progresión</button>
+        <span class="w-hint" data-x="names"></span>
+      </div>`;
+    const selKey = $('[data-x="key"]', el), selMode = $('[data-x="mode"]', el), selProg = $('[data-x="prog"]', el);
+    selKey.value = state.key; selMode.value = state.mode;
+    let timers = [], cur = null;
+    function fillProgs() {
+      const list = PROGS[state.mode];
+      selProg.innerHTML = list.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      if (!list.some(p => p.id === state.prog)) state.prog = list[0].id;
+      selProg.value = state.prog;
+    }
+    function update() {
+      state.key = +selKey.value; state.mode = selMode.value; state.prog = selProg.value;
+      const preset = PROGS[state.mode].find(p => p.id === state.prog) || PROGS[state.mode][0];
+      const flats = !!FLAT_KEYS[state.key];
+      const chords = preset.steps.map(st => {
+        const rootPc = mod(state.key + st.root, 12);
+        const midis = T.chordMidis(rootPc, st.q, st.inv || 0, 3);
+        return { midis, rootPc, q: st.q, fn: st.fn, inv: st.inv || 0 };
+      });
+      cur = chords;
+      $('[data-x="desc"]', el).textContent = preset.desc;
+      $('[data-x="steps"]', el).innerHTML = preset.steps.map((st, i) => {
+        const rootPc = mod(state.key + st.root, 12);
+        return `<div class="prog-step" data-step="${i}"><span class="ps-fn">${st.fn}</span><span class="ps-chord">${T.chordName(rootPc, st.q, flats)}${st.inv ? " / " + T.prettyPc(mod(rootPc + T.CHORDS[st.q].iv[st.inv], 12), flats) : ""}</span></div>`;
+      }).join("");
+      const events = chords.map(c => ({ n: c.midis.map(m => T.midiToPitch(m, flats)), l: c.fn, s: T.chordName(c.rootPc, c.q, flats) + (c.inv ? "/" + T.prettyPc(mod(c.rootPc + T.CHORDS[c.q].iv[c.inv], 12), flats) : "") }));
+      const st = $('[data-x="staff"]', el); st.innerHTML = ""; st.appendChild(miniStaff({ clef: "bass", events }));
+      $('[data-x="names"]', el).innerHTML = "Funciones: " + preset.steps.map(s => `<span class="fn">${s.fn}</span>`).join(" → ");
+    }
+    selKey.addEventListener("change", update);
+    selMode.addEventListener("change", () => { state.mode = selMode.value; fillProgs(); update(); });
+    selProg.addEventListener("change", update);
+    $('[data-x="play"]', el).addEventListener("click", () => {
+      if (!cur) return;
+      timers.forEach(clearTimeout); timers = [];
+      const each = 1.3;
+      S.progression(cur.map(c => c.midis), { each });
+      const stepEls = $$(".prog-step", el);
+      stepEls.forEach((s, i) => {
+        timers.push(setTimeout(() => { stepEls.forEach(x => x.classList.remove("active")); s.classList.add("active"); }, i * each * 1000 + 30));
+        timers.push(setTimeout(() => s.classList.remove("active"), (i + 1) * each * 1000));
+      });
+    });
+    fillProgs(); update();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  5. Círculo de quintas                                              */
+  /* ------------------------------------------------------------------ */
+  const CIRCLE = [
+    { maj: "Do", rel: "La", sharp: 0, pc: 0, minorPc: 9 },
+    { maj: "Sol", rel: "Mi", sharp: 1, pc: 7, minorPc: 4 },
+    { maj: "Re", rel: "Si", sharp: 2, pc: 2, minorPc: 11 },
+    { maj: "La", rel: "Fa♯", sharp: 3, pc: 9, minorPc: 6 },
+    { maj: "Mi", rel: "Do♯", sharp: 4, pc: 4, minorPc: 1 },
+    { maj: "Si", rel: "Sol♯", sharp: 5, pc: 11, minorPc: 8 },
+    { maj: "Fa♯", rel: "Re♯", sharp: 6, pc: 6, minorPc: 3 },
+    { maj: "Re♭", rel: "Si♭", sharp: -5, pc: 1, minorPc: 10 },
+    { maj: "La♭", rel: "Fa", sharp: -4, pc: 8, minorPc: 5 },
+    { maj: "Mi♭", rel: "Do", sharp: -3, pc: 3, minorPc: 0 },
+    { maj: "Si♭", rel: "Sol", sharp: -2, pc: 10, minorPc: 7 },
+    { maj: "Fa", rel: "Re", sharp: -1, pc: 5, minorPc: 2 }
+  ];
+  const SHARP_NAMES = ["Fa♯", "Do♯", "Sol♯", "Re♯", "La♯", "Mi♯", "Si♯"];
+  const FLAT_NAMES = ["Si♭", "Mi♭", "La♭", "Re♭", "Sol♭", "Do♭", "Fa♭"];
+  const MAJOR_FNS = ["T", "SII", "DIII", "S", "D", "TVI", "DVII"];
+  const MAJOR_ROMAN = ["I", "ii", "iii", "IV", "V", "vi", "vii°"];
+
+  function polar(cx, cy, r, deg) { const a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+  function wedge(cx, cy, r1, r2, a0, a1) {
+    const [x1, y1] = polar(cx, cy, r2, a0), [x2, y2] = polar(cx, cy, r2, a1), [x3, y3] = polar(cx, cy, r1, a1), [x4, y4] = polar(cx, cy, r1, a0);
+    const large = a1 - a0 > 180 ? 1 : 0;
+    return `M${x1} ${y1} A${r2} ${r2} 0 ${large} 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 ${large} 0 ${x4} ${y4} Z`;
+  }
+
+  function circulo(el, props) {
+    props = props || {};
+    const state = { idx: props.index || 0 };
+    el.innerHTML = `
+      <div class="circle-wrap">
+        <div class="circle-svg-wrap" data-x="svg"></div>
+        <div class="circle-info" data-x="info"></div>
+      </div>
+      <div class="w-hint" style="margin-top:10px">A la derecha de cada punto cardinal (en sentido horario) cada tónica sube una quinta justa. Las tonalidades vecinas comparten casi todo su material: son las más cercanas para modular o desviarse.</div>`;
+    function draw() {
+      const cx = 170, cy = 170, R = 162, r1 = 84, r2 = 126;
+      const colors = ["#8c2f2f", "#b8893b", "#2f6f6b", "#2f5a8a", "#5b4a8a", "#7a3f6d"];
+      let svg = `<svg viewBox="0 0 340 340" role="img" aria-label="Círculo de quintas">`;
+      svg += `<circle cx="170" cy="170" r="${r1}" fill="var(--surface-2)" stroke="var(--line)"/>`;
+      CIRCLE.forEach((c, i) => {
+        const a0 = i * 30, a1 = a0 + 30;
+        const selected = i === state.idx;
+        const fill = selected ? "var(--accent)" : (i % 2 ? "color-mix(in srgb, var(--surface-2) 70%, var(--line))" : "var(--surface)");
+        svg += `<path class="circle-seg" data-i="${i}" d="${wedge(cx, cy, r1, R, a0, a1)}" fill="${fill}" stroke="var(--line)" stroke-width="1"/>`;
+        const [tx, ty] = polar(cx, cy, (r1 + R) / 2, a0 + 15);
+        svg += `<text x="${tx}" y="${ty + 5}" text-anchor="middle" font-family="var(--serif)" font-weight="700" font-size="16" fill="${selected ? "var(--surface)" : "var(--ink)"}" pointer-events="none">${c.maj}</text>`;
+        const [mx, my] = polar(cx, cy, r1 - 21, a0 + 15);
+        svg += `<text x="${mx}" y="${my + 4}" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="600" fill="var(--muted)" pointer-events="none">${c.rel}</text>`;
+      });
+      svg += `<text x="170" y="167" text-anchor="middle" font-family="var(--serif)" font-size="27" font-weight="700" fill="var(--accent)">${CIRCLE[state.idx].maj}</text>`;
+      svg += `<text x="170" y="187" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="13.5" fill="var(--ink-2)">${CIRCLE[state.idx].rel} menor</text>`;
+      svg += `</svg>`;
+      const wrap = $('[data-x="svg"]', el); wrap.innerHTML = svg;
+      $$(".circle-seg", wrap).forEach(p => p.addEventListener("click", () => { state.idx = +p.dataset.i; draw(); }));
+      renderInfo();
+    }
+    function renderInfo() {
+      const holder = document.querySelector("[data-circle-staff]");
+      if (holder) holder.innerHTML = "";
+      const c = CIRCLE[state.idx];
+      const flats = c.sharp < 0;
+      const steps = T.SCALES.mayor.steps;
+      let arm;
+      if (c.sharp === 0) arm = "Sin alteraciones en la armadura.";
+      else if (c.sharp > 0) arm = `${c.sharp} sostenido${c.sharp > 1 ? "s" : ""}: ${SHARP_NAMES.slice(0, c.sharp).join(", ")}.`;
+      else arm = `${-c.sharp} bemol${c.sharp < -1 ? "es" : ""}: ${FLAT_NAMES.slice(0, -c.sharp).join(", ")}.`;
+      // Sostenidos/bemoles de la relativa menor: los mismos que la mayor
+      let chordsHtml = "";
+      for (let i = 0; i < 7; i++) {
+        const tr = T.diatonicTriad(c.pc, steps, i);
+        chordsHtml += `<button type="button" class="diat-chord" data-root="${tr.root}" data-q="${tr.quality}" title="Escuchar ${T.chordName(tr.root, tr.quality, flats)}"><b>${MAJOR_ROMAN[i]}</b><span>${T.chordName(tr.root, tr.quality, flats)}</span><small>${MAJOR_FNS[i]}</small></button>`;
+      }
+      $('[data-x="info"]', el).innerHTML = `
+        <h5>${c.maj} mayor</h5>
+        <div class="ci-sub">Relativa menor: <strong>${c.rel} menor</strong> · ${arm}</div>
+        <div class="diat-chords">${chordsHtml}</div>
+        <div class="w-staff-mini" data-circle-staff style="margin:8px 0 12px;padding:4px"></div>
+        <div class="w-actions">
+          <button class="btn sm primary" data-act="scale">▶ Escala de ${c.maj}</button>
+          <button class="btn sm soft" data-act="tonic">▶ Acorde de tónica</button>
+          <button class="btn sm ghost" data-act="rel">▶ Relativa menor</button>
+        </div>
+        <div class="w-hint">Haz clic en cualquier grado para oír su tríada. Observa cómo la subdominante (IV) está a un paso en sentido antihorario y la dominante (V) a un paso en sentido horario.</div>`;
+      $$(".diat-chord", el).forEach(b => b.addEventListener("click", () => {
+        const r = +b.dataset.root; S.chord(T.chordMidis(r, b.dataset.q, 0, 4), { dur: 1.7 });
+        const midis = T.chordMidis(r, b.dataset.q, 0, 4).map(m => T.midiToPitch(m, flats));
+        showChordStaff([{ n: midis, l: T.chordName(r, b.dataset.q, flats) }]);
+      }));
+      $('[data-act="scale"]', el).addEventListener("click", () => S.seq(steps.map(s => 60 + c.pc + s), { step: 0.25, dur: 0.8 }));
+      $('[data-act="tonic"]', el).addEventListener("click", () => S.chord(T.chordMidis(c.pc, "maj", 0, 4), { dur: 1.8 }));
+      $('[data-act="rel"]', el).addEventListener("click", () => {
+        const pcs = T.scalePcs(T.SCALES.menorNatural.steps, c.minorPc);
+        S.seq(pcs.map(p => 60 + p).concat([60 + c.minorPc + 12]), { step: 0.27, dur: 0.8 });
+      });
+    }
+    draw();
+  }
+  // Pequeño panel auxiliar para mostrar el último acorde pulsado en el círculo
+  function showChordStaff(events) {
+    const holder = document.querySelector("[data-circle-staff]");
+    if (!holder) return;
+    holder.innerHTML = ""; holder.appendChild(miniStaff({ clef: "treble", events }));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  6. Entrenamiento auditivo                                          */
+  /* ------------------------------------------------------------------ */
+  const EAR = {
+    intervalos: {
+      label: "Intervalos", pool: [["2ª menor", 1], ["2ª mayor", 2], ["3ª menor", 3], ["3ª mayor", 4], ["4ª justa", 5], ["Tritono", 6], ["5ª justa", 7], ["6ª menor", 8], ["6ª mayor", 9], ["7ª menor", 10], ["7ª mayor", 11], ["8ª justa", 12]],
+      tip: "Escucha dos notas: primero el intervalo armónico (a la vez) y también el melódico. Cuenta los semitonos desde la nota grave."
+    },
+    acordes: {
+      label: "Cualidad de acordes", pool: [["Mayor", "maj"], ["Menor", "min"], ["Disminuido", "dim"], ["Aumentado", "aug"], ["7ª de dominante", "dom7"], ["7ª mayor", "maj7"], ["7ª menor", "min7"], ["7ª disminuida", "dim7"]],
+      tip: "Reconoce primero la tríada (mayor/menor/disminuida/aumentada) y después si tiene séptima."
+    },
+    cadencia: {
+      label: "Cadencias", pool: [["Perfecta (V–I)", "perfecta"], ["Plagal (IV–I)", "plagal"], ["Semicadencia (I–V)", "semi"], ["Rota (I–IV–V7–vi)", "rota"]],
+      tip: "Escucha el bajo y el acorde final: ¿la dominante resuelve en tónica, o engaña?"
+    }
+  };
+
+  function entrenamiento(el, props) {
+    props = props || {};
+    const state = { mode: props.mode || "intervalos", answer: null, answered: false, options: [], correct: 0, total: 0, streak: 0, best: 0, q: null };
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field">¿Qué quieres entrenar?<select data-x="mode">${Object.keys(EAR).map(k => `<option value="${k}">${EAR[k].label}</option>`).join("")}</select></label>
+        <button class="btn sm soft" data-x="reset" style="margin-left:auto">Reiniciar puntaje</button>
+      </div>
+      <div class="w-hint" data-x="tip" style="font-size:0.9rem"></div>
+      <div class="ear-stage">
+        <button class="ear-big" data-x="replay" aria-label="Escuchar de nuevo" title="Escuchar de nuevo">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="ear-opts" data-x="opts"></div>
+        <div class="ear-feedback" data-x="fb"></div>
+        <div class="w-actions" style="justify-content:center">
+          <button class="btn sm primary" data-x="next">Siguiente pregunta →</button>
+          <button class="btn sm ghost" data-x="harmonic" hidden>Escuchar armónico</button>
+        </div>
+        <div class="ear-scoreline"><span>Aciertos: <b data-x="score">0 / 0</b></span><span>Racha: <b data-x="streak">0</b></span><span>Mejor racha: <b data-x="best">0</b></span></div>
+      </div>`;
+    const selMode = $('[data-x="mode"]', el);
+    selMode.value = state.mode;
+    function playQuestion(again) {
+      if (!state.q) return;
+      const q = state.q;
+      if (state.mode === "intervalos") {
+        if (again) S.seq([q.low, q.high], { step: 0.5, dur: 1.5 }); else { S.chord([q.low, q.high], { dur: 1.8 }); setTimeout(() => { if (state.q === q) S.seq([q.low, q.high], { step: 0.46, dur: 1.2 }); }, 2100); }
+      } else if (state.mode === "acordes") {
+        S.chord(q.midis, { dur: 2.1 });
+      } else {
+        S.progression(q.chords, { each: 1.05, dur: 1.0 });
+      }
+    }
+    function newQuestion() {
+      state.answered = false; state.answer = null;
+      const cfg = EAR[state.mode];
+      const pool = cfg.pool;
+      const item = T.rand(pool);
+      const distract = T.shuffle(pool.filter(p => p[0] !== item[0])).slice(0, 3);
+      state.options = T.shuffle([item].concat(distract));
+      state.q = { correctLabel: item[0], item };
+      if (state.mode === "intervalos") {
+        const low = 55 + Math.floor(Math.random() * 12);
+        state.q.low = low; state.q.high = low + item[1];
+      } else if (state.mode === "acordes") {
+        const root = Math.floor(Math.random() * 12);
+        state.q.midis = T.chordMidis(root, item[1], 0, 4);
+      } else {
+        const key = Math.floor(Math.random() * 12);
+        const C = (off, q, inv) => T.chordMidis(mod(key + off, 12), q, inv || 0, 3);
+        const map = {
+          perfecta: [C(7, "maj"), C(0, "maj")],
+          plagal: [C(5, "maj"), C(0, "maj")],
+          semi: [C(0, "maj"), C(5, "maj"), C(7, "maj")],
+          rota: [C(0, "maj"), C(5, "maj"), C(7, "dom7"), C(9, "min")]
+        };
+        state.q.chords = map[item[1]];
+      }
+      $('[data-x="tip"]', el).textContent = cfg.tip;
+      $('[data-x="fb"]', el).textContent = ""; $('[data-x="fb"]', el).className = "ear-feedback";
+      renderOpts();
+      setTimeout(() => playQuestion(false), 180);
+    }
+    function renderOpts() {
+      const opts = $('[data-x="opts"]', el);
+      opts.innerHTML = state.options.map((o, i) => `<button type="button" class="ear-opt" data-i="${i}" ${state.answered ? "disabled" : ""}>${o[0]}</button>`).join("");
+      $$(".ear-opt", opts).forEach(b => b.addEventListener("click", () => choose(+b.dataset.i)));
+    }
+    function choose(i) {
+      if (state.answered) return;
+      state.answered = true; state.total++;
+      const ok = state.options[i][0] === state.q.correctLabel;
+      if (ok) { state.correct++; state.streak++; state.best = Math.max(state.best, state.streak); } else state.streak = 0;
+      $$(".ear-opt", el).forEach((b, j) => {
+        b.disabled = true;
+        if (state.options[j][0] === state.q.correctLabel) b.classList.add("correct");
+        else if (j === i) b.classList.add("wrong");
+      });
+      const fb = $('[data-x="fb"]', el);
+      fb.className = "ear-feedback " + (ok ? "ok" : "bad");
+      fb.textContent = ok ? `✓ ¡Correcto! Era ${state.q.correctLabel}.` : `✗ No era esa. La respuesta correcta es ${state.q.correctLabel}.`;
+      updateScore();
+      $('[data-x="next"]', el).focus({ preventScroll: true });
+    }
+    function updateScore() {
+      $('[data-x="score"]', el).textContent = `${state.correct} / ${state.total}`;
+      $('[data-x="streak"]', el).textContent = state.streak;
+      $('[data-x="best"]', el).textContent = state.best;
+    }
+    selMode.addEventListener("change", () => { state.mode = selMode.value; state.correct = state.total = state.streak = state.best = 0; updateScore(); newQuestion(); });
+    $('[data-x="next"]', el).addEventListener("click", newQuestion);
+    $('[data-x="replay"]', el).addEventListener("click", () => playQuestion(true));
+    $('[data-x="reset"]', el).addEventListener("click", () => { state.correct = state.total = state.streak = state.best = 0; updateScore(); newQuestion(); });
+    newQuestion();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  7. Laboratorio de especies 1:1 (contrapunto modal)                 */
+  /* ------------------------------------------------------------------ */
+  const CF_DORIAN = ["D3", "F3", "E3", "D3", "G3", "F3", "A3", "G3", "F3", "E3", "D3"];
+  const SP_OPTIONS = [3, 5, 6, 8, 10, 12, 13, 15];
+  const NORMAL_LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  function diatonicAbove(cfPitch, ivNum) {
+    // D dorien = notas naturales; ivNum es un intervalo diatónico simple o compuesto
+    const cf = T.parsePitch(cfPitch);
+    const stepsUp = ivNum - 1;
+    const targetDia = cf.dia + stepsUp;
+    const letterIdx = mod(targetDia, 7);
+    const oct = Math.floor(targetDia / 7);
+    const letter = T.LETTERS[letterIdx];
+    const pc = NORMAL_LETTER_PC[letter];
+    const midi = 12 * (oct + 1) + pc;
+    return { pitch: letter + oct, midi, pc, letter };
+  }
+  function simpleClass(ivNum) {
+    const simple = ((ivNum - 1) % 7) + 1;
+    if (simple === 5) return 5;
+    if (simple === 8 || simple === 1) return 8;
+    if (simple === 3) return 3;
+    if (simple === 6) return 6;
+    return simple;
+  }
+  const SP_LABELS = { 3: "3ª", 5: "5ª", 6: "6ª", 8: "8ª", 10: "10ª", 12: "12ª", 13: "13ª", 15: "15ª" };
+
+  function especies(el, props) {
+    props = props || {};
+    const cf = CF_DORIAN.slice();
+    const cfInfo = cf.map(p => T.parsePitch(p));
+    const state = { vals: cf.map(() => "") };
+    const optionSets = cfInfo.map(n => SP_OPTIONS.map(iv => {
+      const t = diatonicAbove(n.raw, iv);
+      return { iv, label: `${SP_LABELS[iv]} → ${T.pretty(t.pitch).replace(/\d$/, "")}`, midi: t.midi, pitch: t.pitch, cls: simpleClass(iv) };
+    }));
+
+    el.innerHTML = `
+      <div class="w-hint" style="font-size:0.9rem;margin-bottom:10px">Cantus firmus en <strong>modo dórico (Re)</strong>, en la voz inferior. Elige para cada compás un intervalo consonante <em>por encima</em> del cantus firmus y construye tu línea superior. Las opciones disponibles son 3ª, 5ª, 6ª, 8ª y sus compuestos (10ª, 12ª, 13ª, 15ª).</div>
+      <div style="overflow-x:auto"><table class="sp-table" data-x="table"></table></div>
+      <div class="sp-staff" data-x="spstaff"></div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm primary" data-x="play">▶ Escuchar a dos voces</button>
+        <button class="btn sm soft" data-x="model">Cargar solución modelo</button>
+        <button class="btn sm ghost" data-x="clear">Borrar</button>
+      </div>
+      <div class="sp-score" data-x="score"></div>
+      <div class="sp-fb" data-x="fb"></div>
+      <div class="sp-legend"><strong>Recuerda:</strong> solo consonancias (3ª, 5ª, 6ª, 8ª); comienza y termina en consonancia perfecta; evita quintas u octavas seguidas —incluso por movimiento contrario— y las quintas u octavas directas alcanzadas por salto. La línea superior debe ser cantable: sin tritonos, sin saltos de séptima y compensando los saltos con grado conjunto.</div>`;
+
+    function buildTable() {
+      const tbl = $('[data-x="table"]', el);
+      let head = `<thead><tr><th>Compás</th>${cf.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead>`;
+      let rowCF = `<tr><td style="text-align:left;font-size:0.72rem;color:var(--muted);font-weight:700">CF</td>${cf.map((p, i) => `<td class="cfnote">${T.pretty(p).replace(/\d$/, "")}<small style="display:block;font-family:var(--sans);font-weight:500;color:var(--muted);font-size:0.66rem">${p}</small></td>`).join("")}</tr>`;
+      let rowSel = `<tr data-row="sel"><td style="text-align:left;font-size:0.72rem;color:var(--muted);font-weight:700">CP</td>${optionSets.map((opts, i) => `<td><select data-i="${i}" aria-label="Intervalo del compás ${i + 1}"><option value="">—</option>${opts.map(o => `<option value="${o.iv}">${o.label}</option>`).join("")}</select></td>`).join("")}</tr>`;
+      let rowRes = `<tr data-row="res"><td style="text-align:left;font-size:0.72rem;color:var(--muted);font-weight:700">Nota</td>${cf.map((_, i) => `<td data-r="${i}" style="font-family:var(--serif);font-weight:700">–</td>`).join("")}</tr>`;
+      tbl.innerHTML = head + `<tbody>${rowCF}${rowSel}${rowRes}</tbody>`;
+      $$("select", tbl).forEach(s => s.addEventListener("change", () => { state.vals[+s.dataset.i] = s.value; evaluate(); }));
+    }
+    function current() {
+      return state.vals.map((v, i) => {
+        if (!v) return null;
+        const o = optionSets[i].find(x => x.iv === +v);
+        return Object.assign({ cf: cfInfo[i], cfPitch: cf[i] }, o);
+      });
+    }
+    function renderSpStaff() {
+      const holder = $('[data-x="spstaff"]', el); if (!holder) return;
+      const sel = current();
+      if (!sel.every(Boolean)) { holder.innerHTML = '<div class="sp-empty">Elige un intervalo en cada compás y aquí verás tu contrapunto a dos voces en el pentagrama (redondas contra el cantus firmus).</div>'; return; }
+      holder.innerHTML = "";
+      try {
+        holder.appendChild(window.Staff.renderRhythm({
+          staves: [
+            { clef: "treble", events: sel.map(s => ({ n: [s.pitch], d: 4 })), stem: "up" },
+            { clef: "bass", events: cf.map(p => ({ n: [p], d: 4 })), stem: "down" }
+          ],
+          barLabels: cf.map((_, i) => String(i + 1)), beatW: 21, aria: "Contrapunto a dos voces sobre cantus firmus en modo dórico"
+        }));
+      } catch (e) { console.warn(e); }
+    }
+    function evaluate() {
+      renderSpStaff();
+      const sel = current();
+      const resCells = $$('[data-row="res"] td[data-r]', el);
+      resCells.forEach((c, i) => {
+        const s = sel[i]; c.textContent = s ? T.pretty(s.pitch).replace(/\d$/, "") + " (" + T.pretty(s.pitch).slice(-1) + ")" : "–";
+        c.style.color = s ? "" : "var(--muted)";
+      });
+      const messages = [];
+      let errors = 0, warnings = 0;
+      const complete = sel.every(Boolean);
+      if (!complete) { $('[data-x="score"]', el).textContent = ""; $('[data-x="fb"]', el).innerHTML = `<div class="sp-msg">Selecciona un intervalo en cada compás para evaluar tu contrapunto.</div>`; return; }
+      // 1. Inicio y final
+      if (![5, 8].includes(sel[0].cls)) { errors++; messages.push(["err", "Compás 1: el contrapunto debe comenzar en consonancia perfecta (5ª, 8ª o sus compuestos)."]); }
+      if (![5, 8].includes(sel[10].cls)) { errors++; messages.push(["err", "Compás 11: debe terminar en consonancia perfecta (5ª u 8ª)."]); }
+      // 2. Consonancias y movimientos
+      for (let i = 0; i < sel.length; i++) {
+        const cur = sel[i];
+        if (![3, 5, 6, 8].includes(cur.cls)) { errors++; messages.push(["err", `Compás ${i + 1}: el intervalo elegido no es una consonancia válida en este modelo.`]); }
+        if (i > 0) {
+          const prev = sel[i - 1];
+          const cfMove = cur.cf.midi - prev.cf.midi;
+          const cpMove = cur.midi - prev.midi;
+          if (prev.cls === 5 && cur.cls === 5) { errors++; messages.push(["err", `Compases ${i}–${i + 1}: quintas consecutivas (${prev.label.split(" → ")[0]} y ${cur.label.split(" → ")[0]}). Evítalas incluso por movimiento contrario.`]); }
+          if (prev.cls === 8 && cur.cls === 8) { errors++; messages.push(["err", `Compases ${i}–${i + 1}: octavas (o unísonos) consecutivas.`]); }
+          // Movimiento directo hacia 5ª u 8ª
+          if ([5, 8].includes(cur.cls) && Math.sign(cfMove) === Math.sign(cpMove) && cfMove !== 0 && cpMove !== 0) {
+            if (Math.abs(cpMove) > 2) { warnings++; messages.push(["warn", `Compases ${i}–${i + 1}: ${cur.cls === 5 ? "quinta" : "octava"} directa por movimiento semejante; la voz superior salta. Si es una octava, se admite solo cuando la voz superior se mueve por grado conjunto (cláusula).`]); }
+          }
+          // Melodía del CP
+          if (Math.abs(cpMove) === 6) { errors++; messages.push(["err", `Compases ${i}–${i + 1}: tritono melódico en la voz superior (${T.pretty(prev.pitch)} → ${T.pretty(cur.pitch)}).`]); }
+          else if ([10, 11].includes(Math.abs(cpMove))) { warnings++; messages.push(["warn", `Compases ${i}–${i + 1}: salto de séptima en la voz superior; evítalo en estilo vocal.`]); }
+          else if (Math.abs(cpMove) > 12) { warnings++; messages.push(["warn", `Compases ${i}–${i + 1}: salto muy amplio (${T.pretty(prev.pitch)} → ${T.pretty(cur.pitch)}); en dos voces se admite hasta la octava.`]); }
+          // Dos saltos seguidos en la misma dirección
+          if (i > 1) {
+            const prev2 = sel[i - 2];
+            const m1 = prev.midi - prev2.midi, m2 = cur.midi - prev.midi;
+            if (Math.abs(m1) > 2 && Math.abs(m2) > 2 && Math.sign(m1) === Math.sign(m2)) { warnings++; messages.push(["warn", `Compases ${i - 1}–${i + 1}: dos saltos consecutivos en la misma dirección; compensa con grado conjunto.`]); }
+          }
+        }
+      }
+      const cps = sel.map(s => s.midi);
+      const range = Math.max.apply(null, cps) - Math.min.apply(null, cps);
+      if (range > 19) { warnings++; messages.push(["warn", `El ámbito de tu línea superior es de ${range} semitonos (más de una octava y una cuarta): demasiado extenso para una voz.`]); }
+      // Pinta filas
+      const selRow = $('[data-row="sel"]', el), resRow = $('[data-row="res"]', el);
+      $$("td", selRow).forEach(td => td.classList.remove("bad", "warn"));
+      $$("td", resRow).forEach(td => td.classList.remove("bad", "warn"));
+      const badCells = new Set(), warnCells = new Set();
+      messages.forEach(m => {
+        const mm = /Compases? (\d+)(?:–(\d+))?/.exec(m[1]);
+        if (mm) { const a = +mm[1], b = mm[2] ? +mm[2] : a; if (m[0] === "err") { badCells.add(a); badCells.add(b); } else { warnCells.add(a); warnCells.add(b); } }
+      });
+      badCells.forEach(i => { if (selRow.children[i] ) selRow.children[i].classList.add("bad"); if (resRow.children[i]) resRow.children[i].classList.add("bad"); });
+      warnCells.forEach(i => { if (!badCells.has(i)) { if (selRow.children[i]) selRow.children[i].classList.add("warn"); if (resRow.children[i]) resRow.children[i].classList.add("warn"); } });
+      const score = Math.max(0, 100 - errors * 20 - warnings * 5);
+      const scoreEl = $('[data-x="score"]', el);
+      scoreEl.textContent = `Puntuación: ${score} / 100`;
+      scoreEl.style.color = score >= 90 ? "var(--ok)" : score >= 65 ? "var(--warn)" : "var(--bad)";
+      const fb = $('[data-x="fb"]', el);
+      if (!messages.length) fb.innerHTML = `<div class="sp-msg ok">✓ ¡Excelente! Tu contrapunto cumple las reglas del modelo 1:1: todas las verticales son consonantes, no hay quintas ni octavas consecutivas y la línea superior es cantable.</div>`;
+      else fb.innerHTML = messages.map(m => `<div class="sp-msg ${m[0]}">${m[0] === "err" ? "✗" : "⚠"} ${m[1]}</div>`).join("");
+    }
+    function setVals(arr) {
+      state.vals = arr.map(x => (x === "" || x === null || x === undefined ? "" : String(x)));
+      $$("select", el).forEach((s, i) => { s.value = state.vals[i]; });
+      evaluate();
+    }
+    $('[data-x="model"]', el).addEventListener("click", () => setVals([12, 8, 10, 12, 10, 10, 6, 6, 6, 6, 8]));
+    $('[data-x="clear"]', el).addEventListener("click", () => setVals(cf.map(() => "")));
+    $('[data-x="play"]', el).addEventListener("click", () => {
+      const sel = current();
+      if (!sel.every(Boolean)) { showToast("Completa todos los compases para escuchar el contrapunto."); return; }
+      S.progression(sel.map(s => [s.cf.midi, s.midi]), { each: 0.82, dur: 0.78 });
+    });
+    buildTable();
+    if (props.initial) setVals(props.initial); else evaluate();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  8. Matriz dodecafónica                                             */
+  /* ------------------------------------------------------------------ */
+  function parsePcToken(tok) {
+    tok = tok.trim().toLowerCase().replace(/♯/g, "#").replace(/♭/g, "b");
+    if (!tok) return null;
+    if (/^\d+$/.test(tok)) { const n = parseInt(tok, 10); return n >= 0 && n <= 11 ? n : null; }
+    const solfa = [["sol", 7], ["do", 0], ["re", 2], ["mi", 4], ["fa", 5], ["la", 9], ["si", 11]];
+    for (const [name, pc] of solfa) {
+      if (tok.startsWith(name)) {
+        const rest = tok.slice(name.length);
+        if (/^[#b]*$/.test(rest)) {
+          let alt = 0; for (const ch of rest) alt += ch === "#" ? 1 : -1;
+          return mod(pc + alt, 12);
+        }
+      }
+    }
+    const m = /^([a-g])([#b]*)$/.exec(tok);
+    if (m) { const pc = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[m[1]]; let alt = 0; for (const ch of m[2]) alt += ch === "#" ? 1 : -1; return mod(pc + alt, 12); }
+    return null;
+  }
+  function parsePcList(str) {
+    const tokens = String(str).split(/[,;\s]+/).filter(Boolean);
+    const out = [];
+    for (const t of tokens) { const pc = parsePcToken(t); if (pc === null) return { error: `No reconozco «${t}». Usa Do, Re, Mi… con # o b (o números 0–11).` }; out.push(pc); }
+    return { pcs: out };
+  }
+
+  function matriz(el, props) {
+    props = props || {};
+    const DEFAULT_ROW = [0, 4, 7, 11, 2, 6, 9, 1, 5, 10, 3, 8];
+    const state = { row: DEFAULT_ROW.slice(), showNames: false };
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field" style="flex:1;min-width:240px">Serie (12 clases de altura, separadas por comas o espacios)
+          <input type="text" data-x="input" spellcheck="false" value="Do, Mi, Sol, Si, Re, Fa#, La, Do#, Fa, Sib, Mib, Lab">
+        </label>
+        <button class="btn sm primary" data-x="calc">Calcular matriz</button>
+      </div>
+      <div class="w-hint" style="font-size:0.88rem">Puedes escribir notas en solfeo (Do, Re, Mi, Fa, Sol, La, Si con # o b) o números 0–11. Ejemplo de serie: Do, Mi, Sol, Si, Re, Fa♯, La, Do♯, Fa, Si♭, Mi♭, La♭. La serie debe contener las doce clases de altura sin repetir.</div>
+      <div class="set-err" data-x="err" style="margin-top:8px"></div>
+      <div class="w-panel" style="margin-top:12px"><h5>Serie original (P) y sus intervalos</h5><div data-x="series" class="w-staff-mini" style="padding:4px"></div></div>
+      <div class="matrix-wrap" style="margin-top:14px" data-x="matrix"></div>
+      <div class="mx-legend">
+        <span><i style="background:color-mix(in srgb, var(--accent) 30%, var(--surface))"></i>Fila = forma P (→) o R (←)</span>
+        <span><i style="background:color-mix(in srgb, var(--info) 30%, var(--surface))"></i>Columna = forma I (↓) o RI (↑)</span>
+        <span>Haz clic en una celda para escuchar su fila como P</span>
+      </div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm soft" data-x="toggle">Mostrar nombres de notas</button>
+        <span class="w-hint" data-x="selinfo"></span>
+      </div>`;
+
+    function build() {
+      const row = state.row;
+      const pcs = row;
+      const inv0 = row.map(pc => mod(-pc, 12));
+      const m = inv0.map(a => row.map(b => mod(a + b, 12)));
+      return { m, inv0 };
+    }
+    function compute() {
+      const parsed = parsePcList($('[data-x="input"]', el).value);
+      const errEl = $('[data-x="err"]', el);
+      if (parsed.error) { errEl.textContent = parsed.error; return; }
+      const pcs = parsed.pcs;
+      if (pcs.length !== 12 || T.unique(pcs).length !== 12) { errEl.textContent = `La serie debe tener exactamente 12 clases de altura distintas (tienes ${pcs.length} valores, ${T.unique(pcs).length} distintos).`; return; }
+      errEl.textContent = ""; state.row = pcs; draw();
+    }
+    let curMatrix = null;
+    function draw() {
+      const row = state.row;
+      const { m, inv0 } = build(); curMatrix = m;
+      const namesSharp = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
+      // Serie en partitura
+      const ser = $('[data-x="series"]', el); ser.innerHTML = "";
+      ser.appendChild(window.Staff.render({ clef: "treble", events: row.map((pc, i) => ({ n: [T.midiToPitch(60 + pc + (pc < row[0] ? 12 : 0), false)], s: i + 1 })) }));
+      // Matriz
+      let html = `<table class="mx"><thead><tr><th></th>${row.map((pc, c) => `<th title="Inversión que empieza en ${namesSharp[pc]}">I${pc}</th>`).join("")}</tr></thead><tbody>`;
+      for (let r = 0; r < 12; r++) {
+        html += `<tr><th title="Original que empieza en ${namesSharp[inv0[r]]}">P${inv0[r]}</th>`;
+        for (let c = 0; c < 12; c++) {
+          const v = m[r][c];
+          html += `<td data-r="${r}" data-c="${c}" data-v="${v}" class="${r === 0 ? "p0" : ""} ${c === 0 ? "i0" : ""}">${state.showNames ? namesSharp[v] : v}${state.showNames ? "" : `<span class="mx-cell-num">${row[0] === 0 ? "" : ""}</span>`}</td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      const wrap = $('[data-x="matrix"]', el); wrap.innerHTML = html;
+      $$("td", wrap).forEach(td => td.addEventListener("click", () => playRow(+td.dataset.r, +td.dataset.c)));
+      $('[data-x="selinfo"]', el).textContent = "P = original · I = inversión · R = retrógrado (al revés) · RI = retrógrado de la inversión";
+      $('[data-x="toggle"]', el).textContent = state.showNames ? "Mostrar números (0–11)" : "Mostrar nombres de notas";
+    }
+    function playRow(r, c) {
+      if (!curMatrix) return;
+      const row = state.row;
+      // Reproduce la forma P correspondiente a la fila r, empezando por su primera nota
+      const vals = [];
+      for (let k = 0; k < 12; k++) vals.push(curMatrix[r][k]);
+      const midis = []; let prev = 62 + vals[0];
+      vals.forEach((pc, i) => { let m = 60 + pc; while (i > 0 && m <= prev) m += 12; if (i === 0) m = 60 + pc; prev = m; midis.push(m); });
+      // Mejor conducción: mantener cada nota en el registro más cercano a la anterior
+      const line = []; let last = 64;
+      vals.forEach((pc, i) => {
+        if (i === 0) { let m = 60 + pc; if (m < 55) m += 12; last = m; }
+        else { let cands = [0, 12, 24, 36, 48, 60, 72].map(o => o + pc); let m = cands.reduce((a, b) => Math.abs(b - last) < Math.abs(a - last) ? b : a); last = m; }
+        line.push(last);
+      });
+      $$("td", el).forEach(td => td.classList.remove("sel", "playing"));
+      $$(`td[data-r="${r}"]`, el).forEach(td => td.classList.add("sel"));
+      const dur = S.seq(line, { step: 0.24, dur: 0.7 });
+      const cells = $$(`td[data-r="${r}"]`, el);
+      cells.forEach((td, i) => setTimeout(() => { td.classList.add("playing"); setTimeout(() => td.classList.remove("playing"), 260); }, i * 240 + 30));
+      setTimeout(() => $$("td", el).forEach(td => td.classList.remove("sel")), dur * 1000 + 300);
+    }
+    $('[data-x="calc"]', el).addEventListener("click", compute);
+    $('[data-x="input"]', el).addEventListener("keydown", e => { if (e.key === "Enter") compute(); });
+    $('[data-x="toggle"]', el).addEventListener("click", () => { state.showNames = !state.showNames; draw(); });
+    draw();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  9. Calculadora de conjuntos de clases de altura                    */
+  /* ------------------------------------------------------------------ */
+  function normalOrder(pcs) {
+    pcs = T.unique(pcs).sort((a, b) => a - b);
+    const n = pcs.length;
+    if (n <= 1) return pcs.slice();
+    let best = null, bestKey = null;
+    for (let i = 0; i < n; i++) {
+      const rot = pcs.slice(i).concat(pcs.slice(0, i).map(x => x + 12));
+      const key = [];
+      for (let k = n - 1; k >= 1; k--) key.push(rot[k] - rot[0]);
+      let better = !bestKey;
+      if (!better) { for (let k = 0; k < key.length; k++) { if (key[k] < bestKey[k]) { better = true; break; } if (key[k] > bestKey[k]) break; } }
+      if (better) { best = rot; bestKey = key; }
+    }
+    return best.map(x => x % 12);
+  }
+  function transposeZero(arr) { const first = arr[0]; return arr.map(x => mod(x - first, 12)); }
+  function primeForm(pcs) {
+    const pcsU = T.unique(pcs);
+    if (pcsU.length <= 1) return pcsU;
+    const a = transposeZero(normalOrder(pcsU));
+    const inv = normalOrder(pcsU.map(x => mod(-x, 12)));
+    const b = transposeZero(inv);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      if ((a[i] || 0) < (b[i] || 0)) return a;
+      if ((b[i] || 0) < (a[i] || 0)) return b;
+    }
+    return a;
+  }
+  function intervalVector(pcs) {
+    const v = [0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < pcs.length; i++) for (let j = i + 1; j < pcs.length; j++) {
+      const d = mod(pcs[j] - pcs[i], 12); const ic = Math.min(d, 12 - d);
+      if (ic >= 1 && ic <= 6) v[ic - 1]++;
+    }
+    return v;
+  }
+  function fmtSet(arr) { return "[" + arr.join(", ") + "]"; }
+  function pcSetName(arr) { return arr.map(pc => T.prettyPc(pc)).join(" – "); }
+
+  function conjuntos(el, props) {
+    props = props || {};
+    const presets = [
+      ["Tríada mayor", "Do, Mi, Sol"], ["Tríada menor", "Do, Mib, Sol"], ["Tríada aumentada", "Do, Mi, Sol#"],
+      ["7ª de dominante sin fundamental", "Si, Re, Fa, Lab"], ["7ª de dominante", "Sol, Si, Re, Fa"],
+      ["Pentatónica", "Do, Re, Mi, Sol, La"], ["Tonos enteros", "Do, Re, Mi, Fa#, Sol#, La#"], ["Petrushka (acorde)", "Do, Mi, Fa#, Sib"]
+    ];
+    el.innerHTML = `
+      <div class="w-row">
+        <label class="w-field" style="flex:1;min-width:240px">Notas del conjunto (o números 0–11)
+          <input type="text" data-x="input" spellcheck="false" value="${esc(props.notes || "Do, Mib, Sol, Si")}">
+        </label>
+        <button class="btn sm primary" data-x="calc">Analizar</button>
+      </div>
+      <div class="w-keys" style="margin-bottom:8px" data-x="presets"></div>
+      <div class="set-err" data-x="err"></div>
+      <div class="set-out" data-x="out"></div>
+      <div class="w-actions" style="margin-top:12px">
+        <button class="btn sm soft" data-x="arpeggio">▶ Arpegio</button>
+        <button class="btn sm ghost" data-x="chord">▶ Acorde</button>
+      </div>
+      <div class="w-hint">La <strong>forma prima</strong> resume la estructura interválica del conjunto sin importar su transporte ni su inversión. El <strong>vector interválico</strong> cuenta cuántas veces aparece cada clase de intervalo (1 = semitono, 2 = tono, …, 6 = tritono).</div>`;
+    let curPcs = [];
+    function analyze() {
+      const parsed = parsePcList($('[data-x="input"]', el).value);
+      const errEl = $('[data-x="err"]', el);
+      if (parsed.error) { errEl.textContent = parsed.error; return; }
+      const pcs = T.unique(parsed.pcs).sort((a, b) => a - b);
+      if (!pcs.length) { errEl.textContent = "Escribe al menos una nota."; return; }
+      if (pcs.length > 12) { errEl.textContent = "Demasiadas notas."; return; }
+      errEl.textContent = "";
+      const n = normalOrder(pcs), pf = primeForm(pcs), iv = intervalVector(pcs);
+      curPcs = pcs;
+      const invPcs = T.unique(pcs.map(p => mod(-p, 12))).sort((a, b) => a - b);
+      const intervalNames = ["semitono", "tono", "3ª menor", "3ª mayor", "4ª justa", "tritono"];
+      $('[data-x="out"]', el).innerHTML = `
+        <div class="set-row"><b>Conjunto</b><div class="val">${fmtSet(pcs)} &nbsp;·&nbsp; ${pcSetName(pcs)}</div></div>
+        <div class="set-row"><b>Cardinalidad</b><div class="val">${pcs.length} clases de altura</div></div>
+        <div class="set-row"><b>Orden normal</b><div class="val">${fmtSet(n)} &nbsp;·&nbsp; ${pcSetName(n)}</div></div>
+        <div class="set-row"><b>Forma prima</b><div class="val">${fmtSet(pf)} &nbsp;—&nbsp; se escribe también como conjunto ${pcs.length}-${pf.join("")} en notación compacta</div></div>
+        <div class="set-row"><b>Vector interválico</b><div class="val"><div class="iv-grid">${iv.map((c, i) => `<div class="iv-cell" title="${intervalNames[i]}"><b>${c}</b><span>${intervalNames[i]}</span></div>`).join("")}</div></div></div>
+        <div class="set-row"><b>Inversión</b><div class="val">${fmtSet(invPcs)} &nbsp;·&nbsp; ${pcSetName(invPcs)}</div></div>
+        <div class="set-row"><b>Complemento</b><div class="val">${fmtSet([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(p => !pcs.includes(p)))}</div></div>`;
+    }
+    function toMidis(pcs, octave) { return pcs.map(pc => 12 * ((octave || 4) + 1) + pc).sort((a, b) => a - b); }
+    $('[data-x="calc"]', el).addEventListener("click", analyze);
+    $('[data-x="input"]', el).addEventListener("keydown", e => { if (e.key === "Enter") analyze(); });
+    const pre = $('[data-x="presets"]', el);
+    pre.innerHTML = presets.map((p, i) => `<button type="button" class="key-chip" data-i="${i}" style="font-size:0.74rem">${p[0]}</button>`).join("");
+    $$("button", pre).forEach(b => b.addEventListener("click", () => { $('[data-x="input"]', el).value = presets[+b.dataset.i][1]; analyze(); }));
+    $('[data-x="arpeggio"]', el).addEventListener("click", () => { if (curPcs.length) S.seq(toMidis(curPcs, 4), { step: 0.28, dur: 0.9 }); });
+    $('[data-x="chord"]', el).addEventListener("click", () => { if (curPcs.length) S.chord(toMidis(curPcs, 4), { dur: 2.0 }); });
+    analyze();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Montaje                                                            */
+  /* ------------------------------------------------------------------ */
+  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos };
+  function mountAll(root) {
+    $$("[data-widget]", root).forEach(holder => {
+      if (holder.dataset.mounted === "1") return;
+      holder.dataset.mounted = "1";
+      const name = holder.dataset.widget;
+      const body = $(".widget-body", holder);
+      if (!registry[name] || !body) return;
+      let props = {};
+      try { props = holder.dataset.props ? JSON.parse(holder.dataset.props) : {}; } catch (e) { console.warn("Props inválidas en widget", name, e); }
+      try { registry[name](body, props); } catch (e) { console.error("Error en widget " + name, e); body.innerHTML = '<p class="w-hint">No se pudo cargar el widget.</p>'; }
+    });
+    if ($("[data-circle-staff]", root)) { /* placeholder */ }
+  }
+
+  window.Widgets = { mountAll, buildPiano, registry, parsePcList, primeForm, normalOrder, intervalVector };
+})();

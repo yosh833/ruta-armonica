@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruta Armónica · Armonía, Contrapunto y Música del siglo XX</title>
+  <meta name="description" content="Curso universitario interactivo de armonía y contrapunto basado en las obras de Violeta Lárez, Miguel Astor y Walter Piston: ruta de aprendizaje, teoría esencial, ejemplos sonoros, ejercicios y evaluaciones.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Yoseph Abraham Guevara Schmalbach">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-scroll">
+        <a class="brand" href="#/inicio" data-link aria-label="Ruta Armónica · Inicio">
+          <span class="brand-logo"><img src="logo.png" alt="Logo de la UNEARTE" width="544" height="367"></span>
+          <span class="brand-text">
+            <strong>Ruta Armónica</strong>
+            <span>Armonía · Contrapunto</span>
+          </span>
+        </a>
+        <nav id="side-nav" class="side-nav" aria-label="Secciones"></nav>
+        <div class="side-label">Ruta de aprendizaje</div>
+        <div id="side-modules"></div>
+        <div class="side-credit">
+          <span class="sc-kicker">Hecho por y para estudiantes</span>
+          <strong>Yoseph Abraham Guevara Schmalbach</strong>
+          <span class="sc-role">Estudiante del PNF Música · UNEARTE</span>
+          <p>Este documento fue creado para ayudar a todos los estudiantes. Este material pertenece a los estudiantes de la universidad y su distribución es gratuita.</p>
+        </div>
+      </div>
+      <div class="side-foot">
+        <strong>Basado en tus fuentes</strong>
+        Lárez · Armonía I y II<br>Astor · Contrapunto para Hoy<br>Piston · Armonía<br>Fernández de Larrinoa · Manual de contrapunto severo
+      </div>
+    </aside>
+
+    <div id="scrim" class="scrim"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="topbar-brand" href="#/inicio" data-link aria-label="UNEARTE · Ruta Armónica, ir al inicio">
+          <img src="logo.png" alt="UNEARTE" width="544" height="367">
+        </a>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-actions">
+          <div class="topbar-progress" id="topbar-progress" title="Progreso general del curso"></div>
+          <button class="search-trigger" id="search-open" aria-label="Buscar en el curso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="se-lbl">Buscar</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="theme-btn" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"></button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <p><strong>Ruta Armónica</strong> · Documento creado por Yoseph Abraham Guevara Schmalbach, estudiante del PNF Música de la UNEARTE, con el fin de ayudar a todos los estudiantes. Este material pertenece a los estudiantes de la universidad y su distribución es de forma gratuita.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Buscar en el curso">
+    <div class="modal-box">
+      <div class="search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Buscar lecciones, conceptos, herramientas…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;font-family:system-ui">Esta aplicación necesita JavaScript activado para funcionar.</div>
+  </noscript>
+
+  <!-- Datos del curso (se cargan como scripts para que la app funcione también abriendo el archivo directamente) -->
+  <script src="js/data/glosario.js"></script>
+  <script src="js/data/modulo0.js"></script>
+  <script src="js/data/modulo1.js"></script>
+  <script src="js/data/modulo2.js"></script>
+  <script src="js/data/modulo3.js"></script>
+  <script src="js/data/modulo4.js"></script>
+  <script src="js/data/modulo5.js"></script>
+  <script src="js/data/modulo6.js"></script>
+  <script src="js/data/modulo7.js"></script>
+  <script src="js/data/modulo8.js"></script>
+  <script src="js/data/modulo9.js"></script>
+  <script src="js/data/modulo10.js"></script>
+
+  <!-- Núcleo -->
+  <script src="js/core.js"></script>
+  <script src="js/staff.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Libros originales en PDF (no se publican en el sitio; son obras de terceros)
+*.pdf
+
+# Auxiliares locales de Windows
+iniciar-app.bat
+
+# Archivos temporales
+_preview.html
+Thumbs.db
+.DS_Store
