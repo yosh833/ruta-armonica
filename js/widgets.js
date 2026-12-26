@@ -968,9 +968,239 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /*  10. Formas musicales: esquemas y escucha                            */
+  /* ------------------------------------------------------------------ */
+  const FORMS = [
+    {
+      id: "primario", name: "Tipo primario", scheme: "a",
+      desc: "Un solo período o frase que se basta a sí mismo, sin contraste ni retorno.",
+      blocks: [{ l: "a", t: "Período único", d: "Una idea cerrada que se completa en sí misma.", each: 0.66, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62, 65], [48, 55, 64]] }]
+    },
+    {
+      id: "binario", name: "Tipo binario", scheme: "a – b",
+      desc: "Dos períodos o frases: el segundo responde o contrasta con el primero.",
+      blocks: [
+        { l: "a", t: "Antecedente", d: "Primera idea; suele quedar abierta (semicadencia o dominante).", each: 0.56, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62]] },
+        { l: "b", t: "Consecuente", d: "Responde, contrasta y cierra en la tónica.", each: 0.56, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62, 65], [48, 55, 64]] }
+      ]
+    },
+    {
+      id: "ternario", name: "Tipo ternario", scheme: "a – b – a",
+      desc: "Contraste central y retorno de la primera idea (reexposición).",
+      blocks: [
+        { l: "a", t: "Tema A", d: "Idea inicial en la tonalidad principal.", each: 0.56, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62], [48, 55, 64]] },
+        { l: "b", t: "Tema B (contraste)", d: "Material nuevo, a menudo en tono vecino o modo distinto.", each: 0.56, chords: [[57, 60, 64], [50, 53, 57], [52, 55, 59], [57, 60, 64]] },
+        { l: "a'", t: "Reexposición", d: "Vuelve A, con posibles variantes, y cierra.", each: 0.56, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62, 65], [48, 55, 64]] }
+      ]
+    },
+    {
+      id: "rondo", name: "Rondó", scheme: "a – b – a – c – a",
+      desc: "Un estribillo (a) que vuelve alternándose con episodios contrastantes (b, c).",
+      blocks: [
+        { l: "a", t: "Estribillo", d: "Tema principal en la tónica.", each: 0.52, chords: [[48, 55, 64], [55, 59, 62], [48, 55, 64]] },
+        { l: "b", t: "Episodio 1", d: "Contraste, a menudo modulante.", each: 0.52, chords: [[57, 60, 64], [50, 53, 57], [57, 60, 64]] },
+        { l: "a", t: "Estribillo", d: "Vuelve el tema principal.", each: 0.52, chords: [[48, 55, 64], [55, 59, 62], [48, 55, 64]] },
+        { l: "c", t: "Episodio 2", d: "Segundo contraste, con otro color tonal.", each: 0.52, chords: [[53, 57, 60], [51, 55, 58, 63], [53, 57, 60]] },
+        { l: "a", t: "Estribillo final", d: "Cierre en la tónica.", each: 0.52, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62, 65], [48, 55, 64]] }
+      ]
+    },
+    {
+      id: "variacion", name: "Tema con variaciones", scheme: "a – a' – a'' …",
+      desc: "Un tema se repite transformado: ornamentación, armonía, ritmo, textura, modo.",
+      blocks: [
+        { l: "a", t: "Tema", d: "Presentación del tema.", each: 0.56, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62], [48, 55, 64]] },
+        { l: "a'", t: "Variación 1", d: "Ornamentación y registro más brillante.", each: 0.56, chords: [[60, 64, 67, 72], [65, 69, 72, 77], [55, 59, 62, 67], [48, 55, 64, 72]] },
+        { l: "a''", t: "Variación 2", d: "Cambio de modo y de color armónico.", each: 0.56, chords: [[48, 51, 55, 60], [53, 56, 60, 65], [55, 59, 62, 67], [48, 51, 55, 60]] }
+      ]
+    },
+    {
+      id: "fuga", name: "Fuga", scheme: "Exposición – Sección media – Reexposición",
+      desc: "Sujeto y respuesta se imitan; los episodios y las entradas en tonos vecinos conducen al regreso final.",
+      blocks: [
+        { l: "Exp.", t: "Exposición", d: "Entradas del sujeto y la respuesta (S–R–S–R); estructura fija.", each: 0.24, chords: [[60], [62], [64], [65], [64], [62], [67], [69], [71], [72], [71], [69]] },
+        { l: "Med.", t: "Sección media", d: "Episodios y entradas en tonalidades vecinas.", each: 0.48, chords: [[57, 60, 64], [50, 53, 57], [55, 59, 62], [57, 60, 64]] },
+        { l: "Reexp.", t: "Reexposición", d: "Regreso del sujeto al tono principal y estrechos.", each: 0.24, chords: [[60], [62], [64], [65], [64], [62], [48, 55, 64]] }
+      ]
+    },
+    {
+      id: "sonata", name: "Forma sonata", scheme: "Exposición – Desarrollo – Reexposición",
+      desc: "Tema A en la tónica, tema B en tono vecino; el desarrollo elabora y la reexposición devuelve B a la tónica.",
+      blocks: [
+        { l: "A", t: "Tema A", d: "Tema principal en la tonalidad de la obra (Do).", each: 0.48, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62], [48, 55, 64]] },
+        { l: "Puente", t: "Puente", d: "Modula hacia la dominante (Sol).", each: 0.48, chords: [[53, 57, 60, 65], [50, 54, 57, 60], [55, 59, 62, 67]] },
+        { l: "B", t: "Tema B (en Sol)", d: "Tema secundario en la dominante.", each: 0.48, chords: [[55, 59, 62, 67], [57, 60, 64, 69], [50, 54, 57, 60], [55, 59, 62, 67]] },
+        { l: "Des.", t: "Desarrollo", d: "Elaboración de motivos y modulaciones; termina preparando el regreso.", each: 0.48, chords: [[57, 60, 64], [50, 53, 57], [52, 55, 59], [50, 54, 57, 60], [55, 59, 62, 65]] },
+        { l: "A", t: "Reexposición: Tema A", d: "Vuelve el tema principal al tono de partida.", each: 0.48, chords: [[48, 55, 64], [53, 57, 60], [55, 59, 62], [48, 55, 64]] },
+        { l: "B", t: "Tema B (en Do)", d: "El tema secundario reaparece ahora en la tónica y cierra.", each: 0.48, chords: [[48, 55, 64], [53, 57, 60], [50, 53, 57, 62], [55, 59, 62, 65], [48, 55, 64]] }
+      ]
+    }
+  ];
+
+  function formas(el, props) {
+    props = props || {};
+    let curId = props.start || "ternario";
+    if (!FORMS.some(f => f.id === curId)) curId = FORMS[0].id;
+    let timers = [];
+    el.innerHTML = `
+      <div class="w-keys fm-tabs" data-x="tabs"></div>
+      <div class="fm-head">
+        <div><h5 data-x="name"></h5><p class="w-hint" data-x="desc" style="margin:2px 0 0"></p></div>
+        <span class="chip accent" data-x="scheme"></span>
+      </div>
+      <div class="fm-diagram" data-x="diagram"></div>
+      <div class="w-actions" style="margin-top:12px">
+        <button type="button" class="btn sm primary" data-x="play">▶ Escuchar esquema</button>
+        <button type="button" class="btn sm ghost" data-x="stop">Detener</button>
+        <span class="w-hint" data-x="now" style="margin-top:0"></span>
+      </div>
+      <div class="w-hint">Cada bloque representa una sección. Al escuchar el esquema, el bloque iluminado indica la sección que suena: el oído percibe la repetición, el contraste y el retorno además de verlos en el esquema.</div>`;
+    const tabsEl = $('[data-x="tabs"]', el), diagEl = $('[data-x="diagram"]', el), nowEl = $('[data-x="now"]', el);
+    function stop() {
+      timers.forEach(clearTimeout); timers = [];
+      $$(".fm-block", diagEl).forEach(x => x.classList.remove("on"));
+      if (nowEl) nowEl.textContent = "";
+    }
+    function paint() {
+      const f = FORMS.find(x => x.id === curId) || FORMS[0];
+      tabsEl.innerHTML = FORMS.map(x => `<button type="button" class="key-chip ${x.id === f.id ? "on" : ""}" data-f="${x.id}">${x.name}</button>`).join("");
+      $$("[data-f]", tabsEl).forEach(b => b.addEventListener("click", () => { stop(); curId = b.dataset.f; paint(); }));
+      $('[data-x="name"]', el).textContent = f.name;
+      $('[data-x="desc"]', el).textContent = f.desc;
+      $('[data-x="scheme"]', el).textContent = f.scheme;
+      diagEl.innerHTML = f.blocks.map((b, i) => `<div class="fm-block" data-b="${i}" style="--fm:${i}"><span class="fm-l">${b.l}</span><strong>${b.t}</strong><span class="fm-d">${b.d}</span></div>`).join("");
+    }
+    function play() {
+      const f = FORMS.find(x => x.id === curId) || FORMS[0];
+      stop();
+      try { S.stop(); } catch (e) {}
+      let at = 0;
+      const blocks = $$(".fm-block", diagEl);
+      f.blocks.forEach((b, i) => {
+        const each = b.each || 0.6;
+        S.progression(b.chords, { when: at, each, vel: 0.68 });
+        const t0 = at * 1000 + 20, dur = b.chords.length * each * 1000;
+        timers.push(setTimeout(() => {
+          blocks.forEach(x => x.classList.remove("on")); blocks[i].classList.add("on");
+          nowEl.innerHTML = `Suena: <span class="fn">${b.l}</span> — ${b.t}`;
+        }, t0));
+        timers.push(setTimeout(() => { blocks[i].classList.remove("on"); }, t0 + dur - 40));
+        at += b.chords.length * each + 0.12;
+      });
+      timers.push(setTimeout(() => { nowEl.textContent = ""; }, at * 1000 + 80));
+    }
+    $('[data-x="play"]', el).addEventListener("click", play);
+    $('[data-x="stop"]', el).addEventListener("click", () => { try { S.stop(); } catch (e) {} stop(); });
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  11. Explorador de la orquesta                                       */
+  /* ------------------------------------------------------------------ */
+  const ORQ_FAMILIES = [
+    {
+      id: "cuerdas", name: "Cuerdas", desc: "La familia base y más numerosa de la orquesta: incansable, expresiva, de color homogéneo y gran versatilidad.",
+      instruments: [
+        { name: "Violín", range: "Sol3 – Do7 (los armónicos superan Do7)", transp: "No transpone", desc: "El más agudo y ágil de la cuerda; brillante en el registro agudo y cálido en el medio. Dos secciones: violines primeros y segundos.", play: [55, 62, 69, 76, 84] },
+        { name: "Viola", range: "Do3 – Mi6", transp: "No transpone", desc: "Registro medio y grave, timbre nasal y expresivo; voz interna y solos cálidos.", play: [48, 55, 62, 69, 76] },
+        { name: "Violonchelo", range: "Do2 – Do6", transp: "No transpone", desc: "Voz tenor y bajo de las cuerdas; canta con gran expresión y sostiene el grave.", play: [36, 43, 50, 57, 64] },
+        { name: "Contrabajo", range: "Mi1 – Sol3", transp: "Suena una 8ª más grave que lo escrito", desc: "El bajo de la orquesta; refuerza cellos y vientos graves.", play: [28, 33, 38, 43, 50] }
+      ]
+    },
+    {
+      id: "maderas", name: "Maderas", desc: "Cuatro familias (flautas, oboes, clarinetes y fagotes) con sus auxiliares: color, agilidad y solos.",
+      instruments: [
+        { name: "Flautín", range: "Escrito Re4 – Do7", transp: "Suena una 8ª más aguda", desc: "Agudo penetrante y brillante; refuerza el registro alto.", play: [74, 79, 84, 91] },
+        { name: "Flauta", range: "Do4 – Do7 (o Re7)", transp: "No transpone", desc: "Muy ágil; grave velado, medio dulce, agudo brillante.", play: [60, 67, 72, 79, 84] },
+        { name: "Flauta en Sol", range: "Escrito Do4 – Do7", transp: "Suena una 4ª justa más grave", desc: "Flauta contralto de sonido oscuro y aterciopelado.", play: [55, 62, 67, 74, 79] },
+        { name: "Oboe", range: "Si♭3 – La6", transp: "No transpone", desc: "Lengüeta doble; timbre nasal y penetrante, muy expresivo en el medio.", play: [58, 65, 70, 77, 82] },
+        { name: "Corno inglés", range: "Escrito Si3 – Fa6", transp: "Suena una 5ª justa más grave", desc: "Oboe contralto, más redondo y velado; solos melancólicos.", play: [52, 59, 64, 71, 76] },
+        { name: "Clarinete en Si♭", range: "Escrito Mi3 – Do7", transp: "Suena una 2ª mayor más grave", desc: "Tres registros: chalumeau (oscuro), clarino (brillante) y agudo.", play: [50, 57, 62, 67, 74, 79] },
+        { name: "Clarinete bajo", range: "Escrito Mi3 – Do7", transp: "Suena una 9ª mayor más grave", desc: "Color oscuro y misterioso en el grave de las maderas.", play: [38, 45, 50, 55, 62] },
+        { name: "Fagot", range: "Si♭1 – Mi♭5", transp: "No transpone", desc: "Bajo de las maderas; también tenor lírico y ágil, de carácter cómico.", play: [34, 41, 46, 53, 60, 67] },
+        { name: "Contrafagot", range: "Una 8ª más grave que el fagot", transp: "Suena una 8ª más grave", desc: "Refuerza el bajo con sonido grueso y potente.", play: [22, 29, 34, 41, 48] }
+      ]
+    },
+    {
+      id: "metales", name: "Metales", desc: "Trompas, trompetas, trombones y tuba: potencia, brillo y solemnidad. La trompa es el puente entre familias.",
+      instruments: [
+        { name: "Trompa en Fa", range: "Escrito Fa♯2 – Do6 (admite notas pedal)", transp: "Suena una 5ª justa más grave", desc: "Timbre redondo y noble; admite notas obstruidas, sordina y glissandi.", play: [41, 48, 53, 60, 65, 72] },
+        { name: "Trompeta en Si♭", range: "Escrito Mi3 – Do6", transp: "Suena una 2ª mayor más grave", desc: "Brillante, heroica, ceremonial; fanfarrias, tutti y solos.", play: [58, 62, 65, 70, 74, 77] },
+        { name: "Trombón tenor", range: "Mi2 – Si♭4 (aprox. hasta Fa5)", transp: "No transpone (se lee en Do)", desc: "Vara; sonido noble y potente; corales y contrapuntos graves.", play: [40, 47, 52, 59, 64, 67] },
+        { name: "Tuba", range: "Re1 – Fa4 (aproximado)", transp: "No transpone", desc: "Bajo de los metales; fundamento y potencia; también algún solo.", play: [26, 33, 38, 45, 50] }
+      ]
+    },
+    {
+      id: "percu", name: "Percusión", desc: "Altura determinada (timbales, láminas) e indeterminada (caja, bombo, platillos, triángulo).",
+      instruments: [
+        { name: "Timbales", range: "Aprox. Re2 – La3 (según los timbales)", transp: "No transpone", desc: "Dos o más calderos afinados; redobles, crescendos y bajo tonal.", play: [38, 45, 50, 57] },
+        { name: "Glockenspiel", range: "Registro muy agudo (escrito aprox. Do5 – Do7)", transp: "Suena dos octavas más agudo", desc: "Láminas metálicas; brillo cristalino y hadístico.", play: [79, 84, 91, 96] },
+        { name: "Xilófono", range: "Aprox. Do4 – Do7", transp: "No transpone (regla general)", desc: "Láminas de madera; sonido seco, óseo y virtuoso.", play: [60, 67, 72, 79, 84] },
+        { name: "Caja o tambor", range: "—", transp: "Percusión de altura indeterminada", desc: "Redoble y ritmo preciso; efectos militares.", play: null },
+        { name: "Bombo", range: "—", transp: "Percusión de altura indeterminada", desc: "Golpes profundos; acentos y clímax.", play: null },
+        { name: "Platillos", range: "—", transp: "Percusión de altura indeterminada", desc: "Choque o golpe suspendido; brillo y grandes crescendos.", play: null },
+        { name: "Triángulo", range: "—", transp: "Percusión de altura indeterminada", desc: "Brillo cristalino y discreto; ritmo agudo.", play: null }
+      ]
+    },
+    {
+      id: "teclas", name: "Arpa y teclados", desc: "Instrumentos de resonancia y color especial: arpa de pedales, piano, celesta, clave y órgano.",
+      instruments: [
+        { name: "Arpa", range: "Aprox. Do1 – Sol7 (47 cuerdas)", transp: "No transpone", desc: "Siete pedales; arpegios, glissandi, armónicos y acordes.", play: [36, 48, 55, 64, 72, 79, 84] },
+        { name: "Piano", range: "La0 – Do8 (88 teclas)", transp: "No transpone", desc: "Percusivo y resonante; color y ritmo en la orquesta, solos concertantes.", play: [36, 48, 55, 60, 64, 67, 72, 79, 84] },
+        { name: "Celesta", range: "Escrito Do4 – Do7", transp: "Suena una 8ª más aguda", desc: "Láminas y resonadores; sonido dulce y cristalino.", play: [72, 76, 79, 84] },
+        { name: "Clave", range: "Aprox. Fa1 – Fa6 (según el modelo)", transp: "No transpone", desc: "Cuerda pinzada; sonido punzante; música antigua y neoclásica.", play: [48, 55, 60, 64, 67, 72] },
+        { name: "Órgano", range: "Muy amplia (según el instrumento)", transp: "No transpone", desc: "Teclado y viento; solemnidad y masa sonora.", play: [36, 48, 55, 60, 64, 67, 72, 76] }
+      ]
+    }
+  ];
+
+  function orquesta(el, props) {
+    props = props || {};
+    let famId = props.family || ORQ_FAMILIES[0].id;
+    let idx = 0;
+    el.innerHTML = `
+      <div class="w-keys orq-tabs" data-x="tabs"></div>
+      <p class="w-hint" data-x="famdesc" style="margin:8px 0 10px"></p>
+      <div class="orq-insts" data-x="insts"></div>
+      <div class="w-panel orq-detail" data-x="detail"></div>
+      <div class="w-hint">Las audiciones reproducen el registro aproximado con el piano sintetizado de la aplicación: sirven para situar la altura y la extensión, no para imitar el timbre real de cada instrumento.</div>`;
+    const tabsEl = $('[data-x="tabs"]', el), instsEl = $('[data-x="insts"]', el), detEl = $('[data-x="detail"]', el);
+    function curFam() { return ORQ_FAMILIES.find(f => f.id === famId) || ORQ_FAMILIES[0]; }
+    function detail() {
+      const fam = curFam();
+      const ins = fam.instruments[idx] || fam.instruments[0];
+      $('[data-x="famdesc"]', el).textContent = fam.desc;
+      detEl.innerHTML = `
+        <div class="orq-dhead"><h5>${ins.name}</h5><span class="w-tag">${fam.name}</span></div>
+        <div class="orq-rows">
+          <div class="orq-row"><b>Extensión</b><span>${ins.range}</span></div>
+          <div class="orq-row"><b>Transposición</b><span>${ins.transp}</span></div>
+        </div>
+        <p class="orq-desc">${ins.desc}</p>
+        <div class="w-actions">
+          ${ins.play ? `<button type="button" class="btn sm soft" data-x="hear">▶ Escuchar registro</button>` : `<span class="w-hint" style="margin:0">Instrumento sin altura determinada: no tiene extensión melódica.</span>`}
+        </div>`;
+      const hear = $('[data-x="hear"]', detEl);
+      if (hear) hear.addEventListener("click", () => {
+        try { S.stop(); } catch (e) {}
+        S.playTimed(ins.play.map((m, i) => ({ at: i * 0.36, d: 1.1, midis: [m] })), { beat: 1, vel: 0.68 });
+      });
+    }
+    function paint() {
+      const fam = curFam();
+      tabsEl.innerHTML = ORQ_FAMILIES.map(f => `<button type="button" class="key-chip ${f.id === fam.id ? "on" : ""}" data-fam="${f.id}">${f.name}</button>`).join("");
+      $$("[data-fam]", tabsEl).forEach(b => b.addEventListener("click", () => { famId = b.dataset.fam; idx = 0; paint(); }));
+      if (idx >= fam.instruments.length) idx = 0;
+      instsEl.innerHTML = fam.instruments.map((ins, i) => `<button type="button" class="key-chip orq-inst ${i === idx ? "on" : ""}" data-i="${i}">${ins.name}</button>`).join("");
+      $$(".orq-inst", instsEl).forEach(b => b.addEventListener("click", () => { idx = +b.dataset.i; paint(); }));
+      detail();
+    }
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
   /*  Montaje                                                            */
   /* ------------------------------------------------------------------ */
-  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos };
+  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta };
   function mountAll(root) {
     $$("[data-widget]", root).forEach(holder => {
       if (holder.dataset.mounted === "1") return;

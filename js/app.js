@@ -33,7 +33,9 @@
     { id: "entrenamiento", name: "Entrenador auditivo", icon: "♪", desc: "Reconoce de oído intervalos, cualidades de acordes y tipos de cadencia.", w: "entrenamiento", props: {} },
     { id: "especies", name: "Laboratorio de especies (1:1)", icon: "Ⅱ", desc: "Construye un contrapunto nota contra nota sobre un cantus firmus en modo dórico, míralo en el pentagrama rítmico y recibe correcciones automáticas.", w: "especies", props: {} },
     { id: "matriz", name: "Matriz dodecafónica", icon: "▦", desc: "Genera la matriz completa de formas P, I, R y RI de una serie de doce sonidos y escúchalas.", w: "matriz", props: {} },
-    { id: "conjuntos", name: "Calculadora de conjuntos", icon: "∴", desc: "Obtén orden normal, forma prima y vector interválico de cualquier conjunto de clases de altura.", w: "conjuntos", props: {} }
+    { id: "conjuntos", name: "Calculadora de conjuntos", icon: "∴", desc: "Obtén orden normal, forma prima y vector interválico de cualquier conjunto de clases de altura.", w: "conjuntos", props: {} },
+    { id: "formas", name: "Explorador de formas musicales", icon: "▤", desc: "Compara esquemas formales (primario, binario, ternario, rondó, variaciones, fuga y sonata) y escúchalos con sus secciones iluminadas.", w: "formas", props: {} },
+    { id: "orquesta", name: "Explorador de la orquesta", icon: "𝄢", desc: "Recorre las familias de la orquesta, la extensión y la transposición de cada instrumento y escucha su registro.", w: "orquesta", props: {} }
   ];
 
   const FUENTES = [
@@ -71,6 +73,27 @@
       desc: "Manual breve y preciso de contrapunto severo organizado según las cinco especies clásicas de Fux (redondas, blancas, negras, síncopas y contrapunto florido), con la polifonía vocal de Palestrina como estilo de referencia. Estudia las consonancias y disonancias (incluidas las condicionales), el registro y la distancia entre voces, las octavas y quintas paralelas, sucesivas e intermitentes, los cruzamientos, los saltos y su compensación, los saltos compuestos, la varietas, los modos naturales y transportados, la música ficta, las reglas de inicio y final, los criterios positivos de realización (movimiento contrario, clímax, gran salto), cada una de las cinco especies, la nota de paso, el floreo, la cambiata, los saltos en negras, los retardos 7–6, 4–3 y 2–3, las series de síncopas, las fórmulas rítmicas del contrapunto florido, las marchas de negras, el contrapunto libre e imitativo y las fórmulas cadenciales.",
       note: "Es la fuente del Módulo 10 («Taller de contrapunto severo»). Su enfoque complementa el Módulo 6 (Astor): frente a los modelos 1:1, 2:1, 4:1 y retardos, el Manual mantiene la organización en cinco especies y el estilo de Palestrina, y aporta una teoría muy detallada de las octavas y quintas intermitentes, los saltos compuestos y el contrapunto florido. El PDF no tiene capa de texto útil (su texto extraído está mal codificado): el contenido se transcribió mediante reconocimiento óptico de caracteres (OCR) de las páginas escaneadas.",
       chapters: "Introducción + 5 especies + contrapunto libre (pp. 1–31)", link: "#/ruta"
+    },
+    {
+      id: "rimsky", cls: "v6", kind: "Armonía práctica · Escuela rusa", title: "Tratado práctico de armonía", author: "Nikolái Rimsky-Korsakov",
+      meta: "Nueva edición corregida por Maximilian Steinberg · Trad. de Jacobo y Miguel Ficher · Ricordi · 152 pp. escaneadas (PDF)", file: "Tratado Practico de Armonia.pdf",
+      desc: "Tratado clásico de la escuela rusa, organizado en cinco capítulos: nociones preliminares (movimiento de las voces, duplicación, disposición cerrada y abierta, posición melódica, enlace armónico y melódico, relaciones prohibidas); armonización con acordes de una misma tonalidad (enlaces de las tríadas principales, cadencias, semicadencia y frase, cuarta y sexta de paso, grados II, III, VI y VII, sucesiones y cadencias frigias, séptimas, novenas y corales); modulación (tonalidades vecinas, diatónica, desarrollada, inmediata y cromática, falsas relaciones, fórmulas para tonos lejanos y pedal); figuración melódica (notas de paso, auxiliares, retardos y su empleo en corales); y acordes alterados (falsas séptimas, napolitano, quinta rebajada, quinta aumentada, sextas aumentadas, enarmonía, modulaciones improvisas y sucesiones de engaño), con problemas, variaciones y preludios modulantes.",
+      note: "Es la fuente del Módulo 11 («Armonía práctica»). Complementa los módulos 1 a 5 con la escuela práctica rusa: su manera de ordenar los enlaces, las sucesiones frigias, las cadenas de séptimas, las fórmulas de modulación y la figuración melódica. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante reconocimiento óptico (OCR) de las páginas.",
+      chapters: "5 capítulos · problemas y apéndices", link: "#/ruta"
+    },
+    {
+      id: "formas", cls: "v7", kind: "Formas musicales · Análisis", title: "Curso de formas musicales", author: "Joaquín Zamacois",
+      meta: "Editorial Labor · Barcelona · 1959 · 47 pp. escaneadas (PDF)", file: "curso-de-formas-musicales-joaquin-zamacois.pdf",
+      desc: "Curso de análisis formal del Conservatorio Superior Municipal de Música de Barcelona. Estudia la forma musical y sus elementos (tema, motivo y diseño; la frase y el ictus; estructuras binarias y ternarias; procesos tonal y modulante; simetría y asimetría; los pequeños tipos primario, binario y ternario); la fuga completa (sujeto, respuesta real y tonal, contrasujeto, entradas, episodios, estrechos, cadencias, plan formal, fuga escolástica, tipo francés, doble fuga y formas afines); la sonata clásica y sus tiempos (tiempo vivo inicial, tiempo lento, minué y scherzo, rondó y rondó-sonata, sonata posclásica y cíclica); el cuarteto, la sinfonía y el concierto; la obertura y el preludio; el poema sinfónico, el ballet y las ilustraciones musicales; y la música profana y dramática (cantata, oratorio, ópera y concertantes).",
+      note: "Es la fuente de los Módulos 12 y 13. Aporta el vocabulario y los esquemas del análisis formal y completa el estudio de la frase del Módulo 2 y del contrapunto imitado de los módulos 7 y 8. El escaneo disponible comprende los capítulos I, II y V–VIII (los capítulos III, variación, y IV, suite, solo figuran en el índice). El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      chapters: "Cap. I–II y V–VIII · apéndices", link: "#/ruta"
+    },
+    {
+      id: "orquestacion", cls: "v8", kind: "Orquestación · Instrumentación", title: "Orquestación", author: "Walter Piston",
+      meta: "Trad. de Ramón Barce, Llorenç Barber y Alicia Perris · Real Musical, Madrid · 488 pp. escaneadas (PDF)", file: "orquestacion-walter-piston-pdf.pdf",
+      desc: "Tratado de orquestación en tres partes. La primera estudia los instrumentos de la orquesta y sus técnicas: cuerdas (violín, viola, violonchelo, contrabajo), maderas (flauta, oboe, clarinete, fagot y sus auxiliares), metales (trompa, trompeta, trombón, tuba), percusión, arpa e instrumentos de teclado. La segunda analiza la orquestación a través de siete tipos de textura (unísono orquestal; melodía con acompañamiento; melodía secundaria; escritura a varias voces; textura contrapuntística; acordes; textura compleja). La tercera propone problemas prácticos: orquestación de una melodía, fondo y acompañamiento, orquestación de acordes, voz principal y contrapunto.",
+      note: "Es la fuente del Módulo 14. Aporta el conocimiento de los instrumentos, sus extensiones, transposiciones y recursos, y un método para analizar y practicar la orquestación. El prólogo de Ramón Barce sitúa la obra y recomienda escuchar música en vivo. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      chapters: "3 partes · 29 capítulos", link: "#/ruta"
     }
   ];
 
@@ -221,7 +244,9 @@
     entrenamiento: { icon: "♪", tag: "Entrena el oído" },
     especies: { icon: "Ⅱ", tag: "Laboratorio de contrapunto" },
     matriz: { icon: "▦", tag: "Laboratorio serial" },
-    conjuntos: { icon: "∴", tag: "Calculadora" }
+    conjuntos: { icon: "∴", tag: "Calculadora" },
+    formas: { icon: "▤", tag: "Esquemas y escucha" },
+    orquesta: { icon: "♩", tag: "Instrumentos y familias" }
   };
   const NOTE_META = {
     clave: { title: "Idea clave", icon: "★" }, ojo: { title: "Cuidado con esto", icon: "!" },
@@ -323,7 +348,7 @@
             <span class="hero-logo"><img src="logo.png" alt="UNEARTE" width="544" height="367"></span>
           </div>
           <h1>Armonía y Contrapunto:<br><em>de la tríada al siglo XX</em></h1>
-          <p>Una ruta completa de aprendizaje construida a partir de cinco obras de referencia —Lárez, Astor, Piston y Fernández de Larrinoa— con la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
+          <p>Una ruta completa de aprendizaje construida a partir de ocho obras de referencia —Lárez, Astor, Piston, Fernández de Larrinoa, Rimsky-Korsakov y Zamacois— con la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#/leccion/${(next || ALL_LESSONS[0]).id}">${o.done ? "Continuar la ruta" : "Comenzar la ruta"} ${ICON.arrowRight}</a>
             <a class="btn ghost" href="#/ruta">Explorar el programa</a>
@@ -351,7 +376,7 @@
         </div>
       </div>
 
-      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Once módulos que avanzan desde los materiales de la música hasta el contrapunto y la armonía del siglo XX, con un taller final de contrapunto severo en cinco especies. Entra en cualquier módulo para ver sus lecciones.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
+      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Quince módulos que avanzan desde los materiales de la música hasta el contrapunto, las formas musicales y la orquestación: incluyen un taller de contrapunto severo en cinco especies, un método práctico de armonía y un recorrido por las formas y la orquesta. Entra en cualquier módulo para ver sus lecciones.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
       <div class="mod-grid">${modCards}</div>
 
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
@@ -362,7 +387,7 @@
         <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al final, un examen aleatorio de 20 preguntas y tu cuaderno de apuntes.</p></div>
       </div>
 
-      <div class="section-head"><div><h2>Cinco obras, una ruta</h2><p>El programa está trazado sobre los contenidos de los PDF que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
+      <div class="section-head"><div><h2>Ocho obras, una ruta</h2><p>El programa está trazado sobre ocho obras de referencia: los tratados de armonía, contrapunto, formas musicales y orquestación que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
       <div class="sources-strip">
         ${FUENTES.map(f => `<div class="source-mini"><b>${esc(f.title)}</b><span>${esc(f.author)} · ${esc(f.chapters)}</span></div>`).join("")}
       </div>
@@ -414,7 +439,7 @@
       <div class="page-head">
         <div class="eyebrow">Programa del curso</div>
         <h1>Ruta de aprendizaje</h1>
-        <p>Un recorrido progresivo en once módulos: fundamentos, armonía diatónica, frase y cadencia, cromatismo y tonalidad ensanchada, acordes extendidos, contrapunto modal y tonal, música del siglo XX y un taller final de contrapunto severo según el Manual de Fernández de Larrinoa. Cada módulo se apoya en capítulos o páginas concretas de tus fuentes y termina con un proyecto práctico.</p>
+        <p>Un recorrido progresivo en quince módulos: fundamentos, armonía diatónica, frase y cadencia, cromatismo y tonalidad ensanchada, acordes extendidos, contrapunto modal y tonal, música del siglo XX, un taller de contrapunto severo según el Manual de Fernández de Larrinoa, un método práctico de armonía según Rimsky-Korsakov, dos módulos de formas musicales según Zamacois y un módulo de orquestación según Piston. Cada módulo se apoya en capítulos o páginas concretas de tus fuentes y termina con un proyecto práctico.</p>
       </div>
       <div class="route-intro">
         <span class="chip accent lg">${ICON.layers} ${MODULES.length} módulos</span>
@@ -699,7 +724,7 @@
     </a>`).join("");
     const html = `<div class="page">
       <div class="page-head"><div class="eyebrow">Laboratorios interactivos</div><h1>Herramientas para pensar la música</h1>
-      <p>Nueve laboratorios para escuchar, construir y comprobar los conceptos del curso. Úsalos durante las lecciones o vuelve a ellos cuando necesites analizar una obra, entrenar el oído o preparar un ejercicio.</p></div>
+      <p>Once laboratorios para escuchar, construir y comprobar los conceptos del curso. Úsalos durante las lecciones o vuelve a ellos cuando necesites analizar una obra, entrenar el oído, explorar una forma musical o preparar un ejercicio.</p></div>
       <div class="tool-grid">${cards}</div>
       <div class="note fuente" style="margin-top:24px"><div class="note-ico">§</div><div><b class="note-title">Sobre el sonido</b><p>Todas las herramientas generan el sonido en tu propio navegador (síntesis de piano con Web Audio API); no se descarga ningún archivo de audio. Pulsa primero un botón de escucha para activar el audio.</p></div></div>
     </div>`;
@@ -798,7 +823,7 @@
         <div class="step-card"><span class="n">④</span><h3>Uso universitario</h3><p>La herramienta sirve como guía de estudio autónomo, material de apoyo para asignaturas de Armonía y Contrapunto, preparación de exámenes y portafolio de ejercicios con apuntes incluidos.</p></div>
       </div>
 
-      <div class="note clave" style="margin-top:24px"><div class="note-ico">★</div><div><b class="note-title">Sobre las ediciones</b><p>Armonía I y II (Violeta Lárez) y Contrapunto para Hoy (Miguel Astor) son ediciones de la Universidad Nacional Experimental de las Artes (UNEARTE). Armonía, de Walter Piston, corresponde a la edición española del texto clásico de armonía tonal. Los ejemplos musicales de esta aplicación son elaboraciones didácticas propias inspiradas en los conceptos de esas obras; no se reproducen las partituras escaneadas de los libros.</p></div></div>
+      <div class="note clave" style="margin-top:24px"><div class="note-ico">★</div><div><b class="note-title">Sobre las ediciones</b><p>Armonía I y II (Violeta Lárez) y Contrapunto para Hoy (Miguel Astor) son ediciones de la Universidad Nacional Experimental de las Artes (UNEARTE). Armonía y Orquestación, de Walter Piston, corresponden a ediciones españolas de sus tratados clásicos. El Tratado práctico de armonía de Nikolái Rimsky-Korsakov (edición corregida por Maximilian Steinberg, traducción de Jacobo y Miguel Ficher, Ricordi) y el Curso de formas musicales de Joaquín Zamacois (Editorial Labor, 1959) completan las fuentes de esta ruta. Los ejemplos musicales de esta aplicación son elaboraciones didácticas propias inspiradas en los conceptos de esas obras; no se reproducen las partituras escaneadas de los libros. La versión publicada en línea no incluye los PDF originales.</p></div></div>
     </div>`;
     return { title: "Fuentes y bibliografía", crumbs: [{ t: "Inicio", href: "#/inicio" }, { t: "Fuentes" }], html, view: "fuentes" };
   }
