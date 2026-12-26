@@ -619,7 +619,7 @@
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
       <div class="steps-grid">
         <div class="step-card"><span class="n">1</span><h3>Comprende lo esencial</h3><p>Objetivos claros, teoría seleccionada de los textos y avisos sobre los errores frecuentes. Sin relleno.</p></div>
-        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Las cápsulas animadas de los Módulos 00 y 01 resumen cada lección con voz y movimiento; los laboratorios te dejan manipular la teoría.</p></div>
+        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Las cápsulas animadas de los Módulos 00, 01 y 02 resumen cada lección con voz y movimiento; los laboratorios te dejan manipular la teoría.</p></div>
         <div class="step-card"><span class="n">3</span><h3>Resuelve y compruébate</h3><p>Ejercicios prácticos con pistas y soluciones, más un repaso de tres preguntas por lección con retroalimentación inmediata.</p></div>
         <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al completar cada periodo obtienes un certificado simbólico y al final te esperan el perfil de egreso, el examen y tu cuaderno de apuntes.</p></div>
       </div>

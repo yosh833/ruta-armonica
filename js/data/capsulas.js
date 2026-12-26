@@ -1,6 +1,6 @@
 /* ==========================================================================
    Ruta Armónica · Cápsulas animadas nativas
-   Módulos 00 y 01 · Fundamentos del lenguaje musical y Armonía diatónica
+   Módulos 00–02 · Fundamentos, Armonía diatónica y Frase, cadencia y melodía
    Cada escena tiene: id (para el audio de narración), caption, narrate,
    html, staff opcional y cues de audio opcionales.
    El motor (js/capsulas.js) añade duración y narración desde capsulas_audio.js.
@@ -1349,6 +1349,611 @@
             ${card("3 · Cuatro voces", "Revisa el equilibrio y las paralelas.", "green", 2)}
           </div>`,
         cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L1 · Período, frase y melodía                                        */
+  /* ---------------------------------------------------------------------- */
+  C.m2l1 = {
+    id: "m2l1",
+    kicker: "Módulo 02",
+    title: "Período, frase y melodía",
+    subtitle: "Antecedente y consecuente; la melodía como línea con función y estructura.",
+    scenes: [
+      {
+        id: "m2l1-01",
+        caption: "Período = dos frases: antecedente (abierto) + consecuente (cerrado).",
+        narrate: "El período es el más pequeño pensamiento musical cerrado. Normalmente consta de dos frases de cuatro compases: el antecedente pregunta y deja la armonía abierta; el consecuente responde y cierra.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 01</div>
+          <h1 class="cap-h1">Período, frase<br><em>y melodía</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Un período son dos frases que se preguntan y se responden.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Antecedente</h3><p>Compases 1–4. Plantea la idea y termina en <strong>semicadencia</strong>: la armonía queda abierta.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3"><h3>Consecuente</h3><p>Compases 5–8. Retoma el impulso y cierra en <strong>cadencia perfecta</strong> sobre la tónica.</p></div>
+          </div>`,
+        cues: [{ at: 5.0, kind: "progress", chords: [["C3", "E3", "G3", "C4"], ["F3", "A3", "C4", "F4"], ["C3", "E3", "G3", "C4"], ["G3", "B3", "D4", "G4"]], each: 1.0, dur: 0.9, vel: 0.4 }]
+      },
+      {
+        id: "m2l1-02",
+        caption: "Antecedente: T–S–T–D (semicadencia). Consecuente: T–SII–D7–T (cadencia perfecta).",
+        narrate: "Mira este período de ocho compases en Do mayor. El antecedente hace tónica, subdominante, tónica y dominante: se queda en semicadencia. El consecuente retoma la tónica, pasa por el segundo grado, la dominante séptima y cierra en tónica: cadencia perfecta.",
+        html: `<div class="cap-kicker">Un período de 8 compases</div>
+          <h2 class="cap-h2">Pregunta y respuesta</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Antecedente · compases 1–4</h3><p><strong>T – S – T – D</strong><br>Termina en semicadencia, sobre la dominante.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Consecuente · compases 5–8</h3><p><strong>T – SII – D7 – T</strong><br>Retoma la tónica y cierra en cadencia perfecta.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">El consecuente reutiliza el impulso inicial, pero <strong>cambia el final</strong> para cerrar.</p>`,
+        cues: [{ at: 3.4, kind: "progress", chords: [["C3", "E3", "G3", "C4"], ["F3", "A3", "C4", "F4"], ["C3", "E3", "G3", "C4"], ["G3", "B3", "D4", "G4"], ["C3", "E3", "G3", "C4"], ["D3", "F3", "A3", "D4"], ["G3", "B3", "D4", "F4"], ["C3", "E3", "G3", "C4"]], each: 0.95, dur: 0.85, vel: 0.4 }]
+      },
+      {
+        id: "m2l1-03",
+        caption: "La melodía tiene perfil, clímax y reposo: notas reales en lo fuerte, extrañas en lo débil.",
+        narrate: "La melodía de una frase tonal no es una sucesión casual de notas: tiene un perfil, comienza, alcanza un clímax y desciende hacia el reposo. En los tiempos fuertes suelen estar las notas reales del acorde; en los débiles, las notas extrañas.",
+        html: `<div class="cap-kicker">La melodía</div>
+          <h2 class="cap-h2">Función y estructura de una línea</h2>
+          <div class="cap-row center" style="margin-top:10px">
+            <svg class="cap-wave" viewBox="0 0 420 90" role="img" aria-label="Arco melódico con clímax">
+              <path class="cap-draw" pathLength="1" d="M10 74 C 70 70, 120 58, 170 40 S 250 8, 300 30 S 365 62, 410 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="10" y1="76" x2="410" y2="76" stroke="currentColor" stroke-width="1" opacity=".25"/>
+            </svg>
+          </div>
+          <div class="cap-grid three" style="margin-top:10px">
+            ${pill("Perfil", "gold")}${pill("Clímax preparado", "red")}${pill("Reposo", "green")}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Los tiempos fuertes llevan <strong>notas reales</strong>; los débiles admiten <strong>notas extrañas</strong> que adornan la línea.</p>`,
+        cues: [{ at: 6.0, kind: "seq", notes: ["C5", "E5", "G5", "E5", "C5"], step: 0.42, dur: 0.55, vel: 0.42 }]
+      },
+      {
+        id: "m2l1-04",
+        caption: "Célula → inciso → frase → período: unidades formales de complejidad creciente.",
+        narrate: "La forma se organiza en unidades cada vez más amplias: la célula es el gesto mínimo con identidad; el inciso la desarrolla en uno o dos compases; la frase presenta una idea completa; y el período reúne dos frases que se responden.",
+        html: `<div class="cap-kicker">Unidades formales</div>
+          <h2 class="cap-h2">De la célula al período</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Célula", "1–2 tiempos. El gesto mínimo con identidad: un intervalo y un ritmo.", "gold", 0)}
+            ${card("Inciso", "1–2 compases. Una célula que se reconoce como pequeña unidad.", "gold", 1)}
+            ${card("Frase", "Una idea completa, con principio, desarrollo y cadencia.", "green", 2)}
+            ${card("Período", "Dos frases: antecedente y consecuente.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m2l1-05",
+        caption: "Escucha dónde pregunta y dónde responde: cadencias, notas largas y cambios de registro separan frases.",
+        narrate: "Antes de analizar acordes, escucha la música y pregunta: ¿dónde pregunta y dónde responde? ¿Dónde respira? Las frases suelen separarse por cadencias, por notas largas o por cambios de registro. El ritmo armónico también colabora: se acelera para impulsar y se frena para reposar.",
+        html: `<div class="cap-kicker">Escuchar la forma</div>
+          <h2 class="cap-h2">Antes de cifrar, respira con la música</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>¿Dónde pregunta?</h3><p>Semicadencias, notas largas, cambios de registro. El antecedente suele quedarse «en el aire».</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>¿Dónde responde?</h3><p>Cadencia en tónica, reposo, estabilidad. El consecuente cierra lo que el antecedente abrió.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px"><strong>Ritmo armónico:</strong> se acelera para impulsar la frase y se frena para reposar en la cadencia.</p>`
+      },
+      {
+        id: "m2l1-06",
+        caption: "Un período es una pregunta que se responde: la forma nace del equilibrio entre repetición y cambio.",
+        narrate: "En resumen: el período es una pregunta que se responde. El antecedente abre la tensión y el consecuente la resuelve. La forma nace del equilibrio entre lo que se repite y lo que cambia, entre la memoria y la sorpresa.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Pregunta y respuesta</h2>
+          <p class="cap-lead" style="margin-top:8px">Antecedente que abre · consecuente que cierra · melodía con perfil y clímax · ritmo armónico que impulsa y reposa.</p>
+          <div class="cap-row" style="margin-top:12px">${pill("Período", "gold")}${pill("Frase", "green")}${pill("Melodía", "red")}${pill("Cadencia", "gold")}</div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L2 · Cadencias: la puntuación del discurso musical                   */
+  /* ---------------------------------------------------------------------- */
+  C.m2l2 = {
+    id: "m2l2",
+    kicker: "Módulo 02",
+    title: "Cadencias: la puntuación del discurso musical",
+    subtitle: "Perfecta, plagal, semicadencia, rota y las cadencias modales.",
+    scenes: [
+      {
+        id: "m2l2-01",
+        caption: "Cadencia = enlace de acordes que produce reposo y define la tonalidad. Conclusivas vs. no conclusivas.",
+        narrate: "Una cadencia es el enlace de acordes que produce sensación de reposo y define la tonalidad. Las hay conclusivas, que terminan en tónica fundamental, y no conclusivas, que dejan la música abierta.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 02</div>
+          <h1 class="cap-h1">Cadencias:<br><em>la puntuación</em> del discurso</h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cada cadencia indica si la frase cierra, respira, engaña o se queda abierta.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Conclusivas</h3><p>Terminan en <strong>tónica fundamental</strong>: perfecta y plagal.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>No conclusivas</h3><p>Dejan la armonía abierta o engañan: semicadencia y rota.</p></div>
+          </div>`
+      },
+      {
+        id: "m2l2-02",
+        caption: "Perfecta D–T: ambos fundamentales, tónica en 8.ª y en tiempo fuerte, sensible resuelta.",
+        narrate: "La cadencia perfecta o auténtica enlaza la dominante con la tónica. Para ser conclusiva, ambos acordes deben estar en estado fundamental, la tónica en octava y en tiempo fuerte, y la sensible debe resolver subiendo a la tónica.",
+        html: `<div class="cap-kicker">La cadencia perfecta</div>
+          <h2 class="cap-h2">D – T: el cierre más firme</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>D · dominante</h3><p>Estado fundamental. La sensible (VII) atrae hacia la tónica.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>T · tónica</h3><p>Estado fundamental, con la <strong>fundamental en el soprano</strong> (8.ª) y en tiempo fuerte.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Sensible ↑ tónica", "green")}${pill("Sin inversiones", "gold")}${pill("Tiempo fuerte", "red")}</div>`,
+        cues: [{ at: 8.6, kind: "progress", chords: [["G3", "B3", "D4", "G4"], ["C3", "E3", "G3", "C4"]], each: 1.35, dur: 1.2, vel: 0.45 }]
+      },
+      {
+        id: "m2l2-03",
+        caption: "S – D (doble retardo 4–3 y 6–5) – D – T: la gran cadencia perfecta, la conclusión más enfática.",
+        narrate: "La gran cadencia perfecta añade la subdominante y el doble retardo de la dominante: subdominante, dominante con cuarta y sexta, dominante y tónica. Es la conclusión más enfática del sistema tonal.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La gran cadencia perfecta</div>
+          <h2 class="cap-h2">S – D (ret.) – D – T</h2>
+          <div style="margin-top:10px">${staffBox(0, "Gran cadencia perfecta en Do mayor")}</div>
+          <p class="cap-text" style="margin-top:8px">El <strong>doble retardo</strong> (4.ª y 6.ª sobre Sol) retrasa la tercera y la quinta de la dominante: 4–3 y 6–5.</p>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["F4", "A4", "C5"], l: "S", s: "subdominante" },
+          { n: ["G4", "C5", "E5"], l: "D ret.", s: "4–3, 6–5" },
+          { n: ["G4", "B4", "D5", "G5"], l: "D", s: "dominante" },
+          { n: ["C4", "E4", "G4", "C5"], l: "T", s: "8.ª en el soprano" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.45 }]
+      },
+      {
+        id: "m2l2-04",
+        caption: "Plagal S–T: suave y solemne. Semicadencia T/S–D: reposo abierto.",
+        narrate: "La cadencia plagal enlaza la subdominante con la tónica: su atracción es menor y suena suave y solemne, por eso se llama también eclesiástica. La semicadencia enlaza la tónica o la subdominante con la dominante: deja un reposo abierto, típico del antecedente.",
+        html: `<div class="cap-kicker">Otras dos puntuaciones</div>
+          <h2 class="cap-h2">Plagal y semicadencia</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Plagal · S – T</h3><p><strong>Fa → Do.</strong> Suave y solemne; menos decisiva que la perfecta. Frecuente tras una perfecta o en música religiosa.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Semicadencia · T/S – D</h3><p><strong>Do → Sol</strong> o <strong>Fa → Sol.</strong> Reposo abierto, sin cierre definitivo: la frase queda suspendida.</p></div>
+          </div>`,
+        cues: [
+          { at: 7.0, kind: "progress", chords: [["F3", "A3", "C4", "F4"], ["C3", "E3", "G3", "C4"]], each: 1.2, dur: 1.05, vel: 0.42 },
+          { at: 9.6, kind: "progress", chords: [["C3", "E3", "G3", "C4"], ["G3", "B3", "D4"]], each: 1.1, dur: 1.0, vel: 0.4 }
+        ]
+      },
+      {
+        id: "m2l2-05",
+        caption: "Rota: D7 → TVI (Sol7 → La menor). La dominante engaña y la frase continúa.",
+        narrate: "La cadencia rota ocurre cuando después de la dominante suena un acorde distinto de la tónica esperada. El caso más frecuente es dominante séptima a sexto grado: en Do mayor, Sol séptima a La menor. Es un engaño que prolonga la frase.",
+        html: `<div class="cap-kicker">La cadencia rota</div>
+          <h2 class="cap-h2">D7 → TVI: un engaño que prolonga</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            <div class="cap-card red cap-anim" style="--i:0;text-align:center;flex:0 1 190px"><div class="cap-big" style="font-size:1.9rem">D7</div><p style="margin-top:4px">Sol–Si–Re–Fa</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.7rem">→</div>
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center;flex:0 1 190px"><div class="cap-big" style="font-size:1.9rem">TVI</div><p style="margin-top:4px">La–Do–Mi</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:12px">La sensible <strong>Si sube a Do</strong> (tercera de La menor): la resolución es regular, pero la tónica esperada no llega.</p>`,
+        cues: [{ at: 6.6, kind: "progress", chords: [["G3", "B3", "D4", "F4"], ["A3", "C4", "E4", "A4"]], each: 1.4, dur: 1.25, vel: 0.42 }]
+      },
+      {
+        id: "m2l2-06",
+        caption: "Cadencias modales: frigia s–D (Re m → Mi M en La menor) · dórica S–t · eólica d–t.",
+        narrate: "En modo menor, Lárez estudia tres giros modales: la cadencia frigia, con subdominante menor y dominante mayor, como Re menor a Mi mayor en La menor; la dórica, con subdominante mayor y tónica menor; y la eólica, con dominante menor y tónica menor.",
+        html: `<div class="cap-kicker">Cadencias modales</div>
+          <h2 class="cap-h2">Tres giros del modo menor</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Frigia · s – D</h3><p>Subdominante menor → dominante mayor.<br><strong>En La menor: Re m → Mi M.</strong></p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Dórica · S – t</h3><p>Subdominante mayor → tónica menor, gracias a la <strong>sexta dórica</strong>.</p></div>
+            <div class="cap-card cap-anim" style="--i:2"><h3>Eólica · d – t</h3><p>Dominante menor → tónica menor: el VII natural tiende a bajar al VI.</p></div>
+          </div>`,
+        cues: [{ at: 6.0, kind: "progress", chords: [["D3", "F3", "A3"], ["E3", "G#3", "B3"]], each: 1.3, dur: 1.15, vel: 0.42 }]
+      },
+      {
+        id: "m2l2-07",
+        caption: "Perfecta cierra · plagal serena · semicadencia pregunta · rota engaña.",
+        narrate: "Cada cadencia es una puntuación: la perfecta cierra con fuerza; la plagal cierra con serenidad; la semicadencia deja una pregunta; la rota engaña y prolonga el discurso. Y la gran cadencia perfecta combina subdominante, doble retardo, dominante y tónica.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">La puntuación de la frase</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Perfecta", "D–T. Cierra con fuerza.", "gold", 0)}
+            ${card("Plagal", "S–T. Suave y solemne.", "green", 1)}
+            ${card("Semicadencia", "T/S–D. Pregunta abierta.", "red", 2)}
+            ${card("Rota", "D7–TVI. Engaña y prolonga.", "gold", 3)}
+          </div>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L3 · Armonización de melodías                                        */
+  /* ---------------------------------------------------------------------- */
+  C.m2l3 = {
+    id: "m2l3",
+    kicker: "Módulo 02",
+    title: "Armonización de melodías",
+    subtitle: "De la melodía a la armonización a cuatro voces: reglas, bajo y revisión.",
+    scenes: [
+      {
+        id: "m2l3-01",
+        caption: "Armonizar una melodía es decidir qué función corresponde a cada nota.",
+        narrate: "Armonizar una melodía es decidir qué función corresponde a cada nota. En una melodía tonal, una misma nota puede pertenecer a varias funciones; el contexto, la métrica y la dirección melódica ayudan a elegir.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 03</div>
+          <h1 class="cap-h1">Armonización<br><em>de melodías</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cada nota de la melodía puede pertenecer a varias funciones. El contexto decide.</p>
+          <div class="cap-row" style="margin-top:14px">${pill("Melodía", "gold")}${pill("Notas fuertes", "green")}${pill("Función", "red")}${pill("Cadencias", "gold")}</div>`
+      },
+      {
+        id: "m2l3-02",
+        caption: "Do: T o S · Re: S o D · Sol: D o T. En nivel inicial: Mi→T, Fa→S, La→S, Si→D (sensible).",
+        narrate: "Una misma nota puede pertenecer a varias funciones: Do puede ser tónica o quinta de Fa; Re, sexta de Fa o quinta de Sol; Sol, dominante o quinta de Do. En el nivel inicial, Mi se armoniza con tónica, Fa con subdominante, La con subdominante y Si con dominante, porque es la sensible y debe resolver en Do.",
+        html: `<div class="cap-kicker">Qué función puede cumplir cada nota</div>
+          <h2 class="cap-h2">Notas ambiguas y notas claras</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Do</h3><p><strong>T</strong> como fundamental · <strong>S</strong> como quinta de Fa.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Re</h3><p><strong>S</strong> como sexta de Fa · <strong>D</strong> como quinta de Sol. Preferible S al inicio; D cerca de cadencias.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Sol</h3><p><strong>D</strong> como fundamental · <strong>T</strong> como quinta de Do. Decide la dirección.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Mi → T (3.ª)", "gold")}${pill("Fa → S", "green")}${pill("La → S", "green")}${pill("Si → D (sensible)", "red")}</div>`,
+        cues: [{ at: 8.5, kind: "progress", chords: [["C3", "E3", "G3"], ["F3", "A3", "C4"], ["G3", "B3", "D4"], ["C3", "E3", "G3"]], each: 1.05, dur: 0.92, vel: 0.36 }]
+      },
+      {
+        id: "m2l3-03",
+        caption: "T al inicio y al final · D con T · repetición: cambia función · salto: cambia posición · evita la síncopa armónica.",
+        narrate: "Las reglas iniciales de Lárez: primera y última nota, tónica, la última en estado fundamental; la dominante solo se enlaza con la tónica; si se repite la tónica o la dominante, cambia la función; si la melodía salta entre notas de un mismo acorde, cambia la posición; y evita repetir en tiempo fuerte el acorde del tiempo débil anterior.",
+        html: `<div class="cap-kicker">Reglas iniciales de Lárez</div>
+          <h2 class="cap-h2">Comenzar a armonizar</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · Extremos", "Primera y última nota: <strong>tónica</strong>. La última, en estado fundamental.", "gold", 0)}
+            ${card("2 · Dominante", "La <strong>D</strong> solo se enlaza con <strong>T</strong>; la sensible resuelve en Do.", "red", 1)}
+            ${card("3 · Repetición", "Si se repite <strong>I</strong> o <strong>V</strong>, cambia la función.", "green", 2)}
+            ${card("4 · Salto", "Si la melodía salta entre notas del mismo acorde, cambia la <strong>posición</strong>.", "green", 3)}
+            ${card("5 · Ritmo", "Evita repetir en tiempo fuerte el acorde del tiempo débil anterior.", "red", 4)}
+            ${card("6 · Cadencias", "Señala las cadencias antes de rellenar las voces internas.", "gold", 5)}
+          </div>`
+      },
+      {
+        id: "m2l3-04",
+        caption: "Graves → disposición cerrada; agudos → abierta. Entre Sol4 y Re5, cualquiera.",
+        narrate: "La posición de la melodía en la escala y su registro orientan la disposición: las notas graves piden disposición cerrada; las agudas, abierta. Entre Sol y Re puede usarse cualquiera de las dos. Y recuerda que la melodía no tiene que estar siempre en el soprano.",
+        html: `<div class="cap-kicker">Registro y disposición</div>
+          <h2 class="cap-h2">La melodía orienta la disposición</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Notas graves</h3><p>Por debajo de Sol central: mejor <strong>disposición cerrada</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Notas agudas</h3><p>Por encima de Re agudo: preferentemente <strong>disposición abierta</strong>.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Entre <strong>Sol4 y Re5</strong> puede usarse cualquiera. Si el soprano salta entre notas de un mismo acorde, cambia la disposición o la posición.</p>`
+      },
+      {
+        id: "m2l3-05",
+        caption: "Do–La–Sol–Fa–Mi–Re–Do: T–S–T–S–T–D–T. El Re pertenece a la dominante y prepara la cadencia.",
+        narrate: "Escucha esta melodía en Do mayor: Do, La, Sol, Fa, Mi, Re, Do. La armonía la sostiene con tónica, subdominante, tónica, subdominante, tónica, dominante y tónica. Fíjate en el Re: pertenece a la dominante y prepara la cadencia perfecta.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Do–La–Sol–Fa–Mi–Re–Do</h2>
+          <div style="margin-top:10px">${staffBox(0, "Armonización de una melodía en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("T", "gold")}${pill("S", "green")}${pill("T", "gold")}${pill("S", "green")}${pill("T", "gold")}${pill("D", "red")}${pill("T", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C5"], l: "T", s: "Do" }, { n: ["A4"], l: "S", s: "La" }, { n: ["G4"], l: "T", s: "Sol" },
+          { n: ["F4"], l: "S", s: "Fa" }, { n: ["E4"], l: "T", s: "Mi" }, { n: ["D4"], l: "D", s: "Re" }, { n: ["C4"], l: "T", s: "Do" }
+        ] }],
+        cues: [{ at: 1.8, kind: "staff", slot: 0, each: 1.05, dur: 0.9, vel: 0.45 }]
+      },
+      {
+        id: "m2l3-06",
+        caption: "T6 y el 6/4 cadencial permiten un bajo fluido: Do–Mi–Fa–Sol–Sol–Do.",
+        narrate: "La primera inversión permite que el bajo camine por grado conjunto. Mira este bajo: Do, Mi, Fa, Sol, Sol, Do. La tónica en primera inversión sube el bajo de Do a Mi; luego vienen Fa y Sol; el seis cuatro cadencial retrasa la dominante y la cadencia cierra en tónica.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Un bajo que camina</div>
+          <h2 class="cap-h2">T6 y 6/4 cadencial</h2>
+          <div style="margin-top:10px">${staffBox(0, "Armonización con primera inversión: bajo fluido")}</div>
+          <p class="cap-text" style="margin-top:8px">Bajo: <strong>Do–Mi–Fa–Sol–Sol–Do</strong> · T–T6–S–D6/4–D–T.</p>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" },
+          { n: ["E3", "G3", "C4", "E4"], l: "T6", s: "Do/Mi" },
+          { n: ["F3", "A3", "C4", "F4"], l: "S", s: "Fa" },
+          { n: ["G3", "C4", "E4", "G4"], l: "D 6/4", s: "cadencial" },
+          { n: ["G3", "B3", "D4", "G4"], l: "D", s: "Sol" },
+          { n: ["C3", "C3", "E3", "G3"], l: "T", s: "incompleta" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.25, dur: 1.1, vel: 0.44 }]
+      },
+      {
+        id: "m2l3-07",
+        caption: "Método: melodía → cadencias → bajo → voces internas → revisión. No hay una única solución correcta.",
+        narrate: "El método: analiza la melodía y sus notas fuertes; planifica las cadencias antes de rellenar las voces; construye un bajo fluido, usando inversiones cuando convenga; completa las voces internas y revisa las reglas. No hay una única solución correcta: hay soluciones bien conducidas.",
+        html: `<div class="cap-kicker">Pasos para armonizar</div>
+          <h2 class="cap-h2">De la melodía a las cuatro voces</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Melodía", "Señala notas fuertes, grado y posibles funciones.", "gold", 0)}
+            ${card("2 · Cadencias", "Decide dónde abre y dónde cierra la frase.", "gold", 1)}
+            ${card("3 · Bajo", "Construye una línea fluida; usa inversiones si ayuda.", "green", 2)}
+            ${card("4 · Revisa", "Voces internas, duplicaciones, paralelas, sensible y síncopa.", "green", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">No hay una única solución correcta: hay <strong>soluciones bien conducidas</strong>.</p>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.7, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L4 · El análisis armónico y la estructura de la frase                */
+  /* ---------------------------------------------------------------------- */
+  C.m2l4 = {
+    id: "m2l4",
+    kicker: "Módulo 02",
+    title: "El análisis armónico y la estructura de la frase",
+    subtitle: "Un método en siete pasos, cifrados y problemas del análisis.",
+    scenes: [
+      {
+        id: "m2l4-01",
+        caption: "Analizar es explicar: lo que se ve, lo que se deduce y lo que se interpreta.",
+        narrate: "Analizar una frase tonal es explicar cómo funciona. Un buen análisis distingue capas: lo que se ve en la partitura, notas, cifras y cadencias; lo que se deduce, como la función, la tonalidad y la forma; y lo que se interpreta, como el efecto expresivo.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 04</div>
+          <h1 class="cap-h1">Análisis armónico<br><em>y estructura</em> de la frase</h1>
+          <div class="cap-grid three" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Lo que se ve</h3><p>Notas, cifras, cadencias, textura.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Lo que se deduce</h3><p>Función, tonalidad, forma, proceso.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Lo que se interpreta</h3><p>Efecto expresivo, intención, carácter.</p></div>
+          </div>`
+      },
+      {
+        id: "m2l4-02",
+        caption: "Método: escuchar → delimitar → tonalidad → cifrar → analizar acordes → voces → interpretar.",
+        narrate: "El método en siete pasos: primero escucha y describe la textura, el carácter y el tempo; delimita frases y cadencias; determina la tonalidad con la armadura y las cadencias; segmenta la armonía y elige un cifrado; analiza cada acorde; revisa la conducción de voces; y por último interpreta, relacionando los hallazgos con la forma y la expresión.",
+        html: `<div class="cap-kicker">Método en siete pasos</div>
+          <h2 class="cap-h2">Del oído al comentario</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Escucha", "Textura, carácter, tempo, instrumentos.", "gold", 0)}
+            ${card("2 · Delimita", "Frases, semifrases, período y cadencias.", "gold", 1)}
+            ${card("3 · Tonalidad", "Armadura, cadencias, alteraciones, dominantes.", "gold", 2)}
+            ${card("4 · Cifra", "Segmenta el ritmo armónico y elige un cifrado coherente.", "green", 3)}
+            ${card("5 · Acordes", "Función, estado, duplicaciones, notas extrañas.", "green", 4)}
+            ${card("6 · Voces", "Movimientos, paralelas, líneas del bajo y del soprano.", "green", 5)}
+            ${card("7 · Interpreta", "Relaciona los hallazgos con la forma y la expresión.", "red", 6)}
+          </div>`
+      },
+      {
+        id: "m2l4-03",
+        caption: "Romano (Piston): I, ii, V7, vi. Funcional (Lárez): T, S, D, SII, D7. Bajo cifrado: 5/3, 6, 7, 2.",
+        narrate: "Elige un cifrado coherente: el romano de Piston usa mayúsculas y minúsculas para la cualidad y cifras para las inversiones; el funcional de Lárez responde por funciones, tónica, subdominante y dominante; el bajo cifrado indica los intervalos sobre el bajo. Los tres describen la misma música.",
+        html: `<div class="cap-kicker">Elegir el cifrado</div>
+          <h2 class="cap-h2">Tres maneras de nombrar lo mismo</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Romano · Piston</h3><p>Grados: <strong>I · ii · V7 · vi</strong>. Mayúsculas para mayor/aumentado; minúsculas para menor/disminuido.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Funcional · Lárez</h3><p>Funciones: <strong>T · S · D · SII · D7</strong>. Responde por el papel dentro de la tonalidad.</p></div>
+            <div class="cap-card cap-anim" style="--i:2"><h3>Bajo cifrado</h3><p>Intervalos sobre el bajo: <strong>5/3 · 6 · 7 · 2</strong>. Describe la disposición.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">No mezcles sistemas sin necesidad: <strong>elige uno y sé coherente</strong>.</p>`
+      },
+      {
+        id: "m2l4-04",
+        caption: "T–T6–S–SII–D7–T–T6/4–D7–T: cadencia interna que confirma Do y gran cadencia perfecta final.",
+        narrate: "Mira esta frase modelo en Do mayor, con nueve acordes: tónica, tónica en primera inversión, subdominante, segundo grado, dominante séptima y tónica. Esa cadencia interna confirma Do; después vienen tónica seis cuatro, dominante séptima y tónica: la gran cadencia perfecta que cierra la frase.",
+        html: `<div class="cap-kicker">Frase modelo</div>
+          <h2 class="cap-h2">Nueve acordes en Do mayor</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("T", "gold")}${pill("T6", "gold")}${pill("S", "green")}${pill("SII", "green")}${pill("D7", "red")}${pill("T", "gold")}
+          </div>
+          <div class="cap-row center" style="margin-top:8px">
+            ${pill("T6/4", "red")}${pill("D7", "red")}${pill("T", "gold")}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Cadencia interna</h3><p><strong>D7 → T</strong> en el centro: confirma la tonalidad de Do mayor.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Cierre</h3><p><strong>T6/4 → D7 → T:</strong> la gran cadencia perfecta que cierra la frase.</p></div>
+          </div>`,
+        cues: [{ at: 5.2, kind: "progress", chords: [["C3", "E3", "G3", "C4"], ["E3", "G3", "C4", "E4"], ["F3", "A3", "C4", "F4"], ["D3", "F3", "A3", "D4"], ["G3", "B3", "D4", "F4"], ["C3", "E3", "G3", "C4"], ["G2", "C3", "E3", "G3"], ["G2", "B2", "D3", "F3"], ["C3", "E3", "G3", "C4"]], each: 0.82, dur: 0.76, vel: 0.38 }]
+      },
+      {
+        id: "m2l4-05",
+        caption: "Métrica, duración, preparación y resolución deciden si una nota es extraña o real. Una alteración no es modulación sin confirmación cadencial.",
+        narrate: "Piston advierte de las dificultades del análisis: un mismo acorde puede interpretarse de varias maneras; una nota extraña frente a una nota real se decide por métrica, duración, preparación y resolución; y una alteración no es todavía una modulación si no hay confirmación cadencial. Ante la duda, justifica tu decisión.",
+        html: `<div class="cap-kicker">Problemas del análisis</div>
+          <h2 class="cap-h2">Decisiones que hay que argumentar</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Acordes ambiguos</h3><p>Un mismo conjunto de notas puede tener varias lecturas según el contexto: por ejemplo, una séptima disminuida.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>¿Extraña o real?</h3><p>Deciden la <strong>métrica</strong>, la <strong>duración</strong>, la <strong>preparación</strong> y la <strong>resolución</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Alteración ≠ modulación</h3><p>Busca la <strong>confirmación cadencial</strong> antes de hablar de cambio de tonalidad.</p></div>
+          </div>`
+      },
+      {
+        id: "m2l4-06",
+        caption: "Analizar es explicar y argumentar: forma, tonalidad, armonía, voces e interpretación.",
+        narrate: "Recuerda: analizar no es solo poner etiquetas. Es explicar cómo la armonía, la melodía, el ritmo y la textura construyen la forma. Un buen análisis argumenta sus decisiones y distingue sus capas.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Analizar es explicar</h2>
+          <p class="cap-lead" style="margin-top:8px">Forma → tonalidad → armonía → voces → interpretación. Cada afirmación del análisis debería poder justificarse con la partitura y con el oído.</p>
+          <div class="cap-row" style="margin-top:12px">${pill("Forma", "gold")}${pill("Tonalidad", "gold")}${pill("Armonía", "green")}${pill("Voces", "green")}${pill("Interpretación", "red")}</div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L5 · Construcción de melodías: motivo, contorno, clímax y ritmo      */
+  /* ---------------------------------------------------------------------- */
+  C.m2l5 = {
+    id: "m2l5",
+    kicker: "Módulo 02",
+    title: "Construcción de melodías: motivo, contorno, clímax y ritmo",
+    subtitle: "Cómo nace una melodía: motivo, contorno, registro, clímax, ritmo y texto.",
+    scenes: [
+      {
+        id: "m2l5-01",
+        caption: "Una melodía nace de un motivo: una idea breve con intervalos, ritmo y gesto expresivo.",
+        narrate: "Una melodía suele comenzar con un motivo, una idea básica de uno o dos compases. Ese material contiene intervalos, ritmo y un gesto expresivo; la melodía crece cuando el motivo se repite, se varía, se amplía o se contrasta.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 05</div>
+          <h1 class="cap-h1">Construcción<br><em>de melodías</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Del motivo al arco melódico: contorno, registro, clímax, ritmo y texto.</p>
+          <div class="cap-row center" style="margin-top:16px">
+            ${pill("Mi", "gold")}${pill("→", "")}${pill("Sol", "gold")}${pill("→", "")}${pill("Do", "green")}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Un motivo de tres notas ya contiene intervalos, ritmo y una dirección.</p>`,
+        cues: [{ at: 5.2, kind: "seq", notes: ["E4", "G4", "C5"], step: 0.5, dur: 0.7, vel: 0.45 }]
+      },
+      {
+        id: "m2l5-02",
+        caption: "Contornos: arco (sube y baja), onda (altibajos), descenso (caída) y escalera (alturas crecientes).",
+        narrate: "El contorno es el dibujo de la melodía en el tiempo. El arco asciende hacia un punto y desciende; la onda alterna subidas y bajadas; el descenso cae hacia la relajación; y las terrazas o escalones repiten el gesto en alturas cada vez mayores.",
+        html: `<div class="cap-kicker">El contorno melódico</div>
+          <h2 class="cap-h2">El dibujo de la línea</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Arco", "Sube hacia un punto y baja. Expresivo y amplio.", "gold", 0)}
+            ${card("Onda", "Altibajos suaves. Lírico, conversacional.", "green", 1)}
+            ${card("Descenso", "De agudo a grave. Relajación o lamento.", "red", 2)}
+            ${card("Escalera", "El gesto se repite en alturas crecientes. Tensión e impulso.", "gold", 3)}
+          </div>`
+      },
+      {
+        id: "m2l5-03",
+        caption: "El clímax se prepara y suele situarse hacia los dos tercios de la frase.",
+        narrate: "El registro y el clímax dan dirección a la melodía. El clímax es el punto más alto; suele situarse hacia los dos tercios de la frase. Prepáralo con un ascenso y reserva espacio para el descenso posterior.",
+        html: `<div class="cap-kicker">Registro y clímax</div>
+          <h2 class="cap-h2">Un punto alto que hay que preparar</h2>
+          <div class="cap-row center" style="margin-top:8px">
+            <svg class="cap-wave" viewBox="0 0 420 100" role="img" aria-label="Curva melódica con clímax a dos tercios">
+              <path class="cap-draw" pathLength="1" d="M12 82 C 80 76, 130 64, 180 46 S 265 12, 320 30 S 378 68, 408 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="270" y1="16" x2="270" y2="90" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>
+              <circle cx="270" cy="16" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:8px">El clímax corona el ascenso; el descenso posterior devuelve la línea al reposo.</p>`
+      },
+      {
+        id: "m2l5-04",
+        caption: "Ritmo, texto y armonía: figuras largas sosiegan; corcheas y síncopas mueven; las notas importantes coinciden con lo fuerte y con la prosodia.",
+        narrate: "El ritmo da carácter: figuras largas crean sosiego; corcheas y síncopas, movimiento; la anacrusa impulsa el inicio. Si hay texto, las notas importantes deben coincidir con las sílabas fuertes; y la melodía debe encajar con la armonía y con el ritmo armónico.",
+        html: `<div class="cap-kicker">Ritmo, texto y armonía</div>
+          <h2 class="cap-h2">La melodía respira con todo</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Ritmo", "Figuras largas = sosiego. Corcheas y síncopas = movimiento. La anacrusa impulsa el inicio.", "gold", 0)}
+            ${card("Texto", "Las notas importantes coinciden con las sílabas fuertes y respetan la prosodia.", "green", 1)}
+            ${card("Armonía", "Las notas importantes deben encajar con los acordes; melodía y ritmo armónico se complementan.", "red", 2)}
+          </div>`
+      },
+      {
+        id: "m2l5-05",
+        caption: "Arco en Do mayor: Mi–Sol–Do–Mi (clímax) y descenso hasta Do.",
+        narrate: "Escucha este arco melódico en Do mayor: Mi, Sol, Do, Mi, y el clímax en Mi agudo; después desciende Do, Si, La, Sol y cierra en Do. Observa cómo los saltos iniciales se compensan con el descenso por grados.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Un arco melódico en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Arco melódico en Do mayor (4/4, dos compases)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Mi–Sol–Do–Mi: ascenso al clímax", "gold")}${pill("Re–Do–Si–La–Sol: descenso", "green")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, time: [4, 4], barLabels: ["1", "2"], events: [
+          { n: ["E4"], d: 1 }, { n: ["G4"], d: 1 }, { n: ["C5"], d: 1 }, { n: ["E5"], d: 1 },
+          { n: ["D5"], d: 0.5 }, { n: ["C5"], d: 0.5 }, { n: ["B4"], d: 1 },
+          { n: ["A4"], d: 0.5 }, { n: ["G4"], d: 0.5 }, { n: ["C5"], d: 1 }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, beat: 0.42, vel: 0.45 }]
+      },
+      {
+        id: "m2l5-06",
+        caption: "Canta tu melodía: si no se recuerda o no se puede respirar, simplifica.",
+        narrate: "Si no puedes cantar tu melodía, probablemente sea demasiado difícil de recordar. Cántala sin instrumento: si los saltos son incómodos, simplifícalos; si no sabes dónde respirar, añade silencios o alarga el final. Una buena melodía se recuerda y se canta.",
+        html: `<div class="cap-kicker">Consejo de escritura</div>
+          <h2 class="cap-h2">Canta antes de escribir</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Cántala", "Si no puedes cantarla, es difícil de recordar.", "gold", 0)}
+            ${card("Simplifica", "Si los saltos son incómodos, redúcelos o compénsalos.", "green", 1)}
+            ${card("Respira", "Si no sabes dónde respirar, añade silencios o alarga el final.", "gold", 2)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "seq", notes: ["E4", "G4", "C5", "E5", "C5"], step: 0.42, dur: 0.55, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M2L6 · Ampliar y transformar la frase                                  */
+  /* ---------------------------------------------------------------------- */
+  C.m2l6 = {
+    id: "m2l6",
+    kicker: "Módulo 02",
+    title: "Ampliar y transformar la frase",
+    subtitle: "Repetición, variante, secuencia, contracción, dilatación y cadencia evitada.",
+    scenes: [
+      {
+        id: "m2l6-01",
+        caption: "Repetición literal refuerza la memoria; la variante cambia un detalle; la secuencia traslada el modelo a otra altura.",
+        narrate: "Una frase puede crecer transformando su material. La repetición literal refuerza la memoria, pero puede volverse monótona; la variante cambia un detalle y mantiene la continuidad; la secuencia traslada el modelo a otra altura y genera impulso.",
+        html: `<div class="cap-kicker">Frase y forma · Cápsula 06</div>
+          <h1 class="cap-h1">Ampliar y transformar<br><em>la frase</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Repetición, variante, secuencia, contracción, dilatación y cadencia evitada.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Repetición</h3><p>a – a. Refuerza la memoria, pero puede volverse monótona.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3"><h3>Variante</h3><p>a – a'. Cambia un detalle: final, armonía, registro o ritmo.</p></div>
+            <div class="cap-card red cap-anim" style="--i:4"><h3>Secuencia</h3><p>Modelo – copia en otra altura. Genera impulso y desarrollo.</p></div>
+          </div>`
+      },
+      {
+        id: "m2l6-02",
+        caption: "Contracción: reduce la extensión. Dilatación: la alarga. Elisión e interpolación suprimen o insertan material.",
+        narrate: "La frase puede romper la simetría: la contracción reduce su extensión y aporta agilidad; la dilatación o ampliación la alarga y crea expansión o tensión. La elisión suprime material y la interpolación lo inserta.",
+        html: `<div class="cap-kicker">Romper la simetría</div>
+          <h2 class="cap-h2">Contraer, dilatar, elidir, interpolar</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>Contracción</h3><p>Se reduce la extensión: una frase de 8 compases queda en 4. Más <strong>agilidad</strong> y urgencia.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Dilatación o ampliación</h3><p>Se alarga la frase: 8 → 12 compases. <strong>Expansión</strong> lírica o tensión.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Elisión</h3><p>Se suprime un fragmento esperado: la música «salta» y gana concisión.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3"><h3>Interpolación</h3><p>Se inserta material nuevo entre dos ideas: un contraste, un comentario.</p></div>
+          </div>`
+      },
+      {
+        id: "m2l6-03",
+        caption: "Cadencia evitada: la progresión llega al punto esperado y se desvía (V7 → VI en lugar de I).",
+        narrate: "La cadencia es un motor de ampliación. En la cadencia evitada, la progresión llega al punto en que esperaríamos la tónica, pero se desvía: por ejemplo, la dominante séptima resuelve en el sexto grado. El oyente siente que falta algo y la frase continúa.",
+        html: `<div class="cap-kicker">La cadencia como motor</div>
+          <h2 class="cap-h2">Cadencia evitada</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            <div class="cap-card red cap-anim" style="--i:0;text-align:center;flex:0 1 160px"><div class="cap-big" style="font-size:1.8rem">V7</div><p style="margin-top:4px">Sol–Si–Re–Fa</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.6rem">→</div>
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center;flex:0 1 170px"><div class="cap-big" style="font-size:1.8rem">VI</div><p style="margin-top:4px">La–Do–Mi</p></div>
+            <div class="cap-big cap-anim" style="--i:3;font-size:1.4rem">≠ I</div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:12px">El oyente esperaba Do; suena La menor. Esa expectativa frustrada <strong>prolonga la frase</strong>.</p>`,
+        cues: [{ at: 6.8, kind: "progress", chords: [["G3", "B3", "D4", "F4"], ["A3", "C4", "E4", "A4"]], each: 1.35, dur: 1.2, vel: 0.42 }]
+      },
+      {
+        id: "m2l6-04",
+        caption: "T–S–D7–TVI (cadencia evitada) – S–D7–T: «otra vez» y cierre definitivo.",
+        narrate: "Escucha esta frase ampliada: tónica, subdominante, dominante séptima y, en lugar de tónica, sexto grado: la cadencia evitada. Después repite el gesto cadencial, subdominante y dominante séptima, y cierra en tónica. Es la técnica del otra vez.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Cadencia evitada y «otra vez»</h2>
+          <div style="margin-top:10px">${staffBox(0, "Frase ampliada: I–IV–V7–VI–IV–V7–I")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("I", "gold")}${pill("IV", "green")}${pill("V7", "red")}${pill("VI", "gold")}${pill("IV", "green")}${pill("V7", "red")}${pill("I", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "G3", "E4", "C5"], l: "I", s: "inicio" },
+          { n: ["F3", "A3", "C4", "F4"], l: "IV", s: "subdominante" },
+          { n: ["G2", "B3", "D4", "F4"], l: "V7", s: "dominante" },
+          { n: ["A2", "E3", "C4", "A4"], l: "VI", s: "cadencia evitada" },
+          { n: ["F3", "A3", "C4", "F4"], l: "IV", s: "«otra vez»" },
+          { n: ["G2", "B3", "D4", "F4"], l: "V7", s: "dominante" },
+          { n: ["C3", "G3", "E4", "C5"], l: "I", s: "cierre definitivo" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.15, dur: 1.0, vel: 0.44 }]
+      },
+      {
+        id: "m2l6-05",
+        caption: "Cada compás añadido debe tener una intención: si al quitarlo no se pierde nada, sobra.",
+        narrate: "Ampliar una frase no es rellenar con notas. Cada compás añadido debe cumplir una función: preparar el clímax, aplazar el cierre, crear contraste o dar espacio a un motivo. Si al quitar la ampliación la frase no pierde nada, sobra.",
+        html: `<div class="cap-kicker">Ampliar con intención</div>
+          <h2 class="cap-h2">Cada compás tiene que ganarse su lugar</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Preparar", "Preparar el clímax o el contraste.", "gold", 0)}
+            ${card("Aplazar", "Aplazar el cierre con una cadencia evitada.", "red", 1)}
+            ${card("Contrastar", "Crear contraste con un motivo nuevo.", "green", 2)}
+            ${card("Dar espacio", "Dar aire a un motivo importante.", "gold", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px"><strong>Prueba:</strong> quita la ampliación. Si la frase no pierde nada, sobra.</p>`
+      },
+      {
+        id: "m2l6-06",
+        caption: "Repetición afirma · variante renueva · secuencia impulsa · cadencia evitada aplaza el final.",
+        narrate: "En resumen: la repetición afirma, la variante renueva, la secuencia impulsa y la cadencia evitada aplaza el final. La ampliación es un recurso expresivo, no un relleno.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">La frase respira</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Repetición", "Afirma. a – a.", "gold", 0)}
+            ${card("Variante", "Renueva. a – a'.", "green", 1)}
+            ${card("Secuencia", "Impulsa en otra altura.", "gold", 2)}
+            ${card("Cadencia evitada", "Aplaza el final. «Otra vez».", "red", 3)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
       }
     ]
   };

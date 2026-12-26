@@ -23,7 +23,7 @@ Aplicación web interactiva de nivel universitario para estudiar **armonía, con
 
 > **Nota:** la versión publicada en línea no incluye los PDF originales (obras de terceros); la aplicación funciona completa sin ellos.
 
-Es un curso completo y autocontenido: ruta de aprendizaje en **4 periodos, 23 módulos y 163 lecciones** (≈ 77 h de estudio), **cápsulas animadas nativas con narración en los Módulos 00 y 01**, **certificados simbólicos de culminación por periodo y del curso completo**, **perfil de egreso**, teoría esencial, **173 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **489 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **489 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
+Es un curso completo y autocontenido: ruta de aprendizaje en **4 periodos, 23 módulos y 163 lecciones** (≈ 77 h de estudio), **cápsulas animadas nativas con narración en los Módulos 00, 01 y 02**, **certificados simbólicos de culminación por periodo y del curso completo**, **perfil de egreso**, teoría esencial, **173 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **489 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **489 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
 
 Los cuatro periodos son: **I. Fundamentos y armonía tonal**, **II. Armonía práctica y contrapunto**, **III. Fuga, formas musicales y siglo XX** y **IV. Orquestación, repertorios, jazz y creación**. Cada periodo tiene su certificado simbólico (no oficial) y, al completar toda la ruta, se habilita el certificado del curso completo y el perfil de egreso.
 
@@ -122,9 +122,9 @@ Quien completa las 163 lecciones no solo conoce reglas: ha construido una **form
 
 **Alcance y límites:** es un perfil formativo de fundamentos avanzados y práctica guiada, adecuado como base para primeros ciclos de estudios formales o para el trabajo autodidacta. La aplicación no emite títulos universitarios ni certificaciones profesionales y el recorrido no sustituye la práctica instrumental ni la dirección de ensambles. Como continuidad se sugieren composición, arreglo, producción musical, educación musical, interpretación, musicología o dirección, según el interés de cada persona.
 
-### Cápsulas animadas nativas (Módulos 00 y 01)
+### Cápsulas animadas nativas (Módulos 00, 01 y 02)
 
-Los Módulos 00 · Fundamentos del lenguaje musical y 01 · Armonía diatónica incluyen una **cápsula animada nativa por lección** (13 cápsulas, 87 escenas, 1331 s de recorrido; entre 1:25 y 1:58 min cada una). Cada cápsula resume la lección con escenas HTML/SVG animadas, subtítulos sincronizados, música sintetizada, partituras y narración de voz neuronal:
+Los Módulos 00 · Fundamentos del lenguaje musical, 01 · Armonía diatónica y 02 · Frase, cadencia y melodía incluyen una **cápsula animada nativa por lección** (19 cápsulas, 125 escenas, 1991 s de recorrido; entre 1:25 y 2:15 min cada una). Cada cápsula resume la lección con escenas HTML/SVG animadas, subtítulos sincronizados, música sintetizada, partituras y narración de voz neuronal:
 
 | Lección | Cápsula | Escenas | Duración |
 |---|---|---|---|
@@ -141,12 +141,18 @@ Los Módulos 00 · Fundamentos del lenguaje musical y 01 · Armonía diatónica 
 | m1l5 | Inversiones: el acorde de sexta y el de cuarta y sexta | 7 | ≈ 1:51 |
 | m1l6 | Notas extrañas a la armonía I: retardos, paso y bordaduras | 6 | ≈ 1:54 |
 | m1l7 | Ritmo armónico, textura y bajo cifrado | 6 | ≈ 1:41 |
+| m2l1 | Período, frase y melodía | 6 | ≈ 1:39 |
+| m2l2 | Cadencias: la puntuación del discurso musical | 7 | ≈ 1:51 |
+| m2l3 | Armonización de melodías | 7 | ≈ 2:15 |
+| m2l4 | El análisis armónico y la estructura de la frase | 6 | ≈ 1:57 |
+| m2l5 | Construcción de melodías: motivo, contorno, clímax y ritmo | 6 | ≈ 1:40 |
+| m2l6 | Ampliar y transformar la frase | 6 | ≈ 1:36 |
 
 **Cómo funcionan:**
 
-- Las cápsulas aparecen dentro de cada lección de los Módulos 00 y 01 (chip «Cápsula animada» en la cabecera y bloque reproducible antes del cuerpo de la lección). En la Ruta de aprendizaje las lecciones con cápsula se señalan en su línea de duración.
+- Las cápsulas aparecen dentro de cada lección de los Módulos 00, 01 y 02 (chip «Cápsula animada» en la cabecera y bloque reproducible antes del cuerpo de la lección). En la Ruta de aprendizaje las lecciones con cápsula se señalan en su línea de duración.
 - Controles: **Reproducir / Pausar**, **Reiniciar**, barra de progreso con salto a cualquier escena, tiempo transcurrido/total, botón **Narración** (activada por defecto; el estado se guarda en `localStorage` con la clave `ruta-capsula-voz`) y, en escritorio, botón de **pantalla completa** para proyectar la cápsula. El audio de narración solo se descarga al reproducir; si se desactiva la voz, quedan los subtítulos y la música.
-- El motor `js/capsulas.js` no tiene dependencias externas ni conexión con servicios de IA en tiempo de ejecución: las cápsulas son datos estáticos (`js/data/capsulas.js`) que la IA redactó y el motor interpreta con HTML/SVG, `js/staff.js` para las partituras y `js/core.js` (`Sound`) para la música. La narración es voz pregrabada offline en `audio/capsulas/*.mp3` (87 clips, ~7,5 MB), generada con la voz neuronal **es-VE-PaolaNeural** (español de Venezuela) mediante `edge-tts` a velocidad +12 % y codificada en MP3; las duraciones y rutas están en `js/data/capsulas_audio.js`. La generación de voz solo se hace en autoría: la app publicada no usa servicios externos.
+- El motor `js/capsulas.js` no tiene dependencias externas ni conexión con servicios de IA en tiempo de ejecución: las cápsulas son datos estáticos (`js/data/capsulas.js`) que la IA redactó y el motor interpreta con HTML/SVG, `js/staff.js` para las partituras y `js/core.js` (`Sound`) para la música. La narración es voz pregrabada offline en `audio/capsulas/*.mp3` (125 clips, ~11,3 MB), generada con la voz neuronal **es-VE-PaolaNeural** (español de Venezuela) mediante `edge-tts` a velocidad +12 % y codificada en MP3; las duraciones y rutas están en `js/data/capsulas_audio.js`. La generación de voz solo se hace en autoría: la app publicada no usa servicios externos.
 - Al salir de la lección el motor detiene audio, voz y temporizadores. Respeta `prefers-reduced-motion` (desactiva las animaciones de entrada) y se adapta a móvil (probado a 320, 360 y 390 px sin desbordes).
 - Los subtítulos están visibles siempre y cada escena tiene su texto de narración; no hay voces clonadas ni video MP4. Las cápsulas no se imprimen con la lección.
 
@@ -237,9 +243,9 @@ js/core.js                 Teoría musical (notas, intervalos, escalas, acordes)
 js/staff.js                Renderizador SVG de partituras (gran pentagrama armónico, pentagrama simple y modo rítmico)
 js/widgets.js              Laboratorios interactivos (incluidos contrapunto, fuga, géneros y jazz)
 js/capsulas.js             Motor de cápsulas animadas nativas (escenas, audio, narración y controles)
-js/data/capsulas.js        Guiones y escenas de las cápsulas de los Módulos 00 y 01
+js/data/capsulas.js        Guiones y escenas de las cápsulas de los Módulos 00–02
 js/data/capsulas_audio.js  Duraciones y rutas de la narración de cada escena
-audio/capsulas/            87 clips MP3 de narración neuronal (voz es-VE, ~7,5 MB)
+audio/capsulas/            125 clips MP3 de narración neuronal (voz es-VE, ~11,3 MB)
 js/app.js                  Router, vistas (periodos, certificados y perfil), progreso, buscador, repaso y examen
 js/data/glosario.js        342 términos de glosario
 js/data/modulo0.js … modulo22.js   Contenido completo de los 23 módulos
@@ -294,7 +300,7 @@ Tras editar, recarga la página.
 - El PDF local de *Curso de formas musicales* de Zamacois es parcial (capítulos I–II y V–VIII) y el nuevo escaneo de la carpeta `nuevo/` está dañado (páginas en blanco). La edición completa en línea de Scribd (145 páginas de imágenes; enlace aportado por el usuario) permitió revisar el índice y los capítulos III (La variación), IV (La suite y la casación, serenata o divertimento), IX (Música dramática profana) y X (Música religiosa), que se resumen en los Módulos 15, 16 y 12.
 - El PDF local de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado; su contenido se trabajó a partir de la edición de 106 páginas publicada en Scribd (enlace aportado por el usuario), por lo que la paginación puede no coincidir con el PDF local.
 - Las extensiones de los instrumentos que muestra el explorador de la orquesta son aproximadas y pueden variar según el modelo del instrumento y la escuela de orquestación.
-- Las cápsulas animadas son por ahora de los Módulos 00 y 01. La narración usa una única voz neuronal en español de Venezuela (es-VE) y las animaciones son escenas nativas (no video MP4); si el navegador bloquea el audio o el archivo MP3 falta, la cápsula sigue funcionando con subtítulos y música.
+- Las cápsulas animadas son por ahora de los Módulos 00, 01 y 02. La narración usa una única voz neuronal en español de Venezuela (es-VE) y las animaciones son escenas nativas (no video MP4); si el navegador bloquea el audio o el archivo MP3 falta, la cápsula sigue funcionando con subtítulos y música.
 - El progreso, los apuntes, el nombre y los certificados simbólicos emitidos son locales a cada navegador; no se sincronizan entre dispositivos.
 - El examen final elige 20 preguntas al azar entre las 489 del curso; cada intento es distinto.
 
