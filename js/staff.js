@@ -77,7 +77,8 @@
       const extra = accCount ? 11 : 0;
       const cx = cursor + 20 + extra + (ev.notes.length > 4 ? 4 : 0);
       cols.push({ ev, cx, accCount });
-      cursor = cx + 44 + extra + (ev.notes.length > 4 ? 8 : 0) + Math.max(0, (ev.label || "").length - 4) * 3;
+      const textW = Math.max((ev.label || "").length * 6.2, (ev.sub || "").length * 4.9);
+      cursor = cx + Math.max(44, textW + 14) + extra + (ev.notes.length > 4 ? 8 : 0);
     });
     const width = Math.max(spec.minWidth || 250, Math.ceil(cursor + 22));
 
@@ -166,6 +167,139 @@
       }
     });
 
+    return svg;
+  }
+
+  /* ====================================================================== */
+  /*  MODO ARMÓNICO EN GRAN PENTAGRAMA: clave de sol + clave de fa          */
+  /* ====================================================================== */
+
+  function renderGrandLegacy(spec) {
+    const T = window.Theory;
+    spec = spec || {};
+    const key = spec.key || 0;
+    const showLabels = spec.labels !== false;
+    // Notas desde el Do central (C4, MIDI 60) hacia arriba van a la clave de sol;
+    // las inferiores a C4 van a la clave de fa. Así ninguna voz queda con
+    // exceso de líneas adicionales en un pentagrama ajeno a su registro.
+    const splitMidi = spec.splitMidi !== undefined ? spec.splitMidi : 60;
+    const rawEvents = (spec.events || []).map(ev => {
+      if (Array.isArray(ev)) ev = { n: ev };
+      const notes = (ev.n || ev.notes || []).map(p => (typeof p === "string" ? T.parsePitch(p) : T.parsePitch(T.midiToPitch(p))));
+      notes.sort((a, b) => a.midi - b.midi);
+      return {
+        treble: notes.filter(n => n.midi >= splitMidi),
+        bass: notes.filter(n => n.midi < splitMidi),
+        label: ev.l || ev.label || "",
+        sub: ev.s || ev.sub || ""
+      };
+    });
+    const refT = REF_DIA.treble, refB = REF_DIA.bass;
+
+    // --- Geometría vertical ---
+    let minRelT = 0, maxRelT = 0, minRelB = 0, maxRelB = 0;
+    rawEvents.forEach(ev => {
+      ev.treble.forEach(n => { const r = -(n.dia - refT) * STEP; if (r < minRelT) minRelT = r; if (r > maxRelT) maxRelT = r; });
+      ev.bass.forEach(n => { const r = -(n.dia - refB) * STEP; if (r < minRelB) minRelB = r; if (r > maxRelB) maxRelB = r; });
+    });
+    const trebleTop = Math.max(26, -minRelT + 18);
+    const trebleBottom = trebleTop + 4 * LINE_GAP;
+    const trebleDown = Math.max(0, maxRelT);
+    const bassUp = Math.max(0, -minRelB - 4 * LINE_GAP);
+    const gap = Math.max(34, trebleDown + bassUp + 26);
+    const bassTop = trebleBottom + gap;
+    const bassBottom = bassTop + 4 * LINE_GAP;
+    const bassDown = Math.max(0, maxRelB);
+    const labelsBase = bassBottom + bassDown + 29;
+    const height = Math.ceil(labelsBase + (showLabels ? 30 : 8));
+
+    // --- Geometría horizontal ---
+    const leftPad = 54 + (Math.abs(key) ? 10 + Math.abs(key) * 9 : 0);
+    const cols = [];
+    let cursor = leftPad;
+    rawEvents.forEach(ev => {
+      let accCount = 0;
+      ev.treble.concat(ev.bass).forEach(n => { if (accGlyph(n, key)) accCount++; });
+      const extra = accCount ? 11 : 0;
+      const count = ev.treble.length + ev.bass.length;
+      const cx = cursor + 20 + extra + (count > 4 ? 4 : 0);
+      cols.push({ ev, cx });
+      const textW = Math.max((ev.label || "").length * 6.2, (ev.sub || "").length * 4.9);
+      cursor = cx + Math.max(44, textW + 14) + extra + (count > 4 ? 8 : 0);
+    });
+    const width = Math.max(spec.minWidth || 250, Math.ceil(cursor + 22));
+
+    const svg = el("svg", {
+      viewBox: `0 0 ${width} ${height}`, width, height, role: "img",
+      "aria-label": spec.aria || "Ejemplo musical en gran pentagrama (clave de sol y clave de fa)",
+      xmlns: SVG_NS
+    });
+    svg.style.maxWidth = "100%";
+    svg.style.height = "auto";
+    const add = (tag, attrs) => { const n = el(tag, attrs); svg.appendChild(n); return n; };
+
+    // --- Líneas de ambos pentagramas y barra de unión ---
+    for (let i = 0; i < 5; i++) add("line", { x1: 10, x2: width - 10, y1: trebleTop + i * LINE_GAP, y2: trebleTop + i * LINE_GAP, class: "staff-stave" });
+    for (let i = 0; i < 5; i++) add("line", { x1: 10, x2: width - 10, y1: bassTop + i * LINE_GAP, y2: bassTop + i * LINE_GAP, class: "staff-stave" });
+    add("line", { x1: 8, x2: 8, y1: trebleTop, y2: bassBottom, class: "staff-barline", "stroke-width": 2.4 });
+
+    // --- Claves ---
+    const tc = add("text", { x: 10, y: trebleBottom + 21, class: "staff-clef", "font-size": 63 }); tc.textContent = "𝄞";
+    const bc = add("text", { x: 8, y: bassBottom + 15, class: "staff-clef", "font-size": 55 }); bc.textContent = "𝄢";
+
+    // --- Armaduras ---
+    function drawKey(clef, staffBottom, ref) {
+      if (key > 0) {
+        const pos = clef === "bass" ? ["F3", "C3", "G3", "D3", "A2", "E3", "B2"] : ["F5", "C5", "G5", "D5", "A4", "E5", "B4"];
+        for (let i = 0; i < Math.min(7, key); i++) {
+          const p = T.parsePitch(pos[i]); const y = staffBottom - (p.dia - ref) * STEP;
+          const t = add("text", { x: 47 + i * 9, y: y + 6, class: "staff-key" }); t.textContent = "♯";
+        }
+      } else if (key < 0) {
+        const pos = clef === "bass" ? ["B2", "E3", "A2", "D3", "G2", "C3", "F2"] : ["B4", "E5", "A4", "D5", "G4", "C5", "F4"];
+        for (let i = 0; i < Math.min(7, -key); i++) {
+          const p = T.parsePitch(pos[i]); const y = staffBottom - (p.dia - ref) * STEP;
+          const t = add("text", { x: 46 + i * 9, y: y + 5, class: "staff-key" }); t.textContent = "♭";
+        }
+      }
+    }
+    drawKey("treble", trebleBottom, refT);
+    drawKey("bass", bassBottom, refB);
+
+    // --- Notas por pentagrama ---
+    function drawNotesOnStaff(notes, staffBottom, ref, cx) {
+      if (!notes.length) return;
+      const ledgerSet = new Set();
+      notes.forEach(n => {
+        const off = n.dia - ref;
+        if (off <= -2) { for (let k = -2; k >= off; k -= 2) ledgerSet.add(k); }
+        if (off >= 10) { for (let k = 10; k <= off; k += 2) ledgerSet.add(k); }
+      });
+      ledgerSet.forEach(k => {
+        const y = staffBottom - k * STEP;
+        add("line", { x1: cx - 11, x2: cx + 11, y1: y, y2: y, class: "staff-ledger" });
+      });
+      notes.forEach(n => {
+        const y = staffBottom - (n.dia - ref) * STEP;
+        add("ellipse", { cx, cy: y, rx: 7.1, ry: 5.1, class: "staff-note", transform: `rotate(-22 ${cx} ${y})` });
+        const g = accGlyph(n, key);
+        if (g) { const t = add("text", { x: cx - 25, y: y + 7, class: "staff-acc", "text-anchor": "middle" }); t.textContent = g; }
+      });
+    }
+
+    cols.forEach(col => {
+      const ev = col.ev, cx = col.cx;
+      drawNotesOnStaff(ev.treble, trebleBottom, refT, cx);
+      drawNotesOnStaff(ev.bass, bassBottom, refB, cx);
+      if (showLabels && (ev.label || ev.sub)) {
+        if (ev.label) {
+          const t = add("text", { x: cx, y: labelsBase, class: "staff-label", "text-anchor": "middle" }); t.textContent = ev.label;
+        }
+        if (ev.sub) {
+          const t = add("text", { x: cx, y: labelsBase + (ev.label ? 13 : 0), class: "staff-sub", "text-anchor": "middle" }); t.textContent = ev.sub;
+        }
+      }
+    });
     return svg;
   }
 
@@ -456,6 +590,7 @@
 
   /** Elige el renderizador adecuado según el tipo de especificación */
   function render(spec) {
+    if (!isRhythmSpec(spec) && spec && spec.clef === "grand") return renderGrandLegacy(spec);
     return isRhythmSpec(spec) ? renderRhythm(spec) : renderLegacy(spec);
   }
 

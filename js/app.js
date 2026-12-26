@@ -37,7 +37,9 @@
     { id: "formas", name: "Explorador de formas musicales", icon: "▤", desc: "Compara esquemas formales (primario, binario, ternario, rondó, variaciones, fuga y sonata) y escúchalos con sus secciones iluminadas.", w: "formas", props: {} },
     { id: "orquesta", name: "Explorador de la orquesta", icon: "𝄢", desc: "Recorre las familias de la orquesta, la extensión y la transposición de cada instrumento y escucha su registro.", w: "orquesta", props: {} },
     { id: "contrapunto", name: "Taller de contrapunto (especies)", icon: "♯", desc: "Construye líneas de 1.ª, 2.ª y 3.ª especie sobre un cantus firmus en modo dórico, escúchalas y recibe correcciones automáticas.", w: "contrapunto", props: {} },
-    { id: "fuga", name: "Práctica de fuga", icon: "§", desc: "Ocho preguntas al azar sobre sujeto, respuesta, contrasujeto, exposición, divertimentos, estrechos y pedal para dominar la fuga.", w: "fuga", props: {} }
+    { id: "fuga", name: "Práctica de fuga", icon: "§", desc: "Ocho preguntas al azar sobre sujeto, respuesta, contrasujeto, exposición, divertimentos, estrechos y pedal para dominar la fuga.", w: "fuga", props: {} },
+    { id: "generos", name: "Práctica de géneros venezolanos y latinoamericanos", icon: "♫", desc: "Pon a prueba joropos, gaitas, carnaval, música no bailada y especies de América Latina con preguntas al azar.", w: "generos", props: {} },
+    { id: "jazz", name: "Práctica de armonía del jazz", icon: "♭", desc: "Ocho preguntas al azar sobre funciones, tensiones, dominantes secundarias, SubV, intercambio modal, blues, voicings y resoluciones en el jazz.", w: "jazz", props: {} }
   ];
 
   const FUENTES = [
@@ -94,7 +96,7 @@
       id: "orquestacion", cls: "v8", kind: "Orquestación · Instrumentación", title: "Orquestación", author: "Walter Piston",
       meta: "Trad. de Ramón Barce, Llorenç Barber y Alicia Perris · Real Musical, Madrid · 488 pp. escaneadas (PDF)", file: "orquestacion-walter-piston-pdf.pdf",
       desc: "Tratado de orquestación en tres partes. La primera estudia los instrumentos de la orquesta y sus técnicas: cuerdas (violín, viola, violonchelo, contrabajo), maderas (flauta, oboe, clarinete, fagot y sus auxiliares), metales (trompa, trompeta, trombón, tuba), percusión, arpa e instrumentos de teclado. La segunda analiza la orquestación a través de siete tipos de textura (unísono orquestal; melodía con acompañamiento; melodía secundaria; escritura a varias voces; textura contrapuntística; acordes; textura compleja). La tercera propone problemas prácticos: orquestación de una melodía, fondo y acompañamiento, orquestación de acordes, voz principal y contrapunto.",
-      note: "Es la fuente del Módulo 17. Aporta el conocimiento de los instrumentos, sus extensiones, transposiciones y recursos, y un método para analizar y practicar la orquestación. El prólogo de Ramón Barce sitúa la obra y recomienda escuchar música en vivo. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      note: "Es la fuente del Módulo 18. Aporta el conocimiento de los instrumentos, sus extensiones, transposiciones y recursos, y un método para analizar y practicar la orquestación. El prólogo de Ramón Barce sitúa la obra y recomienda escuchar música en vivo. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
       chapters: "3 partes · 29 capítulos", link: "#/ruta"
     },
     {
@@ -143,29 +145,43 @@
       id: "sch_armonia", cls: "v14", kind: "Armonía · Cromatismo", title: "Tratado de armonía", author: "Arnold Schoenberg",
       meta: "Edición española · 266 pp. escaneadas (PDF)", file: "Schoenberg_Arnold_Tratado_de_armonia.pdf",
       desc: "El célebre Harmonielehre (1911) de Schoenberg: teoría de la armonía tonal desde el bajo cifrado y los acordes hasta el cromatismo, la modulación y la tonalidad suspendida; incluye la discusión de los acordes no funcionales, la conducción de voces y los fundamentos del pensamiento armónico que llevaron a la música atonal.",
-      note: "Complementa el Módulo 7 y el Módulo 13 (siglo XX) con la mirada de Schoenberg sobre el cromatismo y la disolución de la tonalidad. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      note: "Es la fuente del Tratado de armonía que se integra en el Módulo 7 (lección 6: tonalidad suspendida, acordes por cuartas y melodía de timbres) y en el Módulo 13 (lección 7: Schoenberg, tonalidad suspendida y emancipación de la disonancia). Aporta la escala cromática como fundamento de la tonalidad, los acordes errantes, las cuartas, los tonos enteros y los acordes de seis y más sonidos. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
       chapters: "Tratado completo", link: "#/ruta"
     },
     {
       id: "manifestaciones", cls: "v16", kind: "Música venezolana · Etnografía", title: "Manifestaciones profanas (Panorama de tradiciones musicales venezolanas)", author: "Katrin Lengwinat (ed.) · Sofía Barreto y otros",
       meta: "UNEARTE / Fundación Celarg · colección Francisco Curt Lange · 164 pp. (PDF con texto)", file: "manifestaciones_profanas.pdf",
       desc: "Panorama de las tradiciones musicales venezolanas profanas. Organiza las manifestaciones según su función: música utilitaria (cantos de trabajo, arrullos, cantos chamánicos, diversiones orientales, juegos infantiles); música para reforzar normas sociales (velorios de angelito, cantos para bendecir la comida); y música placentera bailada y no bailada (joropo llanero, oriental, central y guayanés; merengue y guasa; bambuco; gaita de furro; tambor veleño; La Llora; El Mono de Caicara; baile yonna; La Hamaca; Entierro de la Sardina; La Burriquita; parrandas; malagueña; danza zuliana; serenata). Cada estudio describe contexto, instrumentos, estructura y significado cultural.",
-      note: "Es la fuente principal del Módulo 18 («Música venezolana y latinoamericana»). El PDF tiene capa de texto.",
+      note: "Es la fuente principal del Módulo 19 («Música venezolana y latinoamericana»). El PDF tiene capa de texto.",
       chapters: "Estudios por función y región", link: "#/ruta"
     },
     {
       id: "ensayos", cls: "v17", kind: "Música venezolana · Ensayos", title: "Ensayos sobre música venezolana", author: "Alirio Díaz",
       meta: "Monte Ávila Editores · 1980 / ed. ampliada 2023 · 324 pp. (PDF con texto)", file: "Ensayos-sobre-musica-venezolana.pdf",
       desc: "Diecinueve ensayos y apéndices del guitarrista caroreño Alirio Díaz sobre la música venezolana: pesquisa histórica sobre «El diablo suelto» (Heraclio Fernández); «Maricela» de Sebastián Díaz Peña; Adolfo Ernst, primer estudioso de los cantos populares; la música tradicional en Peonía; instrumentos nacionales; bandolín y bandola; la serenata caroreña; Antonio Lauro; Pedro Montesinos; Laudelino Mejías; vestigios artísticos de los siglos XVI y XVII (antigua cadencia, el cinco, temples del cuatro, discante, arpa, bandolas); Ramón de la Plaza; valses del pueblo venezolano; aguinaldos y otras melodías (armonizaciones de Vicente Emilio Sojo); y apéndices sobre el diablo suelto, orfeones estudiantiles, cantos carcelarios y melodías caroreñas.",
-      note: "Es la fuente del Módulo 18 («Música venezolana y latinoamericana»), junto con Manifestaciones profanas y Gómez y Rodríguez. El PDF tiene capa de texto.",
+      note: "Es la fuente del Módulo 19 («Música venezolana y latinoamericana»), junto con Manifestaciones profanas y Gómez y Rodríguez. El PDF tiene capa de texto.",
       chapters: "19 capítulos + apéndices", link: "#/ruta"
     },
     {
       id: "gomez", cls: "v18", kind: "Música latinoamericana · Panorama", title: "Música latinoamericana y caribeña", author: "Zoila Gómez García y Victoria Eli Rodríguez",
       meta: "Editorial Pueblo y Educación · 1995 · 224 pp. escaneadas (PDF)", file: "pdf-div-class-2qs3tf-truncatedtext-module-wrapper-fg1km9p-classtruncatedtext-module-lineclamped-85ulhh-style-max-lines5gomez-y-rodriguez-musica-latinoamericana-y-caribena-1-p-div_compress.pdf",
       desc: "Panorama de la música latinoamericana y caribeña «desde el Río Bravo hasta la Patagonia». Estudia las culturas musicales autóctonas (Mesoamérica: olmecas, mayas, aztecas, escuelas y instrumentos; área andina: chavín, mochica, nazca, tiahuanaco, inca; antaras y otros instrumentos), la música colonial (catedrales, maestros de capilla, mestizaje, cofradías afrodescendientes), las especies y complejos genéricos con fichas descriptivas (país, uso, metro y ritmo, timbre, carácter, coreografía, estructura, contexto) —contradanza, son, guaracha, bolero, sanjuanito, bailecito, pericón, cueca, chacarera, zamba, tango, milonga, samba, choro, etc.— y la música de los siglos XIX y XX con sus principales autores.",
-      note: "Es la fuente de las lecciones sobre México, Centroamérica, el Caribe y Sudamérica del Módulo 18. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      note: "Es la fuente de las lecciones sobre México, Centroamérica, el Caribe y Sudamérica del Módulo 19. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
       chapters: "Culturas autóctonas · colonia · especies · siglos XIX–XX", link: "#/ruta"
+    },
+    {
+      id: "caplin", cls: "v19", kind: "Forma clásica · Teoría de las funciones formales", title: "Classical Form: A Theory of Formal Functions for the Instrumental Music of Haydn, Mozart, and Beethoven", author: "William E. Caplin",
+      meta: "Oxford University Press · 1998 · 320 pp. (PDF con capa de texto)", file: "pdf-musical-forms_compress.pdf",
+      desc: "Teoría de las funciones formales aplicada a la música instrumental de Haydn, Mozart y Beethoven. Distingue función formal y estructura de agrupación; estudia las progresiones armónicas fundamentales (prolongación, progresión, progresión cadencial, cadencias y ritmo armónico); la frase sentencial (presentación y continuación), el período (antecedente y consecuente), los cuatro temas híbridos y los temas compuestos; el pequeño ternario y el pequeño binario; las técnicas de aflojamiento, el tema subordinado, la transición y la sección de cierre; el desarrollo (pre-core, core, retransición), la recapitulación y la coda; y las formas de movimiento completo: sonata, movimiento lento, ternario amplio, sonata sin desarrollo, variaciones, minueto/trío, rondó y concierto. Incluye más de doscientos ejemplos anotados de obras clásicas y un glosario de términos.",
+      note: "Es la fuente principal del Módulo 17 («La forma clásica: teoría de las funciones formales») y nutre el Módulo 21 («Composición y arreglo musical»). El PDF es un escaneo con capa de texto y se estudió directamente; los ejemplos de la aplicación son esquemas didácticos propios.",
+      chapters: "4 partes · 17 capítulos + glosario", link: "#/ruta"
+    },
+    {
+      id: "berklee", cls: "v20", kind: "Armonía del jazz · Método Berklee", title: "The Berklee Book of Jazz Harmony", author: "Joe Mulholland y Tom Hojnacki",
+      meta: "Berklee Press · 2013 · 260 pp. escaneadas (PDF)", file: "pdf-341184319-the-berklee-book-of-jazz-harmony_compress.pdf",
+      desc: "Método de armonía del jazz de Berklee College of Music. Estudia la armonía mayor (funciones, séptimas, ciclos de fundamentales, ritmo armónico y tensiones); las escalas de acorde y las notas a evitar; las dominantes secundarias, extendidas y la progresión II–V; las dominantes sustitutas por tritono (SubV); la armonía menor con su escala compuesta; el intercambio modal; el blues y las rhythm changes; el acorde de séptima disminuida; la modulación; la armonía modal; las progresiones de estructura constante; los voicings (3, 4 y 5 voces, 4-way close, policordios, híbridos y cuartales); y las resoluciones engañosas y los dominantes sin función dominante. Incluye ejemplos de estándares y grabaciones del método.",
+      note: "Es la fuente principal del Módulo 20 («Armonía del jazz: el método de Berklee») y nutre el Módulo 21 («Composición y arreglo musical»). El PDF es un escaneo sin capa de texto: su contenido se trabajó mediante OCR y se reorganizó didácticamente.",
+      chapters: "11 capítulos + apéndices A–B", link: "#/ruta"
     }
   ];
 
@@ -320,7 +336,9 @@
     formas: { icon: "▤", tag: "Esquemas y escucha" },
     orquesta: { icon: "♩", tag: "Instrumentos y familias" },
     contrapunto: { icon: "♯", tag: "Taller de especies" },
-    fuga: { icon: "§", tag: "Práctica de fuga" }
+    fuga: { icon: "§", tag: "Práctica de fuga" },
+    generos: { icon: "♫", tag: "Géneros y regiones" },
+    jazz: { icon: "♭", tag: "Armonía del jazz" }
   };
   const NOTE_META = {
     clave: { title: "Idea clave", icon: "★" }, ojo: { title: "Cuidado con esto", icon: "!" },
@@ -422,7 +440,7 @@
             <span class="hero-logo"><img src="logo.png" alt="UNEARTE" width="544" height="367"></span>
           </div>
           <h1>Armonía y Contrapunto:<br><em>de la tríada al siglo XX</em></h1>
-          <p>Una ruta completa de aprendizaje construida a partir de dieciocho obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación y músicas venezolana y latinoamericana— con la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
+          <p>Una ruta completa de aprendizaje construida a partir de veinte obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación, jazz, composición y músicas venezolana y latinoamericana— con la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#/leccion/${(next || ALL_LESSONS[0]).id}">${o.done ? "Continuar la ruta" : "Comenzar la ruta"} ${ICON.arrowRight}</a>
             <a class="btn ghost" href="#/ruta">Explorar el programa</a>
@@ -450,7 +468,7 @@
         </div>
       </div>
 
-      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Diecinueve módulos que avanzan desde los materiales de la música hasta el contrapunto, las formas musicales, la armonía tardorromántica, la música venezolana y latinoamericana y la orquestación: incluyen talleres de contrapunto severo y de fuga, un método práctico de armonía y exploradores interactivos. Entra en cualquier módulo para ver sus lecciones.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
+      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Veintidós módulos que avanzan desde los materiales de la música hasta el contrapunto, las formas musicales, la armonía tardorromántica, la forma clásica, la música venezolana y latinoamericana, la armonía del jazz, la orquestación y la composición y el arreglo: incluyen talleres de contrapunto severo y de fuga, métodos prácticos de armonía y de arreglo, prácticas de géneros y de jazz y exploradores interactivos. Entra en cualquier módulo para ver sus lecciones.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
       <div class="mod-grid">${modCards}</div>
 
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
@@ -461,7 +479,7 @@
         <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al final, un examen aleatorio de 20 preguntas y tu cuaderno de apuntes.</p></div>
       </div>
 
-      <div class="section-head"><div><h2>Dieciocho obras, una ruta</h2><p>El programa está trazado sobre dieciocho obras de referencia: los tratados de armonía, contrapunto, formas musicales, orquestación y música venezolana y latinoamericana que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
+      <div class="section-head"><div><h2>Veinte obras, una ruta</h2><p>El programa está trazado sobre veinte obras de referencia: los tratados de armonía, contrapunto, formas musicales, orquestación, armonía del jazz y música venezolana y latinoamericana que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
       <div class="sources-strip">
         ${FUENTES.map(f => `<div class="source-mini"><b>${esc(f.title)}</b><span>${esc(f.author)} · ${esc(f.chapters)}</span></div>`).join("")}
       </div>
@@ -513,7 +531,7 @@
       <div class="page-head">
         <div class="eyebrow">Programa del curso</div>
         <h1>Ruta de aprendizaje</h1>
-        <p>Un recorrido progresivo en diecinueve módulos: fundamentos, armonía diatónica, frase y cadencia, cromatismo y tonalidad ensanchada, acordes extendidos, armonía práctica según Rimsky-Korsakov, armonía tardorromántica y análisis en Chopin, contrapunto modal y tonal, taller de contrapunto severo según el Manual de Fernández de Larrinoa, taller de fuga según Gedalge, música del siglo XX, las formas musicales según Zamacois, Kühn, Schoenberg y Pla Llacer, orquestación según Piston y música venezolana y latinoamericana. Cada módulo se apoya en capítulos o páginas concretas de tus fuentes y termina con un proyecto práctico.</p>
+        <p>Un recorrido progresivo en veintidós módulos: fundamentos, armonía diatónica, frase y cadencia, cromatismo y tonalidad ensanchada, acordes extendidos, armonía práctica según Rimsky-Korsakov, armonía tardorromántica y análisis en Chopin (con Schoenberg), contrapunto modal y tonal, taller de contrapunto severo según el Manual de Fernández de Larrinoa, taller de fuga según Gedalge, música del siglo XX (con el Tratado de armonía de Schoenberg), las formas musicales según Zamacois, Kühn, Schoenberg y Pla Llacer, la forma clásica según Caplin, orquestación según Piston, música venezolana y latinoamericana, armonía del jazz según el método de Berklee, y composición y arreglo musical. Cada módulo se apoya en capítulos o páginas concretas de tus fuentes y termina con un proyecto práctico.</p>
       </div>
       <div class="route-intro">
         <span class="chip accent lg">${ICON.layers} ${MODULES.length} módulos</span>
@@ -798,7 +816,7 @@
     </a>`).join("");
     const html = `<div class="page">
       <div class="page-head"><div class="eyebrow">Laboratorios interactivos</div><h1>Herramientas para pensar la música</h1>
-      <p>Trece laboratorios para escuchar, construir y comprobar los conceptos del curso. Úsalos durante las lecciones o vuelve a ellos cuando necesites analizar una obra, entrenar el oído, explorar una forma musical o preparar un ejercicio.</p></div>
+      <p>Quince laboratorios para escuchar, construir y comprobar los conceptos del curso. Úsalos durante las lecciones o vuelve a ellos cuando necesites analizar una obra, entrenar el oído, explorar una forma musical, practicar géneros o armonía del jazz o preparar un ejercicio.</p></div>
       <div class="tool-grid">${cards}</div>
       <div class="note fuente" style="margin-top:24px"><div class="note-ico">§</div><div><b class="note-title">Sobre el sonido</b><p>Todas las herramientas generan el sonido en tu propio navegador (síntesis de piano con Web Audio API); no se descarga ningún archivo de audio. Pulsa primero un botón de escucha para activar el audio.</p></div></div>
     </div>`;
@@ -834,7 +852,7 @@
       <h3><span>${esc(g.t)}</span><span class="gcat">${esc(g.cat)}</span></h3><p>${g.d}</p></div>`).join("");
     const html = `<div class="page">
       <div class="page-head"><div class="eyebrow">Vocabulario esencial</div><h1>Glosario</h1>
-      <p>${GLOSARIO.length} términos de armonía, contrapunto, formas musicales, orquestación y músicas venezolana y latinoamericana, explicados con la terminología que usarás en las lecciones y en el análisis.</p></div>
+      <p>${GLOSARIO.length} términos de armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición, arreglo y músicas venezolana y latinoamericana, explicados con la terminología que usarás en las lecciones y en el análisis.</p></div>
       <div class="gloss-tools">
         <input type="search" id="gloss-search" placeholder="Filtrar términos… (por ejemplo: cadencia, retardo, serie)" aria-label="Filtrar glosario">
         <div class="chips" id="gloss-cats"><button class="chip accent" data-cat="">Todos</button>${cats.map(c => `<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
@@ -891,13 +909,13 @@
 
       <div class="section-head"><div><h2>Cómo se diseñó la ruta</h2></div></div>
       <div class="steps-grid">
-        <div class="step-card"><span class="n">①</span><h3>Secuencia lógica</h3><p>Primero los materiales (escalas, intervalos, tríadas), después la armonía diatónica, la expansión cromática y los acordes extendidos; en paralelo, el contrapunto modal y tonal como otra mirada sobre los mismos fenómenos; y al final la práctica común y su superación en el siglo XX, junto con las formas musicales y las músicas iberoamericanas.</p></div>
+        <div class="step-card"><span class="n">①</span><h3>Secuencia lógica</h3><p>Primero los materiales (escalas, intervalos, tríadas), después la armonía diatónica, la expansión cromática, la armonía práctica y los acordes extendidos; siguen la armonía tardorromántica y el contrapunto modal, tonal y fugado; después la práctica común y su superación en el siglo XX, las formas musicales y la forma clásica, la orquestación, las músicas iberoamericanas, la armonía del jazz y la composición y el arreglo musical.</p></div>
         <div class="step-card"><span class="n">②</span><h3>Teoría esencial</h3><p>Cada lección selecciona lo más importante para comprender el tema, con las definiciones y los cifrados de las fuentes. Los ejemplos musicales se dibujan y suenan para que puedas relacionar concepto y sonido.</p></div>
         <div class="step-card"><span class="n">③</span><h3>Práctica y evaluación</h3><p>Los ejercicios reproducen el tipo de trabajo de los libros (armonizar, analizar, construir, componer) adaptado al formato interactivo. Los repasos y el examen final comprueban la comprensión conceptual.</p></div>
         <div class="step-card"><span class="n">④</span><h3>Uso universitario</h3><p>La herramienta sirve como guía de estudio autónomo, material de apoyo para asignaturas de Armonía y Contrapunto, preparación de exámenes y portafolio de ejercicios con apuntes incluidos.</p></div>
       </div>
 
-      <div class="note clave" style="margin-top:24px"><div class="note-ico">★</div><div><b class="note-title">Sobre las ediciones</b><p>Armonía I y II (Violeta Lárez) y Contrapunto para Hoy (Miguel Astor) son ediciones de la Universidad Nacional Experimental de las Artes (UNEARTE). Armonía y Orquestación, de Walter Piston, corresponden a ediciones españolas de sus tratados clásicos. El Tratado práctico de armonía de Nikolái Rimsky-Korsakov (edición corregida por Maximilian Steinberg, traducción de Jacobo y Miguel Ficher, Ricordi) y el Curso de formas musicales de Joaquín Zamacois (Editorial Labor, 1959) forman el núcleo clásico de la ruta. Se suman el Tratado de la forma musical de Clemens Kühn (Idea Books), Armonía de Diether de la Motte (Idea Books), Harmony in Chopin de David Damschroder (Cambridge University Press), Fundamentos de la composición musical y Tratado de armonía de Arnold Schoenberg, la Guía analítica de formas musicales para estudiantes de Francisco Llacer Pla, el Tratado de Fuga de André Gedalge, Manifestaciones profanas (Panorama de tradiciones musicales venezolanas) coordinado por Katrin Lengwinat, los Ensayos sobre música venezolana de Alirio Díaz y Música latinoamericana y caribeña de Zoila Gómez García y Victoria Eli Rodríguez. Los ejemplos musicales de esta aplicación son elaboraciones didácticas propias inspiradas en los conceptos de esas obras; no se reproducen las partituras escaneadas de los libros. La versión publicada en línea no incluye los PDF originales.</p></div></div>
+      <div class="note clave" style="margin-top:24px"><div class="note-ico">★</div><div><b class="note-title">Sobre las ediciones</b><p>Armonía I y II (Violeta Lárez) y Contrapunto para Hoy (Miguel Astor) son ediciones de la Universidad Nacional Experimental de las Artes (UNEARTE). Armonía y Orquestación, de Walter Piston, corresponden a ediciones españolas de sus tratados clásicos. El Tratado práctico de armonía de Nikolái Rimsky-Korsakov (edición corregida por Maximilian Steinberg, traducción de Jacobo y Miguel Ficher, Ricordi) y el Curso de formas musicales de Joaquín Zamacois (Editorial Labor, 1959) forman el núcleo clásico de la ruta. Se suman el Tratado de la forma musical de Clemens Kühn (Idea Books), Armonía de Diether de la Motte (Idea Books), Harmony in Chopin de David Damschroder (Cambridge University Press), Fundamentos de la composición musical y Tratado de armonía de Arnold Schoenberg, la Guía analítica de formas musicales para estudiantes de Francisco Llacer Pla, Classical Form: A Theory of Formal Functions for the Instrumental Music of Haydn, Mozart, and Beethoven de William E. Caplin (Oxford University Press), The Berklee Book of Jazz Harmony de Joe Mulholland y Tom Hojnacki (Berklee Press), el Tratado de Fuga de André Gedalge, Manifestaciones profanas (Panorama de tradiciones musicales venezolanas) coordinado por Katrin Lengwinat, los Ensayos sobre música venezolana de Alirio Díaz y Música latinoamericana y caribeña de Zoila Gómez García y Victoria Eli Rodríguez. Los ejemplos musicales de esta aplicación son elaboraciones didácticas propias inspiradas en los conceptos de esas obras; no se reproducen las partituras escaneadas de los libros. La versión publicada en línea no incluye los PDF originales.</p></div></div>
     </div>`;
     return { title: "Fuentes y bibliografía", crumbs: [{ t: "Inicio", href: "#/inicio" }, { t: "Fuentes" }], html, view: "fuentes" };
   }

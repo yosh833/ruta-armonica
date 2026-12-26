@@ -345,7 +345,7 @@
         return `<div class="prog-step" data-step="${i}"><span class="ps-fn">${st.fn}</span><span class="ps-chord">${T.chordName(rootPc, st.q, flats)}${st.inv ? " / " + T.prettyPc(mod(rootPc + T.CHORDS[st.q].iv[st.inv], 12), flats) : ""}</span></div>`;
       }).join("");
       const events = chords.map(c => ({ n: c.midis.map(m => T.midiToPitch(m, flats)), l: c.fn, s: T.chordName(c.rootPc, c.q, flats) + (c.inv ? "/" + T.prettyPc(mod(c.rootPc + T.CHORDS[c.q].iv[c.inv], 12), flats) : "") }));
-      const st = $('[data-x="staff"]', el); st.innerHTML = ""; st.appendChild(miniStaff({ clef: "bass", events }));
+      const st = $('[data-x="staff"]', el); st.innerHTML = ""; st.appendChild(miniStaff({ clef: "grand", events }));
       $('[data-x="names"]', el).innerHTML = "Funciones: " + preset.steps.map(s => `<span class="fn">${s.fn}</span>`).join(" → ");
     }
     selKey.addEventListener("change", update);
@@ -1433,10 +1433,126 @@
     start();
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /*  Práctica de géneros venezolanos y latinoamericanos                 */
+  /* ------------------------------------------------------------------ */
+  const GENEROS_POOL = [
+    { q: "¿Qué género venezolano se baila en 3/4 o 6/8 con arpa llanera, cuatro, maracas y voz?", options: ["Joropo llanero", "Gaita de furro", "Calipso de El Callao", "Tambor veleño"], answer: 0, explain: "El joropo llanero emplea arpa llanera (guía), cuatro, maracas y voz; actualmente suele añadirse el bajo." },
+    { q: "¿Qué variante del joropo se ejecuta con violín, cuatro y maracas en el Campo de Carabobo y Cojedes?", options: ["Joropo andino", "Joropo carabobeño y cojedeño", "Joropo cordillerano", "Golpe larense"], answer: 1, explain: "El joropo carabobeño y cojedeño tiene el violín como instrumento guía, con cuatro y maracas; el maraquero puede cantar." },
+    { q: "En el golpe larense, ¿qué instrumento guía la melodía?", options: ["El arpa llanera", "El cinco", "El bandolín", "El violín"], answer: 1, explain: "El cinco (cordófono guía) lidera el conjunto larense, con cuatro, mediocinco, requinto, tambora, maracas y coros." },
+    { q: "¿Cómo se llama la forma lírica y contemplativa del joropo, de desarrollo melódico continuo?", options: ["El golpe", "El pasaje", "La guasa", "El merengue"], answer: 1, explain: "El pasaje es lírico y contemplativo; el golpe es más directo y de frases cortas." },
+    { q: "¿Qué gaita zuliana se asocia a la Navidad y usa furro, tambora, charrasca, cuatro, congas y voz?", options: ["Gaita de furro o maracaibera", "Gaita de tambora de San Benito", "Gaita oriental", "Gaita perijanera"], answer: 0, explain: "La gaita de furro es la gaita navideña del Zulia, popularizada en todo el país." },
+    { q: "¿Qué gaita está vinculada a la devoción de San Benito en Zulia y Perijá?", options: ["Gaita de furro", "Gaita de tambora de San Benito (y gaita perijanera)", "Gaita oriental", "Gaita caraqueña"], answer: 1, explain: "La gaita de tambora de San Benito y la gaita perijanera se asocian a la veneración de San Benito; la gaita oriental no está atada a una fecha fija." },
+    { q: "¿Qué fiesta de Tarmas y Naiguatá se celebra el Miércoles de Ceniza?", options: ["La Llora", "El Entierro de la Sardina", "El Mono de Caicara", "La Burriquita"], answer: 1, explain: "El Entierro de la Sardina cierra el Carnaval con teatro, cantos y una guasa final; se celebra en Tarmas y Naiguatá (Vargas)." },
+    { q: "¿Qué comparsa de El Callao (Bolívar) tiene raíces afrocaribeñas, tambores y canto responsorial?", options: ["Calipso de El Callao", "Tambor veleño", "La Hamaca", "La Llora"], answer: 0, explain: "El calipso de El Callao nace de la comunidad afrodescendiente con raíces de Trinidad y el Caribe; se canta en comparsas con solista y coro." },
+    { q: "¿Qué diversión oriental representa la caza, petición de vida y reanimación de un ave?", options: ["El Carite", "El Pájaro Guarandol", "La Burriquita", "La Torcuchita"], answer: 1, explain: "El Pájaro Guarandol tiene una moraleja de protección de los animales; El Carite gira en torno a un pez o ser marino." },
+    { q: "¿Qué canto no bailado del oriente usa décimas y se asocia a reuniones y velorios de Cruz?", options: ["Galerón", "Merengue caraqueño", "Tambor veleño", "Bambuco"], answer: 0, explain: "El galerón es un canto oriental con décimas, a menudo improvisado, con cuatro, bandola y maracas." },
+    { q: "¿Qué estrofa de diez versos octosílabos sostiene gran parte del canto venezolano?", options: ["La copla", "La décima", "El soneto", "El romance"], answer: 1, explain: "La décima es una estrofa de diez versos octosílabos (ABBAACCDDC) usada en galerones, fulías, polos y décimas zulianas." },
+    { q: "¿Cuál de estos géneros pertenece a la música placentera NO bailada?", options: ["Joropo oriental", "Gaita de furro", "Serenata caroreña", "Merengue caraqueño"], answer: 2, explain: "La serenata caroreña es un canto lírico con guitarra o estudiantina; los otros son géneros bailados." },
+    { q: "¿Qué instrumento es el emblema nacional de Paraguay?", options: ["El charango", "El arpa paraguaya", "La quena", "El bandoneón"], answer: 1, explain: "El arpa paraguaya, de 36 a 42 cuerdas, es el instrumento nacional; José Asunción Flores creó la guarania." },
+    { q: "¿Qué género brasileño fusiona el samba con la armonía del jazz y se asocia a Tom Jobim y Vinicius de Moraes?", options: ["Choro", "Bossa nova", "Frevo", "Maracatu"], answer: 1, explain: "La bossa nova nace de la fusión del samba con la armonía del jazz; Tom Jobim y Vinicius de Moraes son sus figuras centrales." },
+    { q: "¿Qué género del Río de la Plata usa bandoneón, violín, piano y contrabajo en compás de 2/4?", options: ["Tango", "Milonga", "Candombe", "Chacarera"], answer: 0, explain: "El tango es canción y baile del Río de la Plata; Gardel y Piazzolla son figuras universales." },
+    { q: "¿Qué instrumento es una flauta de Pan de la región andina?", options: ["La quena", "La antara", "El charango", "El kultrún"], answer: 1, explain: "La antara es una flauta de Pan de caña, arcilla, piedra o metal, con más de setenta variedades documentadas." },
+    { q: "¿Qué pueblo de Chile aporta el kultrún?", options: ["Los mapuche", "Los wayuu", "Los aztecas", "Los incas"], answer: 0, explain: "El kultrún es un tambor de calabaza del pueblo mapuche, usado en sus cantos rituales." },
+    { q: "¿Qué especie panameña de raíz afro usa tambores, mejoranera y guachara?", options: ["Tamborito", "Tambor veleño", "Huayno", "Vallenato"], answer: 0, explain: "El tamborito es un baile y canto panameño de raíz afrodescendiente; la mejorana es otro género panameño con décimas." },
+    { q: "¿Qué especie mexicana de Veracruz emplea jarana, requinto, arpa y zapateado?", options: ["Huapango", "Son jarocho", "Corrido", "Jarabe"], answer: 1, explain: "El son jarocho es de Veracruz y se toca con jarana, requinto, guitarra, arpa y percusión." }
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /*  Práctica de armonía del jazz (método Berklee)                      */
+  /* ------------------------------------------------------------------ */
+  const JAZZ_POOL = [
+    { q: "¿Cuál es la unidad básica de la armonía en el método de Berklee?", options: ["La tríada", "El acorde de séptima", "El intervalo de segunda", "La escala pentatónica"], answer: 1, explain: "El libro toma el acorde de séptima como bloque básico, ampliable con tensiones 9, 11 y 13." },
+    { q: "En Do mayor, ¿qué escala de acorde corresponde a IVMaj7?", options: ["Jónica", "Lidia", "Mixolidia", "Locria"], answer: 1, explain: "F Maj7 en Do mayor usa la escala lidia (Fa–Sol–La–Si–Do–Re–Mi), con 9, ♯11 y 13 disponibles." },
+    { q: "Sobre G7 en Do mayor, ¿cuál es la nota a evitar?", options: ["9 (La)", "13 (Mi)", "11 (Do)", "♭9 (La♭)"], answer: 2, explain: "La 11 natural (Do) choca con la tercera del acorde (Si); 9 y 13 son tensiones disponibles." },
+    { q: "En Do mayor, ¿qué acorde es V7/VI?", options: ["A7", "B7", "C7", "E7"], answer: 3, explain: "VI es A−7; su dominante es E7 (Mi7), que resuelve en A−7." },
+    { q: "El II−7 relacionado de A7 (V7/II en Do mayor) es…", options: ["D−7", "E−7", "F−7", "B−7"], answer: 1, explain: "El II−7 relacionado de A7 es E−7, una quinta arriba de La; juntos forman E−7 – A7 → D−7." },
+    { q: "La cadena E7 – A7 – D7 – G7 – CMaj7 es un ejemplo de…", options: ["progresión modal", "cadena de dominantes extendidas", "cadencia plagal", "intercambio modal"], answer: 1, explain: "Es una cadena de dominantes extendidas que recorre el ciclo de quintas hasta la tónica." },
+    { q: "El dominante sustituto (SubV7) de G7 en Do mayor es…", options: ["D♭7", "C7", "A7", "E♭7"], answer: 0, explain: "D♭7 está a distancia de tritono de G7 y comparte su tritono (Fa–Si/Do♭)." },
+    { q: "¿Cómo resuelve típicamente un SubV7?", options: ["Por quinta descendente", "Por semitono descendente en el bajo", "Por cuarta ascendente", "Por salto de sexta"], answer: 1, explain: "El SubV7 resuelve ♭II7 → I bajando la fundamental un semitono." },
+    { q: "¿Qué escala de acorde caracteriza al SubV7?", options: ["Jónica", "Lidia ♭7", "Locria", "Frigia"], answer: 1, explain: "El SubV7 usa la escala Lidia ♭7 (1–2–3–♯4–5–6–♭7), con 9, ♯11 y 13 disponibles." },
+    { q: "En Do menor, ¿cuál es la cadencia más característica?", options: ["D−7 – G7 – CMaj7", "D−7♭5 – G7(♭9,♭13) – C−Maj7", "D♭Maj7 – G7 – C−6", "F−7 – C7 – C−7"], answer: 1, explain: "La cadencia menor típica es II−7♭5 – V7(♭9,♭13) – I−Maj7 / I−6." },
+    { q: "¿Qué escala produce el V7(♭9,♭13) de una tonalidad menor?", options: ["Jónica", "Mixolidia ♭9, ♭13 (menor armónica)", "Lidia", "Dórica"], answer: 1, explain: "El V7 de menor armónica combina 3ª mayor, ♭9 y ♭13: Mixolidia ♭9, ♭13." },
+    { q: "En Do mayor, ¿cuál de estos acordes es un préstamo de intercambio modal (subdominante menor)?", options: ["G7", "A♭Maj7", "B−7♭5", "E♭°7"], answer: 1, explain: "A♭Maj7 (♭VIMaj7, de Do eólico) actúa como subdominante menor o sustituto de tónica por intercambio modal." },
+    { q: "En el blues de jazz, los acordes I, IV y V suelen ser…", options: ["tríadas mayores", "séptimas de dominante", "séptimas mayores", "menores séptimas"], answer: 1, explain: "El blues de jazz usa acordes de séptima de dominante en I, IV y V (por ejemplo F7, B♭7, C7)." },
+    { q: "¿Qué produce la pentatónica menor sobre acordes mayores en el blues?", options: ["solo notas prohibidas", "tensiones de blues como ♯9, ♭7 y 11", "una modulación obligatoria", "un acorde disminuido"], answer: 1, explain: "La pentatónica menor aporta tensiones (♯9, ♭7, 11…) que definen el color del blues." },
+    { q: "Do♯°7 → D−7 funciona como…", options: ["°7 auxiliar", "°7 dominante secundario (V7♭9 sin fundamental)", "°7 de paso descendente", "acorde modal"], answer: 1, explain: "Do♯°7 equivale a A7(♭9) sin fundamental y resuelve en D−7." },
+    { q: "¿Qué caracteriza a la armonía modal en el jazz?", options: ["Uso constante de cadencias V7–I", "Centro tonal establecido por vamp, repetición y color de la escala, sin función dominante tradicional", "Ausencia de cualquier centro tonal", "Solo acordes de décima"], answer: 1, explain: "La armonía modal mantiene un centro tonal, pero lo afirma mediante vamp, repetición y color de la escala más que con cadencias V–I." },
+    { q: "Las «guías de voces» de un acorde son…", options: ["la fundamental y la quinta", "la 3ª y la 7ª", "la 9ª y la 11ª", "la tónica y la dominante"], answer: 1, explain: "La 3ª y la 7ª definen la calidad del acorde y guían la conducción de voces." },
+    { q: "Un voicing híbrido se caracteriza por…", options: ["tener siempre cinco voces", "superponer una tríada o séptima de tensiones sobre la fundamental, a menudo sin la 3ª", "no contener ninguna tensión", "ser igual a una tríada en estado fundamental"], answer: 1, explain: "El híbrido combina una estructura superior de tensiones sobre la fundamental y suele omitir la 3ª." },
+    { q: "La resolución engañosa tradicional de V7 en Do mayor es…", options: ["G7 → CMaj7", "G7 → A−7 (VI−7)", "G7 → D−7", "G7 → G7"], answer: 1, explain: "V7 → VI−7 (G7 → A−7) es la cadencia engañosa tradicional; A−7 es un sustituto de tónica." },
+    { q: "Un dominante de séptima sin función dominante en Do mayor puede ser…", options: ["G7", "B♭7 (♭VII7)", "D−7", "C Maj7"], answer: 1, explain: "B♭7 puede funcionar por color, blues, intercambio modal o como SubV7/IV, sin resolver como V7 de Do." },
+    { q: "Una progresión de estructura constante se caracteriza por…", options: ["acordes de distinta calidad que resuelven por quinta", "acordes de la misma calidad movidos por intervalos, sin lógica funcional obligatoria", "prohibir las tensiones", "usar solo acordes de dominante"], answer: 1, explain: "La estructura constante repite una calidad de acorde y la desplaza interválicamente; su efecto es de color y simetría." }
+  ];
+
+  function quizWidget(el, pool, cfg) {
+    const ROUND = cfg.round || 8;
+    let items = [], idx = 0, score = 0, answered = false;
+    function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    el.innerHTML = `
+      <div class="fq-top"><span class="chip accent" data-x="prog"></span><span class="chip ok" data-x="score"></span></div>
+      <div class="fq-q" data-x="q"></div>
+      <div class="fq-opts" data-x="opts"></div>
+      <div class="fq-fb" data-x="fb"></div>
+      <div class="w-actions" style="margin-top:10px"><button type="button" class="btn sm soft" data-x="next">Siguiente pregunta →</button><button type="button" class="btn sm ghost" data-x="restart">Nueva ronda</button></div>
+      <div class="w-hint">${cfg.hint}</div>`;
+    const qEl = $('[data-x="q"]', el), optsEl = $('[data-x="opts"]', el), fbEl = $('[data-x="fb"]', el), nextBtn = $('[data-x="next"]', el);
+    function start() { items = shuffle(pool).slice(0, ROUND); idx = 0; score = 0; answered = false; nextBtn.hidden = true; show(); }
+    function show() {
+      if (idx >= items.length) { finish(); return; }
+      answered = false; nextBtn.hidden = true; fbEl.innerHTML = "";
+      const it = items[idx];
+      $('[data-x="prog"]', el).textContent = `Pregunta ${idx + 1} de ${items.length}`;
+      $('[data-x="score"]', el).textContent = `Aciertos: ${score}`;
+      qEl.textContent = it.q;
+      optsEl.innerHTML = it.options.map((o, i) => `<button type="button" class="fq-opt" data-o="${i}">${o}</button>`).join("");
+      $$(".fq-opt", optsEl).forEach(b => b.addEventListener("click", () => pick(+b.dataset.o)));
+    }
+    function pick(oi) {
+      if (answered) return; answered = true;
+      const it = items[idx];
+      const btns = $$(".fq-opt", optsEl);
+      btns.forEach((b, i) => { b.disabled = true; if (i === it.answer) b.classList.add("ok"); else if (i === oi) b.classList.add("bad"); });
+      const ok = oi === it.answer; if (ok) score++;
+      fbEl.innerHTML = `<div class="sp-msg ${ok ? "ok" : "err"}">${ok ? "✓ Correcto. " : "✗ Respuesta incorrecta. "}${it.explain}</div>`;
+      $('[data-x="score"]', el).textContent = `Aciertos: ${score}`;
+      nextBtn.hidden = false; nextBtn.textContent = idx === items.length - 1 ? "Ver resultado →" : "Siguiente pregunta →";
+    }
+    function finish() {
+      $('[data-x="prog"]', el).textContent = "Ronda completada";
+      qEl.textContent = score === items.length ? cfg.perfect : score >= 6 ? cfg.good : cfg.low;
+      optsEl.innerHTML = "";
+      fbEl.innerHTML = `<div class="sp-msg ${score >= 6 ? "ok" : "warn"}">Resultado: ${score} de ${items.length} respuestas correctas.</div>`;
+      nextBtn.hidden = true;
+    }
+    nextBtn.addEventListener("click", () => { idx++; show(); });
+    $('[data-x="restart"]', el).addEventListener("click", start);
+    start();
+  }
+  function generos(el, props) {
+    quizWidget(el, GENEROS_POOL, {
+      round: 8,
+      hint: `Ocho preguntas al azar de un banco de ${GENEROS_POOL.length} sobre joropos, gaitas, carnaval, música no bailada, diversiones y especies latinoamericanas. Cada respuesta se corrige al instante.`,
+      perfect: "¡Excelente! Dominas el mapa de géneros venezolanos y latinoamericanos.",
+      good: "Muy buen resultado: repasa los géneros o regiones fallados.",
+      low: "Conviene releer las lecciones del Módulo 19 y volver a intentarlo."
+    });
+  }
+  function jazz(el, props) {
+    quizWidget(el, JAZZ_POOL, {
+      round: 8,
+      hint: `Ocho preguntas al azar de un banco de ${JAZZ_POOL.length} sobre armonía del jazz según el método de Berklee. Cada respuesta se corrige al instante.`,
+      perfect: "¡Excelente! Dominas la armonía del jazz del método Berklee.",
+      good: "Muy buen resultado: repasa los puntos fallados.",
+      low: "Conviene releer el Módulo 20 y volver a intentarlo."
+    });
+  }
+
   /* ------------------------------------------------------------------ */
   /*  Montaje                                                            */
   /* ------------------------------------------------------------------ */
-  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta, contrapunto, fuga };
+  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta, contrapunto, fuga, generos, jazz };
   function mountAll(root) {
     $$("[data-widget]", root).forEach(holder => {
       if (holder.dataset.mounted === "1") return;
