@@ -1122,6 +1122,7 @@ table.mx { border-collapse: collapse; font-family: var(--mono); font-size: 0.8re
 .book-cover.v18 { --bc: #2f6b4f; }
 .book-cover.v19 { --bc: #3d4f7a; }
 .book-cover.v20 { --bc: #8a5a1f; }
+.book-cover.v21 { --bc: #8a4f3d; }
 .book-card h3 { margin-bottom: 2px; font-size: 1.38rem; }
 .book-card .bc-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
 .book-card p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.7; }

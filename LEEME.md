@@ -1,6 +1,6 @@
 # Ruta Armónica · Armonía, Contrapunto, Formas, Jazz, Composición y Músicas
 
-Aplicación web interactiva de nivel universitario para estudiar **armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición y arreglo, y músicas venezolana y latinoamericana** a partir de veinte obras de referencia:
+Aplicación web interactiva de nivel universitario para estudiar **armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición y arreglo, y músicas venezolana y latinoamericana** a partir de veintiuna obras de referencia:
 
 - **Armonía I** y **Armonía II** — Violeta Lárez (UNEARTE)
 - **Contrapunto para Hoy** — Miguel Astor (UNEARTE)
@@ -19,10 +19,11 @@ Aplicación web interactiva de nivel universitario para estudiar **armonía, con
 - **Manifestaciones profanas (Panorama de tradiciones musicales venezolanas)** — Katrin Lengwinat (ed.), colección Francisco Curt Lange, UNEARTE / Fundación Celarg
 - **Ensayos sobre música venezolana** — Alirio Díaz (Monte Ávila, 1980 / ed. ampliada 2023)
 - **Música latinoamericana y caribeña** — Zoila Gómez García y Victoria Eli Rodríguez (Editorial Pueblo y Educación, 1995)
+- **Composición y arreglos de música popular** — Rodolfo Alchourrón (Ricordi Americana, 1991; edición de 106 páginas consultada en Scribd)
 
 > **Nota:** la versión publicada en línea no incluye los PDF originales (obras de terceros); la aplicación funciona completa sin ellos.
 
-Es un curso completo y autocontenido: ruta de aprendizaje en **22 módulos y 153 lecciones** (≈ 72 h de estudio), teoría esencial, **165 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **459 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **459 preguntas de repaso**, **glosario de 322 términos**, cuaderno de apuntes y examen final aleatorio.
+Es un curso completo y autocontenido: ruta de aprendizaje en **23 módulos y 163 lecciones** (≈ 77 h de estudio), teoría esencial, **173 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **489 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **489 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
 
 ---
 
@@ -74,6 +75,7 @@ python -m http.server 8000
 | 19 | Música venezolana y latinoamericana | 11 | Lengwinat (ed.), Manifestaciones profanas · Alirio Díaz, Ensayos sobre música venezolana · Gómez y Rodríguez, Música latinoamericana y caribeña |
 | 20 | Armonía del jazz: el método de Berklee | 10 | Mulholland y Hojnacki, The Berklee Book of Jazz Harmony, caps. 1–11 y apéndices A–B |
 | 21 | Composición y arreglo musical: del material a la partitura | 10 | Schoenberg · Kühn · Caplin · Rimsky-Korsakov · Piston · Berklee · Pla Llacer |
+| 22 | Composición y arreglo de música popular: el método de Alchourrón | 10 | Alchourrón, Composición y arreglos de música popular (1991), 29 lecciones y apéndice · Berklee · Piston · Rimsky-Korsakov · Kühn |
 
 Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos con partitura y audio, avisos sobre errores frecuentes, referencias a capítulos o páginas de las fuentes, un repaso de tres preguntas con corrección automática, tres ejercicios con pista y solución comentada, ideas clave y un espacio de apuntes. Cada módulo propone además un **proyecto práctico**.
 
@@ -96,6 +98,9 @@ Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos c
 - **Módulo 20 · Armonía del jazz: el método de Berklee** (10 lecciones): Joe Mulholland y Tom Hojnacki (Berklee Press, 2013). Armonía mayor (funciones, séptimas, ciclos 5-2-3, ritmo armónico); tensiones, escalas de acorde y notas a evitar; dominantes secundarias, dominantes extendidas y II–V; dominantes sustitutas por tritono (SubV); armonía menor y escala menor compuesta; intercambio modal; blues y rhythm changes; séptima disminuida, modulación y armonía modal; estructuras constantes y voicings; resoluciones engañosas y dominantes sin función. Incluye ejemplos en gran pentagrama y la práctica de armonía del jazz.
 - **Módulo 21 · Composición y arreglo musical: del material a la partitura** (10 lecciones): proceso creativo y plan; motivo y transformaciones; construcción de temas (sentence, período, híbridos); arquitectura de la forma y plan tonal; armonía aplicada, conducción de voces y rearmonización; melodía, contrapunto y textura; instrumentación y orquestación práctica; arreglo del lead sheet a la partitura; arreglo vocal, coral y texto; revisión, escucha y portafolio final. Integra Schoenberg, Kühn, Caplin, Rimsky-Korsakov, Piston, Berklee y Pla Llacer, con ejemplos, ejercicios con pentagrama y proyectos.
 
+
+
+- **Módulo 22 · Composición y arreglo de música popular: el método de Alchourrón** (10 lecciones): basado en el tratado de Rodolfo Alchourrón (Ricordi, 1991). Recorre el Curso básico (armonía popular: centros tonales, funciones, seis tipos de acordes, cifrado inglés, agrupamientos y módulos, escalas y escalas-acordes; análisis melódico y notas ajenas; dentro/fuera de la armonía; movimiento, desarrollo motívico y elaboración melódica), la Composición (forma de canción en letras y números, letra, música para letra, letra para melodía, prosodia y detalles finales) y los Arreglos (escritura a dos, tres, cuatro y cinco partes en bloque, cerrada, semiabierta, abierta, armonía tradicional y fondo; instrumentación de saxos, metales, maderas, cuerdas, sección rítmica y otros instrumentos; orquestación I–III, formaciones, doblajes, fusión de timbres, melodía con contracanto y voces; el arreglo múltiple o popurrí, polícordos, clusters, el procedimiento de escritura y el trabajo posterior: copias, ensayo, grabación y mezcla). Incluye ejemplos, ejercicios y un proyecto integrador de canción y arreglo.
 
 ### Ampliación de los módulos de 4 y 6 lecciones
 
@@ -151,7 +156,7 @@ Se revisó cada módulo de 4 o 6 lecciones y se ampliaron los que estaban más c
 ### Estructura de archivos
 
 ```
-index.html                 Estructura de la aplicación (carga los 22 módulos en orden)
+index.html                 Estructura de la aplicación (carga los 23 módulos en orden)
 logo.png                   Logotipo de la UNEARTE (logo principal de la página)
 iniciar-app.bat            Abre la app en el navegador (Windows; solo en la carpeta local)
 css/styles.css             Estilos (temas claro/oscuro, componentes, portadas, widgets, impresión)
@@ -159,8 +164,8 @@ js/core.js                 Teoría musical (notas, intervalos, escalas, acordes)
 js/staff.js                Renderizador SVG de partituras (gran pentagrama armónico, pentagrama simple y modo rítmico)
 js/widgets.js              Laboratorios interactivos (incluidos contrapunto, fuga, géneros y jazz)
 js/app.js                  Router, vistas, progreso, buscador, repaso y examen
-js/data/glosario.js        322 términos de glosario
-js/data/modulo0.js … modulo21.js   Contenido completo de los 22 módulos
+js/data/glosario.js        342 términos de glosario
+js/data/modulo0.js … modulo22.js   Contenido completo de los 23 módulos
 LEEME.md                   Este archivo
 *.pdf                      Los libros originales (solo en la carpeta local; no se publican en línea)
 nuevo/                     PDFs nuevos de trabajo (no se publican)
@@ -201,16 +206,19 @@ Tras editar, recarga la página.
 - **Música latinoamericana y caribeña** (Zoila Gómez García y Victoria Eli Rodríguez, 1995) aporta el panorama continental «desde el Río Bravo hasta la Patagonia»: culturas autóctonas, música colonial y mestizaje, especies y complejos genéricos y principales autores de los siglos XIX y XX. Nutre las lecciones latinoamericanas del Módulo 19.
 - Los ejemplos musicales son **elaboraciones didácticas propias** inspiradas en los conceptos de los libros; no reproducen las partituras escaneadas. Las soluciones modelo de los ejercicios de especies son propuestas válidas entre otras posibles. Los pentagramas armónicos se escriben en gran pentagrama (clave de sol y clave de fa) y se revisó la asignación de notas, claves, armaduras y líneas adicionales.
 
+
+- **Composición y arreglos de música popular** (Rodolfo Alchourrón, Ricordi Americana, 1991; edición de 106 páginas consultada en Scribd, enlace aportado por el usuario) aporta el Curso básico de armonía, melodía y contrapunto popular (sonido, intervalos armónicos, acordes, cifrado, centros y funciones, tipos de acordes, agrupamientos, modulación, escalas y escalas-acordes, análisis melódico, dentro/fuera de la armonía, movimiento melódico, desarrollo motívico y elaboración melódica), la Composición de canciones (forma, letra, relación letra-música, prosodia, detalles finales) y los Arreglos (escritura a 2–5 partes en bloque/cerrada/semiabierta/abierta/tradicional, rearmonización, instrumentación de saxos, metales, maderas, cuerdas, sección rítmica y otros instrumentos, orquestación, formaciones, doblajes, fusión de timbres, voces, arreglo múltiple o popurrí, polícordos, clusters, procedimiento de escritura y trabajo posterior). El PDF local de la carpeta `nuevo/` está corrupto/truncado; el contenido se transcribió y reorganizó a partir de la edición en línea.
+
 ## Limitaciones conocidas
 
 - El audio es una síntesis de piano básica; puede sonar más artificial que un piano real y algunos acordes densos saturan ligeramente. En el explorador de la orquesta, la audición sirve para situar la altura y la extensión de cada instrumento, no para imitar su timbre real.
 - El Laboratorio de especies y el Taller de contrapunto trabajan un único cantus firmus (dórico en Re, 11 notas) y un subconjunto de reglas de las especies 1.ª a 3.ª. No sustituyen la corrección de un profesor para otros modos o para las especies 4.ª y 5.ª.
 - Los pentagramas rítmicos y armónicos están pensados para leerse y escucharse; no son un editor de partituras.
 - El escaneo nuevo de la carpeta `nuevo/` del Curso de formas musicales de Zamacois resultó dañado (páginas en blanco) y el capítulo completo no está disponible; los capítulos III (variación) y IV (suite) se cubren con el Tratado de la forma musical de Kühn en el Módulo 16.
-- El PDF de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado (sin páginas legibles) y no se pudo analizar ni integrar.
+- El PDF local de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado; su contenido se trabajó a partir de la edición de 106 páginas publicada en Scribd (enlace aportado por el usuario), por lo que la paginación puede no coincidir con el PDF local.
 - Las extensiones de los instrumentos que muestra el explorador de la orquesta son aproximadas y pueden variar según el modelo del instrumento y la escuela de orquestación.
 - El progreso y los apuntes son locales a cada navegador; no se sincronizan entre dispositivos.
-- El examen final elige 20 preguntas al azar entre las 459 del curso; cada intento es distinto.
+- El examen final elige 20 preguntas al azar entre las 489 del curso; cada intento es distinto.
 
 ---
 
