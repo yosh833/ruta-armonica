@@ -450,6 +450,10 @@
     fuente: { title: "De las fuentes", icon: "§" }, tip: { title: "Consejo práctico", icon: "✓" }
   };
 
+  function wrapRawTables(html) {
+    return String(html || "").replace(/(<div class="table-wrap">)?<table class="tbl"[\s\S]*?<\/table>/g, (m, wrap) => wrap ? m : `<div class="table-wrap">${m}</div>`);
+  }
+
   function renderSections(lesson) {
     let html = "", toc = [], n = 0;
     (lesson.sections || []).forEach((s, idx) => {
@@ -493,7 +497,7 @@
         case "html": inner = s.html || ""; break;
         default: inner = s.html || "";
       }
-      html += `<section id="${sid}">${head}${inner}</section>`;
+      html += `<section id="${sid}">${head}${wrapRawTables(inner)}</section>`;
     });
     return { html, toc };
   }
@@ -733,7 +737,8 @@
   .cert-sheet::after { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(154, 116, 52, 0.38); border-radius: 2px; pointer-events: none; }
   .cert-inner { position: relative; z-index: 1; padding: clamp(8px, 1.6vw, 18px) clamp(6px, 1.6vw, 20px); }
   .cert-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(154, 116, 52, 0.35); }
-  .cert-brand { display: flex; align-items: center; gap: 12px; }
+  .cert-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .cert-brand > span { min-width: 0; }
   .cert-brand-mark { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif; font-size: 26px; color: #fffaf0; background: var(--cs-accent); box-shadow: 0 0 0 2px var(--cs-gold-2), 0 0 0 4px var(--cs-paper), 0 0 0 5px rgba(154, 116, 52, 0.5); }
   .cert-brand b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.1; color: var(--cs-ink); }
   .cert-brand small { display: block; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cs-ink-2); margin-top: 3px; }
@@ -746,13 +751,18 @@
   .cert-name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.55rem, 3.8vw, 2.55rem); font-weight: 700; line-height: 1.12; color: var(--cs-ink); padding: 6px 18px 8px; margin: 0 auto 12px; max-width: 720px; border-bottom: 1px solid rgba(154, 116, 52, 0.55); overflow-wrap: anywhere; }
   .cert-text { max-width: 700px; margin: 0 auto 14px; font-size: clamp(0.84rem, 1.4vw, 0.98rem); line-height: 1.64; color: var(--cs-ink-2); }
   .cert-modules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; max-width: 780px; margin: 0 auto; }
-  .cert-modules span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; line-height: 1.35; padding: 4px 9px; border: 1px solid rgba(154, 116, 52, 0.3); border-radius: 999px; background: rgba(255, 255, 255, 0.45); color: var(--cs-ink-2); }
+  .cert-modules span { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-size: 0.68rem; line-height: 1.35; padding: 4px 9px; border: 1px solid rgba(154, 116, 52, 0.3); border-radius: 999px; background: rgba(255, 255, 255, 0.45); color: var(--cs-ink-2); white-space: normal; overflow-wrap: anywhere; text-align: left; }
   .cert-modules b { color: var(--cs-accent); font-weight: 700; letter-spacing: 0.04em; }
   .cert-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: clamp(12px, 2.2vw, 20px) 0; padding: 12px 6px; border-top: 1px solid rgba(154, 116, 52, 0.3); border-bottom: 1px solid rgba(154, 116, 52, 0.3); text-align: center; }
   .cert-meta b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(0.92rem, 1.7vw, 1.15rem); color: var(--cs-ink); line-height: 1.2; }
   .cert-meta span { display: block; font-size: 0.6rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cs-ink-2); margin-top: 2px; line-height: 1.35; }
   .cert-sign { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: clamp(10px, 2.5vw, 30px); margin-top: 6px; }
   .cert-sign-item { text-align: center; min-width: 0; }
+  .cert-signature { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .cert-sign-svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 4px; color: var(--cs-accent); overflow: visible; }
+  .cert-sign-flourish { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: 0.55; }
+  .cert-sign-underline { fill: none; stroke: var(--cs-gold); stroke-width: 1.4; stroke-linecap: round; opacity: 0.85; }
+  .cert-sign-text { font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", "Snell Roundhand", "Apple Chancery", cursive; font-size: 30px; font-weight: 400; fill: currentColor; }
   .cert-sign-line { display: block; height: 1px; background: var(--cs-ink-2); opacity: 0.55; margin-bottom: 6px; }
   .cert-sign-item b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(0.85rem, 1.5vw, 1rem); color: var(--cs-ink); line-height: 1.25; }
   .cert-sign-item small { display: block; font-size: 0.6rem; letter-spacing: 0.06em; color: var(--cs-ink-2); line-height: 1.35; margin-top: 2px; }
@@ -783,6 +793,7 @@
     .cert-meta b { font-size: 0.95rem !important; }
     .cert-seal { width: 78px !important; }
     .cert-sign { margin-top: 0 !important; }
+    .cert-sign-svg { max-width: 170px !important; margin-bottom: 2px !important; }
     .cert-sign-line { margin-bottom: 4px !important; }
     .cert-disclaimer { margin-top: 7px !important; padding-top: 5px !important; font-size: 0.54rem !important; line-height: 1.4 !important; }
   }
@@ -814,7 +825,7 @@
         <header class="cert-head">
           <div class="cert-brand">
             <span class="cert-brand-mark" aria-hidden="true">𝄞</span>
-            <span><b>Ruta Armónica</b><small>Programa de estudios musicales · UNEARTE · PNF Música</small></span>
+            <span><b>Ruta Armónica</b><small>Sistema de estudios musicales · Ruta Armónica</small></span>
           </div>
           <span class="cert-tag">Certificado simbólico</span>
         </header>
@@ -834,9 +845,16 @@
           <div><b>${esc(fmtDate(rec.date))}</b><span>fecha de emisión</span></div>
         </div>
         <div class="cert-sign">
-          <div class="cert-sign-item"><span class="cert-sign-line"></span><b>Ruta Armónica</b><small>Programa de estudios · constancia simbólica</small></div>
+          <div class="cert-sign-item cert-signature">
+            <svg class="cert-sign-svg" viewBox="0 0 260 60" role="img" aria-label="Firma virtual de Ruta Armónica">
+              <path class="cert-sign-flourish" d="M10 43 C 28 24, 44 54, 66 36 S 102 20, 121 38 S 148 46, 168 31"/>
+              <text class="cert-sign-text" x="130" y="39" text-anchor="middle" transform="rotate(-4 130 39)">Ruta Armónica</text>
+              <path class="cert-sign-underline" d="M36 51 C 92 43, 168 43, 228 50"/>
+            </svg>
+            <span class="cert-sign-line"></span><b>Ruta Armónica</b><small>Firma virtual · Sistema de estudios musicales</small>
+          </div>
           <div class="cert-seal">${CERT_SEAL_SVG}</div>
-          <div class="cert-sign-item"><span class="cert-sign-line"></span><b>Yoseph A. Guevara S.</b><small>Autor y coordinador · PNF Música, UNEARTE</small></div>
+          <div class="cert-sign-item"><span class="cert-sign-line"></span><b>Sistema Ruta Armónica</b><small>Estudios musicales · constancia simbólica</small></div>
         </div>
         <p class="cert-disclaimer">Documento simbólico y no oficial. No constituye título académico, certificación profesional ni crédito universitario. Acredita únicamente el recorrido de estudio completado en esta aplicación, cuyo progreso se guarda en este navegador.</p>
       </div>

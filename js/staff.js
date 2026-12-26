@@ -63,7 +63,7 @@
       if (Array.isArray(ev)) ev = { n: ev };
       const notes = (ev.n || ev.notes || []).map(p => (typeof p === "string" ? T.parsePitch(p) : T.parsePitch(T.midiToPitch(p))));
       notes.sort((a, b) => a.midi - b.midi);
-      return { notes, label: ev.l || ev.label || "", sub: ev.s || ev.sub || "" };
+      return { notes, label: String(ev.l || ev.label || ""), sub: String(ev.s || ev.sub || "") };
     });
     const ref = REF_DIA[clef];
 
@@ -202,8 +202,8 @@
       return {
         treble: notes.filter(n => n.midi >= splitMidi),
         bass: notes.filter(n => n.midi < splitMidi),
-        label: ev.l || ev.label || "",
-        sub: ev.s || ev.sub || ""
+        label: String(ev.l || ev.label || ""),
+        sub: String(ev.s || ev.sub || "")
       };
     });
     const refT = REF_DIA.treble, refB = REF_DIA.bass;
