@@ -619,7 +619,7 @@
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
       <div class="steps-grid">
         <div class="step-card"><span class="n">1</span><h3>Comprende lo esencial</h3><p>Objetivos claros, teoría seleccionada de los textos y avisos sobre los errores frecuentes. Sin relleno.</p></div>
-        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Los laboratorios te dejan manipular la teoría.</p></div>
+        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Las cápsulas animadas del Módulo 0 resumen cada lección con voz y movimiento; los laboratorios te dejan manipular la teoría.</p></div>
         <div class="step-card"><span class="n">3</span><h3>Resuelve y compruébate</h3><p>Ejercicios prácticos con pistas y soluciones, más un repaso de tres preguntas por lección con retroalimentación inmediata.</p></div>
         <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al completar cada periodo obtienes un certificado simbólico y al final te esperan el perfil de egreso, el examen y tu cuaderno de apuntes.</p></div>
       </div>
@@ -657,9 +657,10 @@
         const st = moduleStats(m);
         const lessons = m.lessons.map((l, i) => {
           const done = Store.isDone(l.id), q = Store.quizScore(l.id);
+          const hasCap = !!(window.Capsules && window.Capsules.has(l.id));
           return `<a class="lesson-item ${done ? "done" : ""}" href="#/leccion/${l.id}">
             <span class="li-num">${done ? "✓" : String(i + 1).padStart(2, "0")}</span>
-            <span class="li-body"><span class="li-title">${esc(l.title)}</span><span class="li-meta">${l.minutes || 25} min${q ? ` · Repaso: ${q.best}/${q.total}` : ""}</span></span>
+            <span class="li-body"><span class="li-title">${esc(l.title)}</span><span class="li-meta">${l.minutes || 25} min${q ? ` · Repaso: ${q.best}/${q.total}` : ""}${hasCap ? " · Cápsula animada" : ""}</span></span>
             <span class="li-arrow">${ICON.arrowRight}</span>
           </a>`;
         }).join("");
@@ -1165,6 +1166,7 @@
     const done = Store.isDone(id);
     Store.data.last = id; Store.save();
     const { html: bodyHtml, toc } = renderSections(lesson);
+    const hasCapsule = !!(window.Capsules && window.Capsules.has(lesson.id));
     const q = Store.quizScore(id);
     const noteObj = Store.data.notes[id];
     const noteText = noteObj && typeof noteObj === "object" ? noteObj.text : (noteObj || "");
@@ -1197,6 +1199,7 @@
       <header class="lesson-head">
         <div class="chips" style="margin-bottom:8px">
           <a class="chip accent" href="#/ruta" style="text-decoration:none">Módulo ${String(mod.number).padStart(2, "0")} · ${esc(mod.title)}</a>
+          ${hasCapsule ? `<span class="chip accent">${ICON.play} Cápsula animada</span>` : ""}
           <span class="chip">${ICON.clock} ${lesson.minutes || 25} min</span>
           <span class="chip">Lección ${lesson.num} de ${mod.lessons.length}</span>
           ${lesson.level ? `<span class="chip gold">Nivel ${lesson.level}</span>` : ""}
@@ -1211,6 +1214,8 @@
           <button class="btn sm soft" type="button" data-print="1">${ICON.print}<span>Imprimir / PDF</span></button>
         </div>
       </header>
+
+      ${hasCapsule ? `<div class="capsule-host" data-capsule="${lesson.id}"></div>` : ""}
 
       <div class="lesson-grid">
         <div class="lesson-body">
@@ -1744,6 +1749,7 @@
 
     currentView = res.view;
     document.title = res.title + " · Ruta Armónica";
+    if (window.Capsules) window.Capsules.destroyAll();
     main.innerHTML = res.html;
     document.body.classList.toggle("cert-printing", !!document.getElementById("cert-sheet"));
     document.getElementById("crumbs").innerHTML = (res.crumbs || []).map((c, i, arr) => (i === arr.length - 1) ? `<span class="cur">${esc(c.t)}</span>` : `<a href="${c.href || "#/inicio"}">${esc(c.t)}</a><span class="sep">/</span>`).join("");
@@ -1752,6 +1758,7 @@
     // Hidratar partituras y widgets
     try { window.Staff.hydrate(main); } catch (e) { console.warn(e); }
     try { window.Widgets.mountAll(main); } catch (e) { console.warn(e); }
+    try { if (window.Capsules) window.Capsules.mountAll(main); } catch (e) { console.warn(e); }
     if (res.view === "leccion" && res.lesson && !/[?&]r=/.test(location.search)) {
       // el TOC usa desplazamiento suave dentro de la página; evitamos que el hash cambie de ruta
     }
