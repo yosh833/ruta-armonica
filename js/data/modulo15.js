@@ -10,7 +10,7 @@
   "title": "Armonía tardorromántica y análisis en Chopin",
   "color": "#8b3a62",
   "tagline": "De Schubert y Schumann a Wagner, Liszt y Debussy; y el método de análisis armónico de Chopin: pilares de tónica, líneas de tercera y trayectorias tonales.",
-  "description": "Módulo de ampliación histórica y analítica basado en Armonía de Diether de la Motte (visión histórica de la armonía desde Lasso y Palestrina hasta Messiaen y la música actual) y en Harmony in Chopin de David Damschroder (análisis de las mazurcas y de las grandes obras de Chopin combinando el cifrado por grados con la conducción de voces schenkeriana). Estudia la armonía de Schubert (correspondencia de tercera, transformación cromática), Schumann (series de séptimas de libre función, liberación de la tónica), Wagner (cadencias en espacio atónico, acorde de Tristán), Liszt (la tonalidad como recuerdo), Debussy (slendro, tonos enteros, texturas y mixturas) y el paso a la armonía atonal; y el método de Damschroder: pilares de tónica, Kopfton, líneas de tercera, trayectorias tonales, pilares irregulares, colisiones y acordes que emulan funciones. Complementa los módulos de armonía cromática y extendida y el del siglo XX. La última lección amplía el panorama con el Tratado de armonía de Arnold Schoenberg: tonalidad fluctuante y suspendida, acordes errantes, acordes por cuartas, escala de tonos enteros, acordes de seis y más sonidos y melodía de timbres.",
+  "description": "Módulo de ampliación histórica y analítica basado en Armonía de Diether de la Motte (visión histórica de la armonía desde Lasso y Palestrina hasta Messiaen y la música actual) y en Harmony in Chopin de David Damschroder (análisis de las mazurcas y de las grandes obras de Chopin combinando el cifrado por grados con la conducción de voces schenkeriana). Estudia la armonía de Schubert (correspondencia de tercera, transformación cromática), Schumann (series de séptimas de libre función, liberación de la tónica), Wagner (cadencias en espacio atónico, acorde de Tristán), Liszt (la tonalidad como recuerdo), Debussy (slendro, tonos enteros, texturas y mixturas) y el paso a la armonía atonal; y el método de Damschroder: pilares de tónica, Kopfton, líneas de tercera, trayectorias tonales, pilares irregulares, colisiones y acordes que emulan funciones. Complementa los módulos de armonía cromática y extendida y el del siglo XX. La última lección amplía el panorama con el Tratado de armonía de Arnold Schoenberg: tonalidad fluctuante y suspendida, acordes errantes, acordes por cuartas, escala de tonos enteros, acordes de seis y más sonidos y melodía de timbres. Se añade un taller de análisis chopiniano (lección 7) que aplica el método de Damschroder paso a paso a un modelo de mazurca y propone una guía de escucha para las obras estudiadas.",
   "sourceIds": [
     "motte",
     "chopin",
@@ -1365,6 +1365,356 @@
         "Los acordes errantes, las cuartas, los tonos enteros y los acordes de seis y más sonidos amplían el material más allá de la tríada funcional.",
         "La escala cromática como fundamento relativiza la jerarquía diatónica y prepara la atonalidad.",
         "La melodía de timbres convierte el color instrumental en parámetro compositivo."
+      ]
+    },
+    {
+      "id": "m15l7",
+      "title": "Taller de análisis chopiniano: una mazurca paso a paso",
+      "subtitle": "Aplicar el método de Damschroder a una mazurca: pilares, líneas de tercera, trayectorias, pilares irregulares, colisiones y armonías que emulan funciones. Guía de escucha de las obras maestras.",
+      "minutes": 30,
+      "level": 3,
+      "sources": [
+        "Damschroder, Harmony in Chopin (caps. 1–10)",
+        "De la Motte, Armonía (Schubert, Schumann, Chopin y su época)",
+        "Schoenberg, Tratado de armonía (tonalidad suspendida)"
+      ],
+      "objectives": [
+        "Aplicar el método de Damschroder paso a paso a una mazurca o pieza breve de Chopin.",
+        "Identificar pilares de tónica regulares e irregulares, líneas de tercera y trayectorias.",
+        "Reconocer colisiones y armonías que emulan funciones.",
+        "Organizar una escucha y un análisis escrito de una obra de Chopin."
+      ],
+      "intro": "Ya conoces las herramientas de Damschroder y De la Motte. Esta lección las aplica en un taller concreto: cómo analizar una mazurca de Chopin paso a paso, con un modelo didáctico y una guía para escuchar las obras maestras que el libro estudia. No sustituye la lectura de la partitura: te da un método para abordarla.",
+      "sections": [
+        {
+          "type": "text",
+          "h": "Preparar el análisis",
+          "html": "<ol><li><strong>Escucha y partitura</strong>: escucha la obra completa con la partitura a la vista; anota la forma (las mazurcas suelen ser formas breves, a menudo con retorno A–B–A'), el compás (3/4) y el carácter.</li><li><strong>Delimitación</strong>: marca frases, semifrases y cadencias. Observa los acentos rítmicos característicos de la mazurca (acento desplazado, ritmo de danza).</li><li><strong>Plan tonal</strong>: identifica la tonalidad de partida, las regiones visitadas y las cadencias principales.</li><li><strong>Reducción</strong>: reduce la textura a lo esencial: bajo, línea superior y notas estructurales; deja de lado ornamentos y figuraciones.</li></ol>"
+        },
+        {
+          "type": "text",
+          "h": "Aplicar el método de Damschroder",
+          "html": "<p>Con la reducción delante, aplica las preguntas del método:</p><ul><li><strong>Pilares de tónica</strong>: ¿dónde se afirma la tónica como punto de reposo? Marca los pilares regulares (I al inicio y al final, a menudo con cadencias) y los <strong>pilares irregulares</strong> (otros grados o acordes que actúan como reposo sin ser la tónica).</li><li><strong>Líneas de tercera y Kopfton</strong>: ¿qué voz superior conduce el movimiento estructural? ¿Hay una línea Mi–Re–Do u otra línea de tercera que se prolonga o se interrumpe?</li><li><strong>Trayectorias tonales</strong>: ¿cómo se pasa de un pilar a otro? ¿Por quintas, por terceras (correspondencia de tercera), por cromatismo?</li><li><strong>Colisiones</strong>: ¿hay momentos en que dos capas armónicas o melódicas parecen chocar (una sostiene tónica, otra sugiere otra función)?</li><li><strong>Armonías que emulan funciones</strong>: ¿algún acorde imita la función de otro (por ejemplo, un acorde que suena como dominante sin serlo)?</li></ul>"
+        },
+        {
+          "type": "text",
+          "h": "Ejemplo guiado: modelo didáctico de mazurca",
+          "html": "<p>Analicemos un modelo didáctico de ocho compases en Do mayor (no es una cita de Chopin, sino una reducción para practicar el método):</p><ol><li><strong>I (Do mayor)</strong>: pilar de tónica inicial. La línea superior parte de Do5 (tónica) y podría desarrollar una línea de tercera.</li><li><strong>VI (La menor)</strong>: acorde de color, no es una cadencia; funciona como prolongación o trayectoria hacia la subdominante.</li><li><strong>II (Re menor)</strong>: prepara la dominante; la trayectoria se acerca al cierre.</li><li><strong>♭VI (La♭ mayor)</strong>: pilar irregular y color lejano por correspondencia de tercera; genera una <strong>colisión</strong> con la tónica de fondo (Do presente en ambas lecturas).</li><li><strong>V7 (Sol7)</strong>: dominante que prepara el retorno.</li><li><strong>I (Do mayor)</strong>: pilar de tónica final; cierre.</li></ol><p>El interés del ejemplo está en que la trayectoria no es un simple I–IV–V–I: el ♭VI aparece como color irregular antes de la dominante. En una mazurca real, busca estos fenómenos en la reducción y anota cómo se resuelven.</p>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Qué observar",
+            "Pregunta de análisis",
+            "Recurso de Chopin",
+            "Escucha"
+          ],
+          "rows": [
+            [
+              "<strong>Pilares de tónica</strong>",
+              "¿Dónde reposa la tónica? ¿Hay pilares irregulares?",
+              "Repeticiones de la tónica, cadencias, acordes que sustituyen el reposo",
+              "Marca los momentos de calma y de retorno"
+            ],
+            [
+              "<strong>Línea de tercera</strong>",
+              "¿Qué voz conduce el movimiento estructural?",
+              "Líneas Mi–Re–Do, descensos por tercera, saltos compensados",
+              "Sigue la voz superior o el bajo estructural"
+            ],
+            [
+              "<strong>Trayectorias</strong>",
+              "¿Cómo se va de un pilar a otro?",
+              "Correspondencias de tercera, cromatismos, dominantes secundarias",
+              "Fíjate en los bajos y en los acordes de color"
+            ],
+            [
+              "<strong>Pilares irregulares y colisiones</strong>",
+              "¿Hay reposos o choques que tensionan la tonalidad?",
+              "Acordes prestados, armonías que emulan funciones",
+              "Escucha la tensión antes del retorno"
+            ],
+            [
+              "<strong>Forma y danza</strong>",
+              "¿Cómo se relaciona la armonía con la forma y el ritmo de mazurca?",
+              "Frases simétricas o asimétricas, acentos desplazados",
+              "Siente el 3/4 y los acentos de danza"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "h": "Guía de escucha de las obras del libro",
+          "html": "<p>Damschroder dedica la segunda parte de <em>Harmony in Chopin</em> a obras como el <strong>Estudio op. 10 n.º 12</strong>, el <strong>Nocturno op. 27 n.º 1</strong>, los <strong>Preludios op. 28</strong> (n.º 9, 4 y 22), el <strong>Preludio op. 45</strong>, la <strong>Balada op. 52</strong> y la <strong>Barcarola op. 60</strong>. Al escucharlas, aplica el método:</p><ul><li>En el <strong>Estudio op. 10 n.º 12</strong>: observa cómo el ímpetu rítmico y el cromatismo se sostienen sobre una trayectoria armónica; busca pilares y tensiones.</li><li>En el <strong>Nocturno op. 27 n.º 1</strong>: atiende a la línea de tercera y a los acordes que emulan funciones en un contexto lírico.</li><li>En los <strong>Preludios op. 28 y op. 45</strong>: piezas breves donde cada compás condensa un problema armónico; identifica el pilar inicial y el cierre.</li><li>En la <strong>Balada op. 52</strong> y la <strong>Barcarola op. 60</strong>: sigue las trayectorias amplias entre pilares y la integración de la forma con la armonía.</li></ul><p>No necesitas memorizar cada análisis del libro: entrena la mirada para detectar pilares, líneas y trayectorias por ti mismo.</p>"
+        },
+        {
+          "type": "example",
+          "n": "1",
+          "title": "Modelo de mazurca: pilares, pilar irregular y retorno",
+          "staff": {
+            "clef": "grand",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "I: pilar",
+                "s": "tónica inicial"
+              },
+              {
+                "n": [
+                  "A2",
+                  "E3",
+                  "C4",
+                  "A4"
+                ],
+                "l": "VI",
+                "s": "trayectoria"
+              },
+              {
+                "n": [
+                  "D3",
+                  "F3",
+                  "A3",
+                  "C4"
+                ],
+                "l": "II",
+                "s": "preparación"
+              },
+              {
+                "n": [
+                  "Ab2",
+                  "Eb3",
+                  "C4",
+                  "Ab4"
+                ],
+                "l": "♭VI",
+                "s": "pilar irregular / color"
+              },
+              {
+                "n": [
+                  "G2",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "dominante"
+              },
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "I: pilar",
+                "s": "retorno y cierre"
+              }
+            ]
+          },
+          "caption": "Esquema didáctico para practicar el método de Damschroder: la trayectoria I–VI–II lleva a un <b>pilar irregular</b> en ♭VI (La♭ mayor, color por correspondencia de tercera) y después a la dominante Sol7 y al retorno de Do. La colisión entre la tónica de fondo (Do) y el color de La♭ genera la tensión que prepara el cierre."
+        },
+        {
+          "type": "note",
+          "tone": "clave",
+          "title": "Analizar es escuchar con mapa",
+          "html": "<p>Un análisis de Chopin no debe quedarse en una lista de acordes: debe explicar <strong>por qué</strong> esa trayectoria, ese pilar irregular o esa colisión importan en la forma y en la expresión. Úsalo como mapa para escuchar mejor, no como etiqueta para cerrar la obra.</p>"
+        },
+        {
+          "type": "note",
+          "tone": "fuente",
+          "title": "En las fuentes",
+          "html": "<p><strong>Damschroder, Harmony in Chopin:</strong> caps. 1–3 (mazurcas, pilares de tónica, trayectorias, líneas de tercera, pilares irregulares) y caps. 4–10 (Estudio op. 10 n.º 12, Nocturno op. 27 n.º 1, Preludios op. 28, op. 45, Balada op. 52, Barcarola op. 60). <strong>De la Motte:</strong> capítulos sobre Schubert, Schumann y Chopin.</p>"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Distingue pilares",
+          "prompt": "En el modelo de mazurca (I–VI–II–♭VI–V7–I), identifica el pilar inicial, el pilar irregular y el pilar final.",
+          "hint": "I inicial, ♭VI (La♭ mayor) irregular, I final.",
+          "solution": "<p><strong>Pilar inicial</strong>: Do mayor (I). <strong>Pilar irregular</strong>: La♭ mayor (♭VI), que actúa como reposo o color lejano sin ser la tónica. <strong>Pilar final</strong>: Do mayor (I), tras la dominante Sol7. Los acordes La menor y Re menor son trayectoria/preparación, no pilares.</p>"
+        },
+        {
+          "title": "Línea de tercera",
+          "prompt": "Si la voz superior de un modelo es Mi5–Re5–Do5, ¿qué representa y en qué se fija el análisis?",
+          "hint": "Es una línea de tercera descendente desde el Kopfton Mi hasta la tónica; describe el movimiento estructural de la voz superior.",
+          "solution": "<p>La línea <strong>Mi–Re–Do</strong> es una <strong>línea de tercera descendente</strong> (<em>Urlinie</em> 3–2–1): parte de Mi (Kopfton, 3ª de la tónica), pasa por Re y cierra en Do. El análisis observa cómo se prolonga Mi al inicio y cómo se apoya en Re (a menudo sobre la dominante) antes de resolver en Do. No todas las notas melódicas pertenecen a esa línea: es una reducción estructural.</p>"
+        },
+        {
+          "title": "Ejercicio de pentagrama: identifica los pilares",
+          "prompt": "En el pentagrama se muestra una progresión de una mazurca. Reconoce el pilar inicial, el pilar irregular y el pilar final; explica qué acorde hace de nexo.",
+          "hint": "Busca los acordes de Do mayor al inicio y al final; el La♭ mayor es el pilar irregular; Sol7 prepara el retorno.",
+          "solution": "<p><strong>Pilar inicial</strong>: Do mayor (I). <strong>Pilar irregular</strong>: La♭ mayor (♭VI), acorde de color por correspondencia de tercera. <strong>Nexo hacia el cierre</strong>: Sol7 (V7), dominante que conduce al <strong>pilar final</strong> de Do mayor (I). La trayectoria previa (La menor, Re menor) prepara la llegada de la dominante.</p>",
+          "givenStaff": {
+            "clef": "grand",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "1"
+              },
+              {
+                "n": [
+                  "A2",
+                  "E3",
+                  "C4",
+                  "A4"
+                ],
+                "l": "2"
+              },
+              {
+                "n": [
+                  "D3",
+                  "F3",
+                  "A3",
+                  "C4"
+                ],
+                "l": "3"
+              },
+              {
+                "n": [
+                  "Ab2",
+                  "Eb3",
+                  "C4",
+                  "Ab4"
+                ],
+                "l": "4"
+              },
+              {
+                "n": [
+                  "G2",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "5"
+              },
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "6"
+              }
+            ]
+          },
+          "givenLabel": "Seis acordes de una mazurca modelo",
+          "solutionStaff": {
+            "clef": "grand",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "Pilar I"
+              },
+              {
+                "n": [
+                  "A2",
+                  "E3",
+                  "C4",
+                  "A4"
+                ],
+                "l": "Trayectoria"
+              },
+              {
+                "n": [
+                  "D3",
+                  "F3",
+                  "A3",
+                  "C4"
+                ],
+                "l": "Trayectoria"
+              },
+              {
+                "n": [
+                  "Ab2",
+                  "Eb3",
+                  "C4",
+                  "Ab4"
+                ],
+                "l": "Pilar irregular (♭VI)"
+              },
+              {
+                "n": [
+                  "G2",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "Dominante"
+              },
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "Pilar final"
+              }
+            ]
+          },
+          "solutionLabel": "Lectura por pilares"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Un pilar de tónica irregular es…",
+          "options": [
+            "un acorde que actúa como reposo sin ser la tónica",
+            "una cadencia perfecta en la tónica",
+            "un acorde de séptima de dominante",
+            "una escala de tonos enteros"
+          ],
+          "answer": 0,
+          "explain": "Los pilares irregulares son puntos de reposo o centros armónicos que no coinciden con la tónica principal (por ejemplo, ♭VI en un pasaje en Do)."
+        },
+        {
+          "q": "La línea Mi–Re–Do en Do mayor se llama…",
+          "options": [
+            "línea de tónica ascendente",
+            "línea de tercera descendente (3–2–1)",
+            "séptima de dominante",
+            "correspondencia de quinta"
+          ],
+          "answer": 1,
+          "explain": "Es una línea de tercera estructural: parte del Kopfton Mi, pasa por Re y cierra en Do."
+        },
+        {
+          "q": "En el método de Damschroder, una «colisión» es…",
+          "options": [
+            "un error de afinación",
+            "un choque entre capas o funciones armónicas simultáneas que no se integran en una sola",
+            "una cadencia perfecta",
+            "un cambio de compás"
+          ],
+          "answer": 1,
+          "explain": "La colisión describe la superposición de dos entidades armónicas o melódicas que chocan sin fusionarse en una única función."
+        }
+      ],
+      "takeaways": [
+        "El análisis de una mazurca parte de escuchar con partitura, delimitar frases y reducir la textura.",
+        "Los pilares de tónica organizan el reposo; los pilares irregulares y las colisiones añaden tensión y color.",
+        "Las líneas de tercera y las trayectorias describen el movimiento estructural entre pilares.",
+        "La correspondencia de tercera y las armonías que emulan funciones explican giros típicos de Chopin.",
+        "El análisis debe iluminar la escucha y la forma, no solo etiquetar acordes."
       ]
     }
   ]

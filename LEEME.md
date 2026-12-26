@@ -22,7 +22,7 @@ Aplicación web interactiva de nivel universitario para estudiar **armonía, con
 
 > **Nota:** la versión publicada en línea no incluye los PDF originales (obras de terceros); la aplicación funciona completa sin ellos.
 
-Es un curso completo y autocontenido: ruta de aprendizaje en **22 módulos y 140 lecciones** (≈ 65 h de estudio), teoría esencial, **153 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **420 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **420 preguntas de repaso**, **glosario de 322 términos**, cuaderno de apuntes y examen final aleatorio.
+Es un curso completo y autocontenido: ruta de aprendizaje en **22 módulos y 153 lecciones** (≈ 72 h de estudio), teoría esencial, **165 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **459 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **459 preguntas de repaso**, **glosario de 322 términos**, cuaderno de apuntes y examen final aleatorio.
 
 ---
 
@@ -52,21 +52,21 @@ python -m http.server 8000
 
 | Módulo | Título | Lecciones | Fuentes principales |
 |---|---|---|---|
-| 00 | Fundamentos del lenguaje musical | 4 | Piston, caps. 1–2 y 5 · Armonía I, caps. 1–2 y 6 |
+| 00 | Fundamentos del lenguaje musical | 6 | Piston, caps. 1–2 y 5 · Armonía I, caps. 1–2 y 6 |
 | 01 | Armonía diatónica: la tríada y la conducción de voces | 7 | Armonía I, caps. 2–9 · Piston, caps. 2–3, 6, 8–10, 12 y 18 |
-| 02 | Frase, cadencia y melodía | 4 | Armonía I, caps. 4, 7 y 10 · Piston, caps. 7, 9, 11, 13, 19 · Astor, Parte II |
+| 02 | Frase, cadencia y melodía | 6 | Armonía I, caps. 4, 7 y 10 · Piston, caps. 7, 9, 11, 13, 19 · Astor, Parte II · Kühn |
 | 03 | Expansión del modo y séptima de dominante | 5 | Armonía I, caps. 10–15 · Piston, caps. 14–17 · Armonía II, cap. 6 |
-| 04 | Tríadas secundarias y tonalidad ensanchada | 6 | Armonía II, caps. 1–7 · Piston, caps. 16, 20 y 25–28 |
+| 04 | Tríadas secundarias y tonalidad ensanchada | 7 | Armonía II, caps. 1–7 · Piston, caps. 16, 20 y 25–28 |
 | 05 | Acordes extendidos | 5 | Armonía II, caps. 8–13 · Piston, caps. 17 y 24 |
-| 06 | Armonía práctica: el método de Rimsky-Korsakov | 6 | Rimsky-Korsakov, Tratado práctico de armonía, caps. I–V |
-| 07 | Armonía tardorromántica y análisis en Chopin | 6 | De la Motte, Armonía · Damschroder, Harmony in Chopin, caps. 1–10 · Schoenberg, Tratado de armonía (lección 6) |
+| 06 | Armonía práctica: el método de Rimsky-Korsakov | 7 | Rimsky-Korsakov, Tratado práctico de armonía, caps. I–V · Piston, Armonía |
+| 07 | Armonía tardorromántica y análisis en Chopin | 7 | De la Motte, Armonía · Damschroder, Harmony in Chopin, caps. 1–10 · Schoenberg, Tratado de armonía |
 | 08 | Contrapunto modal: el arte de la línea | 6 | Astor, Parte I, caps. I–V |
 | 09 | Taller de contrapunto severo: las cinco especies | 8 | Manual de contrapunto severo, pp. 1–31 · en diálogo con Astor, Parte I |
 | 10 | Del contrapunto florido al motete | 3 | Astor, Parte I, caps. VI–X |
 | 11 | Contrapunto tonal: Bach como modelo | 6 | Astor, Parte II, caps. I–VI · Piston, cap. 13 y Apéndice 2 |
-| 12 | Taller de fuga: el método de Gedalge | 4 | Gedalge, Tratado de Fuga, caps. I–XIV · en diálogo con Zamacois, cap. II |
+| 12 | Taller de fuga: el método de Gedalge | 7 | Gedalge, Tratado de Fuga, caps. I–XIV · en diálogo con Zamacois, cap. II |
 | 13 | Contrapunto y armonía del siglo XX | 7 | Astor, Parte III, caps. I–VI · Piston, caps. 29–32 · Schoenberg, Tratado de armonía (lección 7) |
-| 14 | La forma musical: principios y análisis | 4 | Kühn, Tratado de la forma musical · Schoenberg, Fundamentos de la composición musical · Llacer Pla, Guía analítica |
+| 14 | La forma musical: principios y análisis | 7 | Kühn, Tratado de la forma musical · Schoenberg, Fundamentos de la composición musical · Llacer Pla, Guía analítica · Piston, Armonía · Astor, Contrapunto para Hoy · Zamacois |
 | 15 | Las formas musicales I: la forma, la frase y la fuga | 5 | Zamacois, Curso de formas musicales, caps. I–II y apéndices |
 | 16 | Las formas musicales II: sonata, sinfonía, géneros, variación y suite | 7 | Zamacois, caps. IV–VIII · Kühn, cap. H (variación, suite y lo cíclico) |
 | 17 | La forma clásica: teoría de las funciones formales (Caplin) | 9 | Caplin, Classical Form, caps. 1–17 y glosario · Kühn · Schoenberg, Fundamentos · Zamacois |
@@ -79,10 +79,10 @@ Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos c
 
 ### Los módulos nuevos y ampliados
 
-- **Módulo 07 · Armonía tardorromántica y análisis en Chopin** (6 lecciones): De la Motte y Damschroder (pilares de tónica, líneas de tercera, colisiones, correspondencia de tercera, liberación de la tónica, Wagner/Liszt/Debussy); la lección 6 integra el **Tratado de armonía de Schoenberg** (tonalidad fluctuante y suspendida, acordes errantes, acordes por cuartas, escala de tonos enteros, acordes de seis y más sonidos, melodía de timbres). Incluye ejemplos didácticos en gran pentagrama y un ejercicio con pentagrama.
-- **Módulo 12 · Taller de fuga: el método de Gedalge** (4 lecciones): sujeto, respuesta, contrasujeto, exposición, contraexposición, divertimentos, estrechos, pedal, modulaciones y composición de la fuga. Se añadieron **ejemplos rítmicos a dos voces en gran pentagrama** (sujeto y contrasujeto, exposición y divertimento, estrecho con pedal, esquema de fuga completa) y **ejercicios con pentagrama** (respuesta tonal, secuencia de divertimento, pedal de dominante).
+- **Módulo 07 · Armonía tardorromántica y análisis en Chopin** (7 lecciones): De la Motte y Damschroder (pilares de tónica, líneas de tercera, colisiones, correspondencia de tercera, liberación de la tónica, Wagner/Liszt/Debussy); la lección 6 integra el **Tratado de armonía de Schoenberg** (tonalidad fluctuante y suspendida, acordes errantes, acordes por cuartas, escala de tonos enteros, acordes de seis y más sonidos, melodía de timbres). Incluye ejemplos didácticos en gran pentagrama y un ejercicio con pentagrama. La lección 7 es un taller de análisis chopiniano paso a paso con guía de escucha de las obras estudiadas.
+- **Módulo 12 · Taller de fuga: el método de Gedalge** (7 lecciones): sujeto, respuesta, contrasujeto, exposición, contraexposición, divertimentos, estrechos, pedal, modulaciones y composición de la fuga. Se añadieron **ejemplos rítmicos a dos voces en gran pentagrama** (sujeto y contrasujeto, exposición y divertimento, estrecho con pedal, esquema de fuga completa) y **ejercicios con pentagrama** (respuesta tonal, secuencia de divertimento, pedal de dominante). Se añadieron tres talleres: el sujeto y la respuesta (lección 5), el contrasujeto y el divertimento (lección 6) y del plan a la fuga completa (lección 7), con ejemplos y ejercicios de construcción.
 - **Módulo 13 · Contrapunto y armonía del siglo XX** (7 lecciones): incluye la lección 7 sobre el **Tratado de armonía de Schoenberg** (tonalidad suspendida, acordes errantes y por cuartas, melodía de timbres, camino hacia la emancipación de la disonancia) con ejemplos y ejercicio en gran pentagrama.
-- **Módulo 14 · La forma musical: principios y análisis** (4 lecciones): Kühn, Schoenberg y Pla Llacer; se añadieron ejemplos en gran pentagrama (período, variación progresiva, forma cíclica), una lección práctica con el método de Pla Llacer y un ejercicio con pentagrama.
+- **Módulo 14 · La forma musical: principios y análisis** (7 lecciones): Kühn, Schoenberg y Pla Llacer; se añadieron ejemplos en gran pentagrama (período, variación progresiva, forma cíclica), una lección práctica con el método de Pla Llacer y un ejercicio con pentagrama. Las lecciones 5–7 añaden el método de análisis de Pla Llacer (delimitar, identificar, comparar, describir desviaciones, con ejercicio en pentagrama), las formas heredadas de lo vocal y de la danza (ricercar, canzona, tocata, suite y sonata) y la forma y la libertad en el siglo XX (Lutosławski, Boulez, Ligeti, forma abierta).
 - **Módulo 15 · Las formas musicales I** (5 lecciones): Zamacois, cap. I–II y apéndices; incluye la práctica de fuga.
 - **Módulo 16 · Las formas musicales II** (7 lecciones): Zamacois, cap. IV–VIII y Kühn; incluye las lecciones de variación y de suite y formas cíclicas, con un ejemplo rítmico de sarabanda.
 - **Módulo 17 · La forma clásica: teoría de las funciones formales (Caplin)** (9 lecciones): la teoría de las funciones formales de William E. Caplin (Oxford, 1998). Función formal frente a agrupación; progresiones armónicas fundamentales, cadencias y ritmo armónico; la frase sentencial; el período; los cuatro temas híbridos y los temas compuestos; el pequeño ternario y el pequeño binario; tema subordinado, transición y sección de cierre; desarrollo, recapitulación y coda; y las formas de movimiento completo (sonata, movimiento lento, ternario amplio, sonata sin desarrollo, variaciones, minueto/trío, rondó y concierto). Incluye ejemplos esquemáticos en gran pentagrama y ejercicios con pentagrama.
@@ -95,6 +95,20 @@ Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos c
   Incluye ejemplos rítmicos (joropo, vals/golpe, gaita, huapango, chacarera, polo/malagueña), un ejercicio con pentagrama y la práctica de géneros.
 - **Módulo 20 · Armonía del jazz: el método de Berklee** (10 lecciones): Joe Mulholland y Tom Hojnacki (Berklee Press, 2013). Armonía mayor (funciones, séptimas, ciclos 5-2-3, ritmo armónico); tensiones, escalas de acorde y notas a evitar; dominantes secundarias, dominantes extendidas y II–V; dominantes sustitutas por tritono (SubV); armonía menor y escala menor compuesta; intercambio modal; blues y rhythm changes; séptima disminuida, modulación y armonía modal; estructuras constantes y voicings; resoluciones engañosas y dominantes sin función. Incluye ejemplos en gran pentagrama y la práctica de armonía del jazz.
 - **Módulo 21 · Composición y arreglo musical: del material a la partitura** (10 lecciones): proceso creativo y plan; motivo y transformaciones; construcción de temas (sentence, período, híbridos); arquitectura de la forma y plan tonal; armonía aplicada, conducción de voces y rearmonización; melodía, contrapunto y textura; instrumentación y orquestación práctica; arreglo del lead sheet a la partitura; arreglo vocal, coral y texto; revisión, escucha y portafolio final. Integra Schoenberg, Kühn, Caplin, Rimsky-Korsakov, Piston, Berklee y Pla Llacer, con ejemplos, ejercicios con pentagrama y proyectos.
+
+
+### Ampliación de los módulos de 4 y 6 lecciones
+
+Se revisó cada módulo de 4 o 6 lecciones y se ampliaron los que estaban más comprimidos respecto de sus fuentes; se mantuvieron los IDs antiguos para no romper el progreso:
+
+- **Módulo 00 · Fundamentos** (4 → 6 lecciones): se añadieron **Ritmo, compás y métrica** (pulso, compases simples y compuestos, figuras y silencios, síncopa, contratiempo, polirritmia 3:2) y **Lectura, enarmonía y oído** (claves de sol y fa, armaduras, enarmonía, inversión de intervalos, reconocimiento de tríadas y séptimas, con ejemplo y ejercicio en gran pentagrama).
+- **Módulo 02 · Frase, cadencia y melodía** (4 → 6): se añadieron **Construcción de melodías** (motivo, contorno, clímax, ritmo, prosodia) y **Ampliar y transformar la frase** (repetición, variante, secuencia, contracción, dilatación, elisión, cadencia evitada, «otra vez», con ejemplo y ejercicio en pentagrama).
+- **Módulo 04 · Tríadas secundarias y tonalidad ensanchada** (6 → 7): se añadió el **Taller de tonalidad ensanchada**, método de análisis en cinco pasos, tabla de acordes cromáticos y ejercicio en gran pentagrama.
+- **Módulo 06 · Armonía práctica (Rimsky-Korsakov)** (6 → 7): se añadió el **Taller de armonización: del bajo cifrado al coral terminado**, método en ocho pasos, conducción de voces, errores frecuentes y ejercicio con bajo cifrado y coral resuelto en gran pentagrama.
+- **Módulo 07 · Armonía tardorromántica y análisis en Chopin** (6 → 7): se añadió el **Taller de análisis chopiniano: una mazurca paso a paso**, con aplicación del método de Damschroder, guía de escucha de las obras del libro y ejercicio en pentagrama.
+- **Módulo 12 · Taller de fuga** (4 → 7): se añadieron los talleres **El sujeto y la respuesta: taller de construcción**, **El contrasujeto y el arte del divertimento** y **Del plan a la fuga completa: taller de composición**, con ejemplos y ejercicios (incluido un ejercicio con pentagrama sobre la respuesta tonal).
+- **Módulo 14 · La forma musical: principios y análisis** (4 → 7): se añadieron **El método de análisis de Pla Llacer** (cuatro pasos y ejercicio en pentagrama), **Formas heredadas de lo vocal y de la danza** (ricercar, canzona, tocata, suite, sonata barroca, concerto grosso, con ejemplo rítmico) y **Forma y libertad en el siglo XX** (Lutosławski, Boulez, Ligeti, micropolifonía, forma abierta).
+- **Módulos 08 (Contrapunto modal) y 11 (Contrapunto tonal)** se revisaron y se consideraron completos: sus seis lecciones cubren íntegramente los capítulos I–V y I–VI de Astor respectivamente, con ejemplos, ejercicios y laboratorios interactivos.
 
 ---
 
@@ -196,7 +210,7 @@ Tras editar, recarga la página.
 - El PDF de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado (sin páginas legibles) y no se pudo analizar ni integrar.
 - Las extensiones de los instrumentos que muestra el explorador de la orquesta son aproximadas y pueden variar según el modelo del instrumento y la escuela de orquestación.
 - El progreso y los apuntes son locales a cada navegador; no se sincronizan entre dispositivos.
-- El examen final elige 20 preguntas al azar entre las 420 del curso; cada intento es distinto.
+- El examen final elige 20 preguntas al azar entre las 459 del curso; cada intento es distinto.
 
 ---
 

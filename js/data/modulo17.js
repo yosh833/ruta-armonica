@@ -9,8 +9,8 @@
   "number": 12,
   "title": "Taller de fuga: el método de Gedalge",
   "color": "#6b4226",
-  "tagline": "El Tratado de Fuga de André Gedalge: sujeto y respuesta, contrasujeto, exposición, contraexposición, divertimentos, estrechos, pedal y composición de la fuga.",
-  "description": "Taller avanzado de fuga basado en el Tratado de Fuga de André Gedalge (1904; traducción de Alexandre Schnieper y Mercedes Zavala, Madrid, 1989), complementario del estudio de la fuga de Zamacois (módulo de formas musicales) y de la invención de Astor. Recorre los catorce capítulos del tratado: definiciones y partes esenciales de la fuga; el sujeto (ritmo, melodía, extensión, modalidad, tonalidad, cabeza del sujeto); la respuesta (real y tonal, mutaciones, papel tonal de los grados, cuadros de respuestas); el contrasujeto (cualidades, mutación, entradas, retardos, construcción); la exposición y la contraexposición; el divertimento (episodio): temas, plan armónico y melódico, imitaciones, cánones, movimiento contrario, retrógrado, aumentación y disminución; los estrechos (canónicos, inversos, incompletos, libres, por contrario, retrógrado, disminución, aumentación); el pedal (de dominante, de tónica, doble, ornamentado); las modulaciones y tonalidades de la sección media; la construcción del estrecho y el cierre; la composición musical de la fuga (unidad de estilo, elección de temas, papel del contrasujeto, pedal y estrecho); la introducción de un nuevo sujeto y las modificaciones del sujeto y de la respuesta; y el orden y disposición del trabajo con modelos de fugas completas. Incluye práctica interactiva de fuga.",
+  "tagline": "El método completo de Gedalge para construir una fuga: sujeto, respuesta, contrasujeto, exposición, divertimentos, estrechos, pedal, modulaciones y taller de composición.",
+  "description": "Taller avanzado de fuga basado en el Tratado de Fuga de André Gedalge (1904; traducción de Alexandre Schnieper y Mercedes Zavala, Madrid, 1989), complementario del estudio de la fuga de Zamacois (módulo de formas musicales) y de la invención de Astor. Recorre los catorce capítulos del tratado: definiciones y partes esenciales de la fuga; el sujeto (ritmo, melodía, extensión, modalidad, tonalidad, cabeza del sujeto); la respuesta (real y tonal, mutaciones, papel tonal de los grados, cuadros de respuestas); el contrasujeto (cualidades, mutación, entradas, retardos, construcción); la exposición y la contraexposición; el divertimento (episodio): temas, plan armónico y melódico, imitaciones, cánones, movimiento contrario, retrógrado, aumentación y disminución; los estrechos (canónicos, inversos, incompletos, libres, por contrario, retrógrado, disminución, aumentación); el pedal (de dominante, de tónica, doble, ornamentado); las modulaciones y tonalidades de la sección media; la construcción del estrecho y el cierre; la composición musical de la fuga (unidad de estilo, elección de temas, papel del contrasujeto, pedal y estrecho); la introducción de un nuevo sujeto y las modificaciones del sujeto y de la respuesta; y el orden y disposición del trabajo con modelos de fugas completas. Incluye práctica interactiva de fuga. Se amplía con tres talleres: el sujeto y la respuesta (lección 5), el contrasujeto y el divertimento (lección 6) y la composición completa de la fuga (lección 7).",
   "sourceIds": [
     "gedalge",
     "formas"
@@ -1220,6 +1220,827 @@
         "Orden del trabajo: respuesta → contrasujetos/estrechos → exposición → conducción → estrechos y pedal → plan y realización.",
         "Práctica interactiva de fuga incluida en el módulo.",
         "La fuga escolar es un laboratorio; la música es el fin."
+      ]
+    },
+    {
+      "id": "m17l5",
+      "title": "El sujeto y la respuesta: taller de construcción",
+      "subtitle": "Requisitos del sujeto, respuesta real y tonal, mutaciones, papel de los grados y cuadros de respuestas: cómo construir y reconocer una respuesta correcta.",
+      "minutes": 28,
+      "level": 3,
+      "sources": [
+        "Gedalge, Tratado de Fuga, caps. I–IV y cuadros de respuestas",
+        "Zamacois, Curso de formas musicales, cap. II (la fuga)"
+      ],
+      "objectives": [
+        "Examinar las cualidades que debe reunir un sujeto de fuga.",
+        "Distinguir respuesta real y respuesta tonal y explicar las mutaciones.",
+        "Construir respuestas por intervalos y ajustar las mutaciones según los grados.",
+        "Reconocer errores en un sujeto o una respuesta."
+      ],
+      "intro": "La fuga se juega en gran medida en el primer compás. Un buen <strong>sujeto</strong> debe tener personalidad, posibilidades armónicas y una dirección clara; su <strong>respuesta</strong> en la dominante debe conservar su identidad sin contradecir la tonalidad. Gedalge dedica los primeros capítulos a estos problemas y a las mutaciones que hacen posible la respuesta tonal.",
+      "sections": [
+        {
+          "type": "text",
+          "h": "Cualidades del sujeto",
+          "html": "<p>El <strong>sujeto</strong> es la idea generadora de la fuga. Gedalge considera:</p><ul><li><strong>Ritmo</strong>: debe ser identificable y variado; puede contener valores largos y breves, pero no volverse incomprensible.</li><li><strong>Melodía</strong>: contorno claro, con grados conjuntos y saltos bien compensados; personalidad propia sin ser demasiado extensa.</li><li><strong>Extensión</strong>: suele abarcar de dos compases a una sección breve (unos cuatro compases); debe poder desarrollarse.</li><li><strong>Modalidad y tonalidad</strong>: define el modo y la tonalidad (mayor o menor) y contiene la sensible o notas que orientan la respuesta.</li><li><strong>Cabeza del sujeto</strong>: primer fragmento, muy reconocible, que se usará en estrechos, imitaciones y mutaciones.</li></ul><p>Un sujeto que empieza en la tónica y salta a la dominante, o que contiene notas alteradas, planteará problemas de respuesta tonal que habrá que resolver sobre la marcha.</p>"
+        },
+        {
+          "type": "text",
+          "h": "Respuesta real y respuesta tonal",
+          "html": "<p>La <strong>respuesta</strong> es la presentación del sujeto en la dominante (a la quinta). Hay dos tipos:</p><ul><li><strong>Respuesta real</strong>: el sujeto se transporta exactamente una quinta justa arriba (o una cuarta abajo). Funciona cuando el sujeto no contiene giros que al transportarlos contradigan la tonalidad.</li><li><strong>Respuesta tonal</strong>: la respuesta se transporta a la dominante <strong>ajustando</strong> algunos intervalos para permanecer en la tonalidad. El caso típico: si el sujeto salta de tónica a dominante (I→V), la respuesta no puede saltar de dominante a otra dominante (V→V); se ajusta para ir de dominante a tónica (V→I), con frecuencia alterando el salto de quinta en cuarta (o viceversa).</li></ul><p><strong>Mutaciones</strong>: cambios puntuales en el sujeto al responder. Pueden afectar a la cabeza, a una nota o al final. El <strong>papel de los grados</strong> (dominante, subdominante, sensible, notas de paso) explica por qué ciertos intervalos se ajustan y otros no. Gedalge proporciona <strong>cuadros de respuestas</strong> según cada grado y cada tipo de comienzo.</p>"
+        },
+        {
+          "type": "text",
+          "h": "Procedimiento práctico de construcción",
+          "html": "<ol><li><strong>Escribe el sujeto</strong> en una tonalidad y modo claros (por ejemplo, Do mayor o La menor) con un ritmo reconocible y una cabeza bien definida.</li><li><strong>Analiza sus grados</strong>: ¿qué notas aparecen? ¿Empieza en tónica, dominante o sensible? ¿Hay saltos característicos?</li><li><strong>Transporta a la dominante</strong> con todos sus intervalos exactos (respuesta real).</li><li><strong>Comprueba la tonalidad</strong>: ¿aparece alguna alteración contraria al modo (por ejemplo, Fa♯ en una respuesta a Sol que debería ser Fa♮)? Si es así, ajusta el intervalo mediante mutación.</li><li><strong>Revisa la cabeza y el final</strong>: la respuesta debe mantener la identidad del sujeto; el ajuste debe ser lo más discreto posible.</li><li><strong>Prueba con un contrasujeto</strong> (lección 6).</li></ol>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Situación en el sujeto",
+            "Problema en la respuesta",
+            "Solución",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "Empieza en la tónica y sube una 5ª justa",
+              "El transporte literal llevaría a la dominante sobre la dominante",
+              "Ajustar el salto a 4ª justa",
+              "Respuesta tonal"
+            ],
+            [
+              "Empieza en la tónica y baja una 4ª justa",
+              "Puede transportarse sin problema según el contexto",
+              "Mantener el transporte",
+              "Respuesta real o tonal según el grado de llegada"
+            ],
+            [
+              "Contiene una sensible ascendente",
+              "La sensible transportada puede alterar la tonalidad",
+              "Mantener la sensible local o ajustar el grado",
+              "Respuesta tonal"
+            ],
+            [
+              "Salto de octava o arpegio de tónica",
+              "Transporte literal coherente",
+              "Respuesta real (verificar el resto)",
+              "Respuesta real"
+            ],
+            [
+              "Sujeto en modo menor armónico",
+              "La 7ª elevada puede chocar con la respuesta",
+              "Ajustar la 6ª/7ª del modo",
+              "Respuesta tonal"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "n": "1",
+          "title": "Sujeto y respuesta tonal en Do mayor",
+          "staff": {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4"
+                ],
+                "l": "Sujeto",
+                "s": "Do (tónica)"
+              },
+              {
+                "n": [
+                  "D4"
+                ],
+                "s": "Re"
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "s": "Mi"
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "s": "Sol (dominante)"
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "s": "Mi"
+              },
+              {
+                "n": [
+                  "D4"
+                ],
+                "s": "Re"
+              },
+              {
+                "n": [
+                  "C4"
+                ],
+                "s": "Do"
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "l": "Respuesta tonal",
+                "s": "Sol"
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "s": "La"
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "s": "Si"
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "s": "Do"
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "s": "Si"
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "s": "La"
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "s": "Sol"
+              }
+            ]
+          },
+          "caption": "Sujeto Do–Re–Mi–Sol–Mi–Re–Do y su respuesta tonal en la dominante: Sol–La–Si–Do–Si–La–Sol. La respuesta conserva identidad rítmica y melódica, pero ajusta el salto Sol–Do (4ª) para cerrar en Sol sin salir de la tonalidad. En una fuga real la respuesta sonaría en otra voz, normalmente en 4/4 o 3/4 con ritmo propio."
+        },
+        {
+          "type": "note",
+          "tone": "clave",
+          "title": "La cabeza manda",
+          "html": "<p>En una fuga, la <strong>cabeza del sujeto</strong> (las primeras notas) es la que más se reconoce y la que más se transforma en estrechos y divertimentos. Cuida que sea rítmicamente nítida y que la respuesta tonal no la desfigure.</p>"
+        },
+        {
+          "type": "note",
+          "tone": "fuente",
+          "title": "En las fuentes",
+          "html": "<p><strong>Gedalge, Tratado de Fuga, caps. I–IV:</strong> definiciones, condiciones del sujeto (ritmo, melodía, extensión, modalidad, tonalidad, cabeza), la respuesta y sus reglas, mutaciones, papel tonal de los grados y cuadros de respuestas. <strong>Zamacois, cap. II:</strong> sujeto, respuesta real y tonal, mutaciones.</p>"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "¿Real o tonal?",
+          "prompt": "Un sujeto comienza en Do y salta a Sol (5ª justa); al responder, el salto se convierte en Sol–Do (4ª justa). ¿Qué tipo de respuesta es y por qué?",
+          "hint": "Tonal: el salto de tónica a dominante se ajusta para no transportar la dominante sobre sí misma.",
+          "solution": "<p>Es una <strong>respuesta tonal</strong>: el sujeto salta de tónica a dominante (Do→Sol); si se transportara literalmente una quinta arriba, el salto sería Sol→Re (dominante a supertónica) o Re? La respuesta ajusta el intervalo para que desde Sol se llegue a Do (dominante→tónica), manteniendo la tonalidad de Do sin salir de ella. Una respuesta <strong>real</strong> transportaría todos los intervalos sin cambios.</p>"
+        },
+        {
+          "title": "Cualidades del sujeto",
+          "prompt": "Enumera cuatro condiciones que debe cumplir un sujeto de fuga según Gedalge.",
+          "hint": "Ritmo identificable, melodía con carácter, extensión adecuada, modalidad/tonalidad claras y cabeza reconocible.",
+          "solution": "<p>Según Gedalge, el sujeto debe tener: <strong>ritmo</strong> variado e identificable; <strong>melodía</strong> con carácter y contorno claro; <strong>extensión</strong> adecuada (capaz de desarrollarse sin ser interminable); <strong>modalidad y tonalidad</strong> definidas; y una <strong>cabeza</strong> reconocible que permita estrechos e imitaciones. También debe ofrecer posibilidades armónicas para el contrasujeto y la exposición.</p>"
+        },
+        {
+          "title": "Ejercicio de pentagrama: responde al sujeto",
+          "prompt": "En el pentagrama se muestra un sujeto en Do mayor. Escribe en tu cuaderno su respuesta real y su respuesta tonal, y señala en qué se diferencian.",
+          "hint": "Transporta una quinta arriba; si aparece un salto/nota que contradice Do mayor, ajusta el intervalo.",
+          "solution": "<p>Sujeto: Do–Re–Mi–Sol–Mi–Re–Do. <strong>Respuesta real</strong>: Sol–La–Si–Re–Si–La–Sol (todos los intervalos transportados exactamente). <strong>Respuesta tonal</strong>: Sol–La–Si–Do–Si–La–Sol (el salto de quinta inicial se ajusta a cuarta para no salir de la tonalidad). La diferencia está en el ajuste del intervalo de cabeza; ambas conservan el ritmo y el contorno general.</p>",
+          "givenStaff": {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4"
+                ],
+                "l": "Sujeto"
+              },
+              {
+                "n": [
+                  "D4"
+                ]
+              },
+              {
+                "n": [
+                  "E4"
+                ]
+              },
+              {
+                "n": [
+                  "G4"
+                ]
+              },
+              {
+                "n": [
+                  "E4"
+                ]
+              },
+              {
+                "n": [
+                  "D4"
+                ]
+              },
+              {
+                "n": [
+                  "C4"
+                ]
+              }
+            ]
+          },
+          "givenLabel": "Sujeto en Do mayor para responder",
+          "solutionStaff": {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "G4"
+                ],
+                "l": "Respuesta tonal"
+              },
+              {
+                "n": [
+                  "A4"
+                ]
+              },
+              {
+                "n": [
+                  "B4"
+                ]
+              },
+              {
+                "n": [
+                  "C5"
+                ]
+              },
+              {
+                "n": [
+                  "B4"
+                ]
+              },
+              {
+                "n": [
+                  "A4"
+                ]
+              },
+              {
+                "n": [
+                  "G4"
+                ]
+              }
+            ]
+          },
+          "solutionLabel": "Respuesta tonal a la quinta"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "La respuesta real de una fuga…",
+          "options": [
+            "transporta el sujeto a la dominante sin modificar sus intervalos",
+            "ajusta siempre el salto inicial",
+            "cambia el ritmo del sujeto",
+            "se presenta en el bajo"
+          ],
+          "answer": 0,
+          "explain": "La respuesta real transporta el sujeto exactamente a la dominante, con todos sus intervalos."
+        },
+        {
+          "q": "Una mutación en la respuesta es…",
+          "options": [
+            "un cambio de tonalidad de toda la fuga",
+            "un ajuste puntual de una nota o intervalo para mantener la tonalidad",
+            "la eliminación del contrasujeto",
+            "un tipo de estrecho"
+          ],
+          "answer": 1,
+          "explain": "Las mutaciones son ajustes parciales del sujeto al responder, típicos de la respuesta tonal."
+        },
+        {
+          "q": "La cabeza del sujeto es importante porque…",
+          "options": [
+            "es el final menos audible",
+            "es el fragmento más reconocible y base de estrechos e imitaciones",
+            "contiene siempre la tonalidad entera",
+            "solo aparece una vez"
+          ],
+          "answer": 1,
+          "explain": "La cabeza es el inicio memorable del sujeto; se usa para reconocerlo y para construir estrechos e imitaciones."
+        }
+      ],
+      "takeaways": [
+        "El sujeto debe tener ritmo, melodía, extensión, modalidad/tonalidad y una cabeza reconocibles.",
+        "La respuesta real transporta el sujeto exactamente a la dominante.",
+        "La respuesta tonal ajusta intervalos (mutaciones) para permanecer en la tonalidad.",
+        "Los grados del sujeto explican qué ajustes necesita la respuesta.",
+        "La prueba final del sujeto y la respuesta es su combinación con el contrasujeto."
+      ]
+    },
+    {
+      "id": "m17l6",
+      "title": "El contrasujeto y el arte del divertimento",
+      "subtitle": "Cualidades y construcción del contrasujeto, su combinación con sujeto y respuesta; temas, plan y procedimientos del divertimento.",
+      "minutes": 28,
+      "level": 3,
+      "sources": [
+        "Gedalge, Tratado de Fuga, caps. IV–VII (contrasujeto y divertimento)",
+        "Zamacois, Curso de formas musicales, cap. II",
+        "Piston, Armonía (contrapunto y textura)"
+      ],
+      "objectives": [
+        "Reconocer las cualidades de un buen contrasujeto.",
+        "Construir un contrasujeto que se combine con sujeto y respuesta.",
+        "Explicar las funciones del divertimento en la fuga.",
+        "Aplicar procedimientos de imitación, contrario, retrógrado y aumento/disminución."
+      ],
+      "intro": "El <strong>contrasujeto</strong> es la melodía que acompaña al sujeto o a la respuesta; no es un relleno armónico, sino una segunda voz con personalidad propia que puede invertirse y transformarse. El <strong>divertimento</strong>, por su parte, es el pasaje entre entradas que mantiene el movimiento, modula y prepara el retorno del sujeto. Gedalge les dedica los capítulos centrales de su tratado.",
+      "sections": [
+        {
+          "type": "text",
+          "h": "El contrasujeto: una segunda voz con carácter",
+          "html": "<p>Cuando el sujeto y la respuesta se presentan, otra voz puede añadir un <strong>contrasujeto</strong>. Cualidades que debe reunir:</p><ul><li><strong>Individualidad melódica</strong>: ritmo y contorno propios, distintos del sujeto, para que se perciba como línea independiente.</li><li><strong>Complementariedad rítmica</strong>: si el sujeto se mueve en valores largos, el contrasujeto puede usar valores más breves, o al contrario.</li><li><strong>Compatibilidad armónica</strong>: debe formar consonancias correctas con el sujeto y la respuesta (y con sus inversiones).</li><li><strong>Posibilidad de <em>mutación</em></strong>: algunas notas pueden cambiar para adaptarse a la respuesta o a la armonía.</li><li><strong>Invertibilidad</strong>: un buen contrasujeto suele poder sonar arriba o abajo del sujeto (contrapunto invertible), aunque Gedalge no lo exige siempre.</li></ul><p>El contrasujeto puede derivarse rítmicamente del sujeto (por ejemplo, usando su ritmo en movimiento contrario o aumentado) para lograr unidad sin imitarlo literalmente.</p>"
+        },
+        {
+          "type": "text",
+          "h": "Contrasujeto y exposición",
+          "html": "<p>En la <strong>exposición</strong>, las entradas de sujeto y respuesta se suceden en las distintas voces. El contrasujeto aparece normalmente junto a la segunda entrada (la respuesta) y puede mantenerse en las siguientes. Es preciso comprobar:</p><ul><li>Que el contrasujeto no forme <strong>quintas u octavas paralelas</strong> con el sujeto/la respuesta.</li><li>Que las <strong>disonancias</strong> se traten como notas de paso, bordaduras, retardos o anticipaciones, no como choques mantenidos.</li><li>Que la <strong>tesitura</strong> de cada voz sea cómoda y que las líneas se distingan.</li><li>Que la <strong>invertibilidad</strong> (si se busca) siga funcionando.</li></ul><p>En las entradas interiores, el contrasujeto puede ser transportado o mutado. La exposición puede terminar con una cadencia en la dominante (fuga tonal) o en la tonalidad vecina.</p>"
+        },
+        {
+          "type": "text",
+          "h": "El divertimento",
+          "html": "<p>El <strong>divertimento</strong> (episodio, en italiano; también llamado <em>episodio</em>) es un pasaje entre entradas del sujeto que:</p><ul><li>Conecta armónicamente una entrada con la siguiente.</li><li>Aprovecha material del sujeto o del contrasujeto (o de la cabeza) para mantener la unidad.</li><li>Modula o toniciza tonalidades vecinas en la sección media.</li><li>Sirve de contraste y alivio entre entradas.</li></ul><p>Gedalge estudia sus <strong>temas</strong>, su <strong>plan armónico y melódico</strong> (hacia dónde y por qué grados progresa), las <strong>imitaciones</strong>, los <strong>cánones</strong>, el <strong>movimiento contrario</strong>, el <strong>retrógrado</strong>, la <strong>aumentación</strong> y la <strong>disminución</strong>. Un divertimento demasiado ajeno al material rompe la unidad de la fuga; uno demasiado pasivo se convierte en un simple relleno.</p>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Procedimiento del divertimento",
+            "Qué hace",
+            "Uso típico",
+            "Finalidad"
+          ],
+          "rows": [
+            [
+              "<strong>Imitación</strong>",
+              "Una voz repite un motivo de otra",
+              "Entre entradas o dentro del divertimento",
+              "Unidad y continuidad"
+            ],
+            [
+              "<strong>Secuencia</strong>",
+              "Repite un modelo a distinta altura",
+              "Preparar una entrada o modular",
+              "Movimiento armónico"
+            ],
+            [
+              "<strong>Canon</strong>",
+              "Imitación continuada a distancia fija",
+              "Divertimentos y estrechos",
+              "Cohesión contrapuntística"
+            ],
+            [
+              "<strong>Movimiento contrario</strong>",
+              "Invierte la dirección de los intervalos",
+              "Contrasujetos y divertimentos",
+              "Variedad sin cambiar el material"
+            ],
+            [
+              "<strong>Retrógrado</strong>",
+              "Lee el motivo al revés",
+              "Pasajes breves",
+              "Color y sorpresa"
+            ],
+            [
+              "<strong>Aumentación / disminución</strong>",
+              "Duplica o reduce las duraciones",
+              "Clímax o transición",
+              "Cambio de densidad y carácter"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "n": "1",
+          "title": "Divertimento en secuencia: el motivo viaja entre las voces",
+          "staff": {
+            "staves": [
+              {
+                "clef": "treble",
+                "stem": "up",
+                "events": [
+                  {
+                    "n": [
+                      "E5"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "D5"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "C5"
+                    ],
+                    "d": 2
+                  },
+                  {
+                    "n": [
+                      "G4"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "A4"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "B4"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "C5"
+                    ],
+                    "d": 1
+                  }
+                ]
+              },
+              {
+                "clef": "bass",
+                "stem": "down",
+                "events": [
+                  {
+                    "n": [
+                      "C3"
+                    ],
+                    "d": 2
+                  },
+                  {
+                    "n": [
+                      "G3"
+                    ],
+                    "d": 2
+                  },
+                  {
+                    "n": [
+                      "E3"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "G3"
+                    ],
+                    "d": 1
+                  },
+                  {
+                    "n": [
+                      "C3"
+                    ],
+                    "d": 2
+                  }
+                ]
+              }
+            ],
+            "time": [
+              4,
+              4
+            ],
+            "key": 0,
+            "barLabels": [
+              "1",
+              "2"
+            ]
+          },
+          "caption": "Un motivo (Mi–Re–Do) se imita y se secuencia mientras el bajo sostiene el plan armónico. Así funciona el divertimento: no introduce un tema ajeno, sino que <b>desarrolla material ya oído</b> para conducir de una entrada a la siguiente. Observa las dos voces en gran pentagrama."
+        },
+        {
+          "type": "note",
+          "tone": "clave",
+          "title": "Unidad en la variedad",
+          "html": "<p>El talento de la fuga consiste en que el oyente reconozca siempre el sujeto aunque cada entrada y cada divertimento sean distintos. Antes de añadir un episodio nuevo, pregúntate: ¿de qué motivo del sujeto o del contrasujeto puede derivarse? ¿hacia qué tonalidad o entrada me lleva?</p>"
+        },
+        {
+          "type": "note",
+          "tone": "fuente",
+          "title": "En las fuentes",
+          "html": "<p><strong>Gedalge, Tratado de Fuga, caps. IV–VII:</strong> contrasujeto (cualidades, mutación, entradas, retardos, construcción); exposición; contraexposición; divertimento (temas, plan armónico y melódico, imitaciones, cánones, contrario, retrógrado, aumentación, disminución). <strong>Zamacois, cap. II:</strong> contrasujeto y episodios. <strong>Piston:</strong> contrapunto y textura.</p>"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cualidades del contrasujeto",
+          "prompt": "¿Qué tres cualidades debe tener un buen contrasujeto?",
+          "hint": "Individualidad melódica, complementariedad rítmica y compatibilidad armónica (además de posible mutación/invertibilidad).",
+          "solution": "<p>Un buen contrasujeto debe tener: <strong>individualidad melódica</strong> (ritmo y contorno propios para ser una voz independiente), <strong>complementariedad rítmica</strong> con el sujeto y <strong>compatibilidad armónica</strong> (consonancias correctas, sin paralelas prohibidas) con el sujeto y la respuesta. Es deseable además que pueda mutarse y, si es posible, invertirse.</p>"
+        },
+        {
+          "title": "Función del divertimento",
+          "prompt": "Explica para qué sirve un divertimento en una fuga y qué material suele usar.",
+          "hint": "Conecta entradas, mantiene el movimiento, modula y prepara la siguiente entrada; usa material derivado del sujeto o del contrasujeto.",
+          "solution": "<p>El <strong>divertimento</strong> ocupa el espacio entre dos entradas del sujeto: sirve para <strong>conectar</strong> armónicamente, <strong>mantener el flujo</strong> evitando una parada, <strong>modular o tonicizar</strong> tonalidades vecinas y <strong>preparar la siguiente entrada</strong>. Suele elaborar motivos derivados del sujeto, de la cabeza o del contrasujeto mediante imitaciones, secuencias, cánones, movimiento contrario o cambios de duración.</p>"
+        },
+        {
+          "title": "Recursos del divertimento",
+          "prompt": "Asocia cada recurso con su descripción: secuencia, canon, retrógrado, aumentación.",
+          "hint": "Secuencia: repite un modelo a otra altura; canon: imitación continuada; retrógrado: lee al revés; aumentación: duplica duraciones.",
+          "solution": "<p><strong>Secuencia</strong>: repetición de un modelo a distinta altura. <strong>Canon</strong>: imitación continuada entre voces a una distancia y desfase fijos. <strong>Retrógrado</strong>: el motivo se lee de atrás hacia adelante. <strong>Aumentación</strong>: se duplican las duraciones de las notas del motivo (la disminución hace lo contrario).</p>"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "El contrasujeto es…",
+          "options": [
+            "un relleno armónico sin melodía propia",
+            "una segunda voz con carácter que acompaña al sujeto o la respuesta",
+            "el tema principal de la fuga",
+            "un tipo de estrecho"
+          ],
+          "answer": 1,
+          "explain": "El contrasujeto es una línea melódica independiente que acompaña al sujeto o a la respuesta y puede transformarse."
+        },
+        {
+          "q": "La función principal del divertimento es…",
+          "options": [
+            "sustituir al sujeto en la exposición",
+            "conectar entradas, desarrollar material y preparar la siguiente entrada",
+            "cerrar la fuga siempre",
+            "modular a la tonalidad principal"
+          ],
+          "answer": 1,
+          "explain": "El divertimento enlaza entradas, mantiene el movimiento, modula y prepara la siguiente entrada, a menudo con material derivado del sujeto o contrasujeto."
+        },
+        {
+          "q": "La aumentación de un motivo consiste en…",
+          "options": [
+            "leerlo al revés",
+            "duplicar la duración de sus notas",
+            "invertir sus intervalos",
+            "transportarlo una quinta"
+          ],
+          "answer": 1,
+          "explain": "La aumentación multiplica las duraciones (normalmente por dos), haciendo el motivo más lento y amplio."
+        }
+      ],
+      "takeaways": [
+        "El contrasujeto es una segunda línea con individualidad, complementariedad rítmica y compatibilidad armónica.",
+        "Debe combinarse correctamente con el sujeto y la respuesta y puede mutarse o invertirse.",
+        "El divertimento conecta entradas, mantiene el flujo, modula y prepara el retorno.",
+        "Se construye con material derivado del sujeto, la cabeza o el contrasujeto.",
+        "Imitación, secuencia, canon, contrario, retrógrado, aumentación y disminución son sus recursos."
+      ]
+    },
+    {
+      "id": "m17l7",
+      "title": "Del plan a la fuga completa: taller de composición",
+      "subtitle": "Plan general, plan tonal, organización de secciones y orden del trabajo para componer una fuga completa; lista de control y revisión.",
+      "minutes": 32,
+      "level": 3,
+      "sources": [
+        "Gedalge, Tratado de Fuga, caps. VIII–XIV y modelos de fugas completas",
+        "Zamacois, Curso de formas musicales, cap. II",
+        "Piston, Armonía (contrapunto y forma)"
+      ],
+      "objectives": [
+        "Diseñar un plan completo de fuga (exposición, sección media, sección final).",
+        "Organizar el plan tonal y las entradas del sujeto y la respuesta.",
+        "Componer por etapas y revisar con una lista de control.",
+        "Integrar sujeto, contrasujeto, divertimentos, estrechos y pedal."
+      ],
+      "intro": "Todas las piezas están sobre la mesa. Ahora se trata de construir una fuga completa: decidir su arquitectura, distribuir las entradas y los divertimentos, planear el clímax y el cierre, y revisar el resultado. Gedalge insiste en que la fuga se compone como cualquier obra: con <strong>plan</strong>, <strong>orden</strong> y <strong>trabajo</strong>, no improvisando compás a compás.",
+      "sections": [
+        {
+          "type": "text",
+          "h": "Diseñar el proyecto",
+          "html": "<p>Antes de escribir, fija las coordenadas de la fuga:</p><ul><li><strong>Número de voces</strong>: dos, tres o cuatro (a cuatro suele ser más rica y difícil).</li><li><strong>Tonalidad y modo</strong>: mayor o menor, con su carácter (solemne, ágil, lírico).</li><li><strong>Sujeto</strong>: ritmo, extensión, cabeza, ámbito, notas alteradas; decide si la respuesta será real o tonal.</li><li><strong>Contrasujeto</strong>: si será fijo a lo largo de la exposición o libre; qué carácter le darás.</li><li><strong>Duración y proporciones</strong>: una fuga escolar puede tener entre 30 y 60 compases; una fuga de estilo más amplio puede superar los 80.</li><li><strong>Plan emocional</strong>: dónde quieres el clímax, qué textura en cada sección, cómo será el final.</li></ul>"
+        },
+        {
+          "type": "text",
+          "h": "Plan tonal y estructura",
+          "html": "<p>La fuga se organiza en tres grandes regiones:</p><ol><li><strong>Exposición</strong>: entradas de sujeto (tono principal) y respuesta (dominante), con contrasujeto. Concluye con cadencia en la tonalidad principal o en la dominante (según el tipo de fuga). Suele abarcar aproximadamente el primer tercio.</li><li><strong>Sección media</strong>: nuevas entradas en tonalidades vecinas (relativa, subdominante, dominante, mediante), unidas por divertimentos. Es la región de mayor movimiento armónico y de elaboración; a menudo el contrasujeto se transforma o desaparece.</li><li><strong>Sección final</strong>: retorno de la tonalidad principal, entradas más próximas, <strong>estrechos</strong>, <strong>pedal de dominante</strong> (o de tónica) y <strong>cadencia final</strong>; puede haber una coda que reafirme el cierre.</li></ol><p>Distribuye las entradas y episodios en un <strong>mapa de compases</strong> antes de escribir notas. Decide qué divertimento lleva a cada tonalidad y cómo vuelves al tono principal.</p>"
+        },
+        {
+          "type": "text",
+          "h": "Componer por etapas y revisar",
+          "html": "<ol><li><strong>Sujeto, respuesta y contrasujeto</strong> (lecciones 5 y 6): comprueba su combinación y su mutación.</li><li><strong>Exposición</strong>: escribe las entradas en el orden de voces previsto, con el contrasujeto y los enlaces necesarios; termina con cadencia.</li><li><strong>Sección media</strong>: escribe los divertimentos que conducen a las tonalidades vecinas; introduce entradas del sujeto (a menudo mutadas o en otras voces).</li><li><strong>Sección final</strong>: prepara el retorno al tono principal; construye uno o dos estrechos; llega al pedal de dominante; resuelve la cadencia final.</li><li><strong>Coda</strong> (opcional): reafirma la tónica, recuerda la cabeza del sujeto o amplía la cadencia.</li><li><strong>Revisión</strong>: toca cada voz, revisa la lista de control y corrige.</li></ol>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Sección",
+            "Objetivo",
+            "Tonalidades",
+            "Recursos"
+          ],
+          "rows": [
+            [
+              "<strong>Exposición</strong>",
+              "Presentar sujeto y respuesta en todas las voces",
+              "Tónica → dominante",
+              "Sujeto, respuesta, contrasujeto; cadencia"
+            ],
+            [
+              "<strong>Sección media</strong>",
+              "Elaborar y alejarse del tono principal",
+              "Relativa, subdominante, dominante, mediante, vecinas",
+              "Divertimentos, imitaciones, secuencias, entradas mutadas"
+            ],
+            [
+              "<strong>Sección final</strong>",
+              "Retornar y cerrar",
+              "Tónica (con posibles tonicizaciones)",
+              "Estrechos, pedal de dominante, cadencia final"
+            ],
+            [
+              "<strong>Coda (opcional)</strong>",
+              "Reafirmar el cierre",
+              "Tónica",
+              "Recuerdo del sujeto, cadencia ampliada"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "n": "1",
+          "title": "Mapa tonal de una fuga en Do mayor",
+          "staff": {
+            "clef": "grand",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "Exposición",
+                "s": "Sujeto en Do (I)"
+              },
+              {
+                "n": [
+                  "G2",
+                  "D3",
+                  "B3",
+                  "G4"
+                ],
+                "l": "Exposición",
+                "s": "Respuesta en Sol (V)"
+              },
+              {
+                "n": [
+                  "A2",
+                  "E3",
+                  "C4",
+                  "A4"
+                ],
+                "l": "Sección media",
+                "s": "Entrada en La menor (VI)"
+              },
+              {
+                "n": [
+                  "F2",
+                  "C3",
+                  "A3",
+                  "F4"
+                ],
+                "l": "Sección media",
+                "s": "Entrada en Fa (IV)"
+              },
+              {
+                "n": [
+                  "D3",
+                  "A3",
+                  "F4",
+                  "D5"
+                ],
+                "l": "Sección media",
+                "s": "Región de Re menor (II)"
+              },
+              {
+                "n": [
+                  "G2",
+                  "D3",
+                  "B3",
+                  "G4"
+                ],
+                "l": "Sección final",
+                "s": "Pedal/dominante (V)"
+              },
+              {
+                "n": [
+                  "C3",
+                  "G3",
+                  "E4",
+                  "C5"
+                ],
+                "l": "Cierre",
+                "s": "Cadencia en Do (I)"
+              }
+            ]
+          },
+          "caption": "Plan tonal esquemático de una fuga en Do mayor: exposición (Do–Sol), sección media (La menor, Fa, Re menor), sección final con pedal de dominante y cadencia en Do. Las entradas y los divertimentos se distribuyen entre estas regiones; el mapa sirve para planificar antes de escribir."
+        },
+        {
+          "type": "note",
+          "tone": "clave",
+          "title": "Primero el mapa, después las notas",
+          "html": "<p>Componer una fuga sin plan es como construir una casa sin cimientos. Escribe en una hoja el <strong>mapa de compases</strong> con secciones, entradas y tonalidades; solo entonces empieza a poner notas. Cuando surja una idea mejor, ajústala al mapa o modifica el mapa de forma consciente, no por accidente.</p>"
+        },
+        {
+          "type": "note",
+          "tone": "fuente",
+          "title": "En las fuentes",
+          "html": "<p><strong>Gedalge, Tratado de Fuga, caps. VIII–XIV:</strong> estrechos, pedal, modulaciones, construcción del estrecho, composición musical de la fuga, nuevo sujeto, modificaciones del sujeto y de la respuesta, orden y disposición del trabajo, modelos de fugas completas. <strong>Zamacois, cap. II:</strong> plan formal de la fuga y fuga escolástica. <strong>Piston:</strong> textura y contrapunto.</p>"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Diseña el plan",
+          "prompt": "Quieres componer una fuga a tres voces en Sol mayor. Escribe un plan de secciones con tonalidades y recursos.",
+          "hint": "Exposición Sol–Re; sección media Mi menor, Do mayor, La menor; sección final Sol con estrecho y pedal de Re (V).",
+          "solution": "<p>Un plan posible: <strong>Exposición</strong> en Sol mayor (sujeto) y Re mayor (respuesta), con contrasujeto y cadencia en Re o Sol; <strong>Sección media</strong> con entradas en Mi menor (relativa), Do mayor (subdominante) y La menor (superdominante), unidas por divertimentos; <strong>Sección final</strong> de retorno a Sol, estrechos, pedal de Re (dominante) y cadencia auténtica en Sol. La coda puede recordar la cabeza del sujeto.</p>"
+        },
+        {
+          "title": "Corrige el plan",
+          "prompt": "Un estudiante propone una fuga en Do mayor cuya sección media visita Sol, luego Si♭, luego Fa♯ y termina en Do sin preparación; no hay divertimentos ni pedal. ¿Qué problemas tiene el plan?",
+          "hint": "Exceso de tonalidades lejanas sin preparación, ausencia de divertimentos y de pedal/estrecho final; falta coherencia y cierre.",
+          "solution": "<p>Problemas: (1) las tonalidades de la sección media son demasiado lejanas y no se conectan con divertimentos que las preparen; (2) al no haber divertimentos, las entradas quedan yuxtapuestas; (3) falta un pedal de dominante y un estrecho que organicen el retorno y el clímax; (4) no hay una cadencia final clara. Plan mejor: exposición Do–Sol; sección media La menor, Fa, Re menor; retorno a Do con estrecho, pedal de Sol y cadencia.</p>"
+        },
+        {
+          "title": "Lista de control",
+          "prompt": "Menciona cinco elementos que revisarías antes de dar por terminada una fuga.",
+          "hint": "Sujeto/respuesta correctos, contrasujeto compatible, contrapunto sin paralelas, plan tonal claro, estrecho/pedal/cadencia final, unidad y variedad.",
+          "solution": "<p>Lista de control: (1) el <strong>sujeto</strong> conserva su identidad y el ritmo; (2) la <strong>respuesta</strong> es real o tonal correctamente y las mutaciones están justificadas; (3) el <strong>contrasujeto</strong> encaja con sujeto y respuesta sin paralelas; (4) los <strong>divertimentos</strong> conducen a las entradas previstas; (5) el <strong>plan tonal</strong> se entiende y vuelve a la tonalidad principal; (6) los <strong>estrechos, pedal y cadencia final</strong> organizan el cierre; (7) la textura mantiene <strong>unidad y variedad</strong>; (8) las voces son <strong>cantables</strong> y la escritura es correcta.</p>"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "En una fuga, la exposición presenta normalmente…",
+          "options": [
+            "solo el sujeto en la voz principal",
+            "el sujeto en la tonalidad principal y la respuesta en la dominante, en las distintas voces",
+            "el tema principal y el tema subordinado",
+            "un pedal de dominante"
+          ],
+          "answer": 1,
+          "explain": "La exposición presenta el sujeto en el tono principal y la respuesta en la dominante, distribuyendo las entradas por las voces."
+        },
+        {
+          "q": "La sección media de una fuga se caracteriza por…",
+          "options": [
+            "permanecer siempre en la tónica",
+            "explorar tonalidades vecinas mediante divertimentos y entradas del sujeto",
+            "ser una repetición literal de la exposición",
+            "contener solo el pedal"
+          ],
+          "answer": 1,
+          "explain": "La sección media recorre tonalidades vecinas con entradas del sujeto (o mutadas) unidas por divertimentos."
+        },
+        {
+          "q": "El estrecho de la sección final consiste en…",
+          "options": [
+            "una cadencia plagal",
+            "la superposición de entradas del sujeto antes de que termine la anterior",
+            "un tipo de divertimento solo instrumental",
+            "la eliminación del pedal"
+          ],
+          "answer": 1,
+          "explain": "El estrecho superpone entradas del sujeto/la respuesta, a menudo hacia el final; suele preceder al pedal y a la cadencia."
+        }
+      ],
+      "takeaways": [
+        "Toda fuga se compone a partir de un plan: voces, tonalidad, sujeto, respuesta, contrasujeto, proporciones y clímax.",
+        "La exposición presenta sujeto y respuesta; la sección media explora tonalidades vecinas con divertimentos; la final retorna, estrecha, pedalea y cadencia.",
+        "El plan tonal y el mapa de compases se trazan antes de escribir las notas.",
+        "La composición procede por etapas: sujeto/respuesta/contrasujeto, exposición, sección media, sección final y revisión.",
+        "La revisión comprueba identidad temática, corrección contrapuntística, unidad y variedad, y claridad del cierre."
       ]
     }
   ]

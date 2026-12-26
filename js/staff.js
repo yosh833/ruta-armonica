@@ -35,6 +35,20 @@
 
   function glyphClef(clef) { return clef === "bass" ? "𝄢" : "𝄞"; }
 
+  /* Claves dibujadas como trazados vectoriales (Bravura, SIL Open Font License 1.1).
+     El origen de cada glifo de clave SMuFL está en su línea de referencia:
+     sol = línea de Sol (2.ª desde abajo); fa = línea de Fa (2.ª desde arriba). */
+  const CLEF_G_PATH = "M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583 572 702 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C233 498 164 437 112 373C43 287 0 194 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 792 497 728 419 650C403 634 379 611 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z";
+  const CLEF_F_PATH = "M252 262C78 262 0 135 0 39C0 -41 42 -110 123 -110C186 -110 229 -66 229 -4C229 60 182 100 133 100C106 100 96 93 83 93C70 93 67 101 67 111C67 151 127 224 229 224C335 224 381 120 381 -37C381 -140 359 -260 297 -356C237 -449 134 -534 10 -605C1 -610 -5 -615 -5 -623C-5 -629 -1 -635 8 -635C13 -635 19 -633 25 -630C158 -565 286 -489 392 -375C479 -281 531 -159 531 -28C531 146 425 262 252 262ZM629 180C598 180 574 156 574 125C574 94 598 70 629 70C660 70 684 94 684 125C684 156 660 180 629 180ZM630 -71C599 -71 576 -94 576 -125C576 -156 599 -179 630 -179C661 -179 684 -156 684 -125C684 -94 661 -71 630 -71Z";
+  const CLEF_SCALE = LINE_GAP / 250;
+  function clefNode(clef, lineY, x) {
+    return el("path", {
+      d: clef === "bass" ? CLEF_F_PATH : CLEF_G_PATH,
+      class: "staff-clef",
+      transform: `translate(${x} ${lineY}) scale(${CLEF_SCALE} -${CLEF_SCALE})`
+    });
+  }
+
   /**
    * render(spec) → SVGElement
    * spec = { clef:'treble'|'bass', key:0, events:[{ n:['C4','E4'], l:'T', s:'I' }], labels:true, aria:'...' }
@@ -98,13 +112,11 @@
       svg.appendChild(el("line", { x1: 10, x2: width - 10, y1: y, y2: y, class: "staff-stave" }));
     }
 
-    // --- Clave ---
+    // --- Clave (trazado vectorial sobre su línea de referencia) ---
     if (clef === "treble") {
-      const t = el("text", { x: 10, y: bottomLine + 21, class: "staff-clef", "font-size": 63 });
-      t.textContent = "𝄞"; svg.appendChild(t);
+      svg.appendChild(clefNode("treble", bottomLine - LINE_GAP, 10));
     } else {
-      const t = el("text", { x: 8, y: bottomLine + 15, class: "staff-clef", "font-size": 55 });
-      t.textContent = "𝄢"; svg.appendChild(t);
+      svg.appendChild(clefNode("bass", staffTop + LINE_GAP, 11));
     }
 
     // --- Armadura ---
@@ -243,9 +255,9 @@
     for (let i = 0; i < 5; i++) add("line", { x1: 10, x2: width - 10, y1: bassTop + i * LINE_GAP, y2: bassTop + i * LINE_GAP, class: "staff-stave" });
     add("line", { x1: 8, x2: 8, y1: trebleTop, y2: bassBottom, class: "staff-barline", "stroke-width": 2.4 });
 
-    // --- Claves ---
-    const tc = add("text", { x: 10, y: trebleBottom + 21, class: "staff-clef", "font-size": 63 }); tc.textContent = "𝄞";
-    const bc = add("text", { x: 8, y: bassBottom + 15, class: "staff-clef", "font-size": 55 }); bc.textContent = "𝄢";
+    // --- Claves (clave de sol sobre la 2.ª línea desde abajo; clave de fa sobre la 2.ª desde arriba) ---
+    svg.appendChild(clefNode("treble", trebleBottom - LINE_GAP, 10));
+    svg.appendChild(clefNode("bass", bassTop + LINE_GAP, 11));
 
     // --- Armaduras ---
     function drawKey(clef, staffBottom, ref) {
@@ -451,8 +463,8 @@
 
     // --- clave, armadura y compás ---
     staves.forEach(st => {
-      if (st.clef === "treble") { const t = g("text", { x: 12, y: st.yBot + 21, class: "staff-clef", "font-size": 62 }); t.textContent = "𝄞"; }
-      else { const t = g("text", { x: 10, y: st.yBot + 15, class: "staff-clef", "font-size": 54 }); t.textContent = "𝄢"; }
+      if (st.clef === "treble") svg.appendChild(clefNode("treble", st.yBot - LINE_GAP, 11));
+      else svg.appendChild(clefNode("bass", st.yTop + LINE_GAP, 12));
       // armadura
       if (st.key > 0) {
         const posT = ["F5", "C5", "G5", "D5", "A4", "E5", "B4"], posB = ["F3", "C3", "G3", "D3", "A2", "E3", "B2"];
