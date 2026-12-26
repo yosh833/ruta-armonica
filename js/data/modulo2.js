@@ -1,4 +1,4 @@
-﻿/* Módulo 2 · Frase, cadencia y melodía */
+/* Módulo 2 · Frase, cadencia y melodía */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
   id: "m2", number: 2, title: "Frase, cadencia y melodía", color: "#a2582f",

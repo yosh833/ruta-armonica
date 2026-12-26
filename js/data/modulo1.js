@@ -1,4 +1,4 @@
-﻿/* Módulo 1 · Armonía diatónica: la tríada y la conducción de voces */
+/* Módulo 1 · Armonía diatónica: la tríada y la conducción de voces */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
   id: "m1", number: 1, title: "Armonía diatónica: la tríada y la conducción de voces", color: "#8c3b3b",

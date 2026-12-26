@@ -1,4 +1,4 @@
-﻿/* Módulo 4 · Tríadas secundarias y tonalidad ensanchada */
+/* Módulo 4 · Tríadas secundarias y tonalidad ensanchada */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
   id: "m4", number: 4, title: "Tríadas secundarias y tonalidad ensanchada", color: "#4d6b3c",

@@ -1,4 +1,4 @@
-﻿/* Módulo 5 · Acordes extendidos */
+/* Módulo 5 · Acordes extendidos */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
   id: "m5", number: 5, title: "Acordes extendidos", color: "#2f6f6b",

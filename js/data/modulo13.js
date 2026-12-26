@@ -1,14 +1,14 @@
-/* Módulo 13 · Las formas musicales II: sonata, sinfonía y géneros (Curso de formas musicales, Joaquín Zamacois) */
+/* Módulo 16 · Las formas musicales II: sonata, sinfonía y géneros (Curso de formas musicales, Joaquín Zamacois) */
 (function () {
   "use strict";
 
   window.COURSE_MODULES = window.COURSE_MODULES || [];
   window.COURSE_MODULES.push({
-    id: "m13", number: 13, title: "Las formas musicales II: sonata, sinfonía y géneros", color: "#4a6a92",
-    tagline: "La sonata clásica y sus tiempos, el cuarteto, la sinfonía y el concierto; obertura, preludio, poema sinfónico, ballet y música dramática.",
-    description: "Segundo módulo de formas musicales basado en el Curso de formas musicales de Joaquín Zamacois (Editorial Labor, 1959). Estudia la sonata clásica (de la sonata da chiesa a la clásica; el tiempo vivo inicial: tema A y tema B, puente, cierre, desarrollo y reexposición; el tiempo lento tipo Lied y el tiempo lento de sonata; el minué y el scherzo; el rondó y el rondó-sonata; la sonata posclásica y la sonata cíclica); el cuarteto, la sinfonía y el concierto (doble exposición, cadenza, solista y orquesta); la obertura y el preludio (asociados a la fuga, a la suite y a la obra dramática, oberturas francesa e italiana, influencia del tipo sonata y obertura de concierto); el poema sinfónico, el ballet y las ilustraciones musicales; y la música profana y dramática: cantata, oratorio, ópera, dúos, tercetos y concertantes.",
-    sourceIds: ["formas"],
-    sources: ["Zamacois, Curso de formas musicales (caps. V–VIII)"],
+    id: "m13", number: 16, title: "Las formas musicales II: sonata, sinfonía y géneros", color: "#4a6a92",
+    tagline: "La sonata clásica y sus tiempos, el cuarteto, la sinfonía y el concierto; la variación y la suite; obertura, preludio, poema sinfónico, ballet y música dramática.",
+    description: "Segundo módulo de formas musicales basado en el Curso de formas musicales de Joaquín Zamacois (Editorial Labor, 1959), ampliado con el Tratado de la forma musical de Clemens Kühn para la variación y la suite. Estudia la sonata clásica (de la sonata da chiesa a la clásica; el tiempo vivo inicial: tema A y tema B, puente, cierre, desarrollo y reexposición; el tiempo lento tipo Lied y el tiempo lento de sonata; el minué y el scherzo; el rondó y el rondó-sonata; la sonata posclásica y la sonata cíclica); el cuarteto, la sinfonía y el concierto (doble exposición, cadenza, solista y orquesta); la obertura y el preludio (asociados a la fuga, a la suite y a la obra dramática, oberturas francesa e italiana, influencia del tipo sonata y obertura de concierto); el poema sinfónico, el ballet y las ilustraciones musicales; y la música profana y dramática: cantata, oratorio, ópera, dúos, tercetos y concertantes. Las dos lecciones finales desarrollan la variación y sus procedimientos (variación ornamental, decorativa y amplificativa; ostinato, chacona, pasacalle, dobles, variación clásica y progresiva) y la suite y las formas cíclicas (suite antigua y moderna, casación, serenata, divertimento, lo cíclico y la transformación cíclica).",
+    sourceIds: ["formas", "kuhn"],
+    sources: ["Zamacois, Curso de formas musicales (caps. IV–VIII)", "Kühn, Tratado de la forma musical (cap. H: variación, suite y lo cíclico)"],
     project: "Escucha el primer tiempo de una sinfonía o de una sonata clásica (por ejemplo, de Haydn, Mozart o Beethoven) y dibuja su esquema formal: tema A, puente, tema B, cierre de exposición, desarrollo, reexposición y coda, anotando las tonalidades de cada sección. Repite el ejercicio con el tiempo lento o con el minué y compara los esquemas. Si eliges una ópera o un oratorio, localiza su obertura, un aria y un número concertante.",
     lessons: [
       /* ============================================================== */
@@ -143,7 +143,7 @@
             { n: ["G2", "D3", "B3", "G4"], l: "Solista: tema B", s: "Sol: I" }
           ] }, caption: "En el primer tiempo de un concierto clásico, la orquesta expone el material y después el solista lo retoma: la segunda exposición suele conducir el segundo tema al <b>tono vecino</b>, como la exposición de una sonata. Después llegará el desarrollo y, hacia el cierre, la <b>cadenza</b>." },
           { type: "note", tone: "clave", title: "Cómo escuchar un concierto", html: "<p>Sigue tres momentos: (1) la orquesta presenta el material (si oyes un tema y luego vuelve a empezar con el solista, estás ante la doble exposición); (2) el desarrollo elabora los temas; (3) al final del primer tiempo, la orquesta se detiene y el solista queda solo: es la cadenza. La vuelta de la orquesta y el ritmo final cierran el tiempo.</p>" },
-          { type: "note", tone: "fuente", title: "En las fuentes", html: "<p><strong>Zamacois, Curso de formas musicales, cap. V (§§ 167–176):</strong> la sinfonía, el cuarteto y las composiciones similares, y el concierto (preclásico, clásico y moderno; las dos exposiciones del concierto). Se enlaza con el Módulo 8 (contrapunto instrumental y estilo) y con el Módulo 14 (orquestación).</p>" }
+          { type: "note", tone: "fuente", title: "En las fuentes", html: "<p><strong>Zamacois, Curso de formas musicales, cap. V (§§ 167–176):</strong> la sinfonía, el cuarteto y las composiciones similares, y el concierto (preclásico, clásico y moderno; las dos exposiciones del concierto). Se enlaza con el Módulo 11 (contrapunto instrumental y estilo) y con el Módulo 17 (orquestación).</p>" }
         ],
         exercises: [
           { title: "Los cuatro tiempos de la sinfonía", prompt: "Enumera los cuatro tiempos habituales de una sinfonía clásica y la forma que suele adoptar cada uno.", hint: "Vivo inicial (sonata), lento (Lied o sonata), minué/scherzo y vivo final (rondó o sonata).", solution: "<p>1) <strong>Vivo inicial</strong>: forma sonata (a veces con introducción lenta). 2) <strong>Lento</strong>: Lied ternario, Lied desarrollado o sonata sin desarrollo. 3) <strong>Minué o scherzo</strong>: ternario A – B (trío) – A. 4) <strong>Vivo final</strong>: rondó, rondó-sonata o forma sonata.</p>" },
@@ -255,6 +255,102 @@
           "Ópera: música escénica nacida en Florencia hacia 1600; obertura, recitativo, aria, coros y concertantes.",
           "Tipos: opera seria, opera buffa, grand opéra, opéra comique; Gluck, Mozart, Verdi, Wagner y la ópera del siglo XX.",
           "Concertantes: dúos, tercetos, cuartetos y el final concertante de acto."
+        ]
+      },
+      /* ============================================================== */
+      {
+        id: "m13l6", title: "La variación y sus procedimientos",
+        subtitle: "Variación ornamental, armónica y amplificativa; ostinato, chacona y pasacalle; dobles; variación clásica y variación progresiva.",
+        minutes: 28, level: 2,
+        sources: ["Kühn, Tratado de la forma musical (cap. H: Variación)", "En diálogo con las técnicas de transformación motívica de los módulos de forma y composición"],
+        objectives: [
+          "Definir la variación y distinguirla del desarrollo temático.",
+          "Reconocer los tipos de variación: ornamental, armónico-decorativa y amplificativa.",
+          "Identificar las formas basadas en la variación: ostinato, chacona, pasacalle, dobles, tema con variaciones.",
+          "Diferenciar la variación clásica de la variación progresiva."
+        ],
+        intro: "Variar es transformar un tema sin perder su identidad: el oyente reconoce algo familiar en algo siempre nuevo. Kühn estudia la variación como una de las ideas formales más productivas de la historia de la música, desde las diferencias renacentistas y las chaconas barrocas hasta las variaciones progresivas de Brahms y Schoenberg.",
+        sections: [
+          { type: "text", h: "Qué es la variación", html: "<p>La <strong>variación</strong> consiste en presentar un tema y repetirlo transformado, manteniendo reconocible su identidad (armonía, contorno o estructura). Se distingue del <strong>desarrollo temático</strong> en que este último fragmenta y reorganiza el material sin mantener el tema completo; la variación conserva el tema como referencia, aunque lo cambie.</p><p>Kühn y la tradición distinguen varios tipos:</p><ul><li><strong>Variación ornamental o melódica</strong>: se adorna la melodía con escalas, arpegios, trinos, figuras rápidas y bordaduras; la armonía y la estructura permanecen.</li><li><strong>Variación decorativa o armónico-contrapuntística</strong>: cambian la armonía, el contrapunto, el ritmo o la textura (por ejemplo, el tema pasa a las voces interiores o al bajo).</li><li><strong>Variación amplificativa, libre o gran variación</strong>: la transformación es tan profunda que el tema se recrea; a menudo se amplían las proporciones y la expresividad.</li><li>Los tres tipos pueden <strong>coexistir</strong> en una misma obra.</li></ul>" },
+          { type: "text", h: "Formas de la variación", html: "<ul><li><strong>Diferencias y glosas</strong>: en el Renacimiento y el Barroco temprano, variaciones sobre un bajo o una melodía dada (glosas, diferencias sobre danzas).</li><li><strong>Basso ostinato</strong>: un bajo de pocos compases se repite mientras las voces superiores varían.</li><li><strong>Chacona y pasacalle</strong>: formas de variación sobre un tema o un bajo; la chacona suele ser una danza lenta en compás ternario y el pasacalle un bajo descendente repetido (en Bach y en el Barroco hispano).</li><li><strong>Dobles</strong>: variaciones sobre una danza (por ejemplo, las <em>Doubles</em> de las suites de Couperin o Rameau).</li><li><strong>Tema con variaciones</strong>: forma autónoma, frecuente en el Clasicismo y el Romanticismo (Mozart, Beethoven, Brahms).</li></ul>" },
+          { type: "text", h: "Variación clásica y variación progresiva", html: "<p>En el <strong>tema con variaciones clásico</strong> (Mozart, Beethoven), cada variación se separa como una pieza cerrada y el tema permanece como modelo reconocible; las variaciones contrastan por carácter, modo, textura o instrumentación.</p><p>En la <strong>variación progresiva</strong> (<em>entwickelnde Variation</em>), que Schoenberg observó en Brahms y cultivó en su propia música, el material se transforma de manera continua: no hay un tema fijo repetido, sino una derivación permanente. La forma se convierte en un organismo que se desarrolla; es el puente entre la variación y el desarrollo temático.</p>" },
+          { type: "example", n: "1", title: "Tema y variación armónica", staff: { clef: "treble", events: [
+            { n: ["C3", "G3", "E4", "C5"], l: "Tema", s: "I" },
+            { n: ["F3", "A3", "C4", "F4"], l: "Tema", s: "IV" },
+            { n: ["G2", "B3", "D4", "G4"], l: "Tema", s: "V" },
+            { n: ["C3", "G3", "E4", "C5"], l: "Tema", s: "I" },
+            { n: ["C3", "G3", "E4", "C5"], l: "Var. 1", s: "I (armonía y melodía ornamentadas)" },
+            { n: ["D3", "F3", "A3", "C4"], l: "Var. 1", s: "II7 (sustitución)" },
+            { n: ["G2", "B3", "D4", "F4"], l: "Var. 1", s: "V7" },
+            { n: ["C3", "G3", "E4", "C5"], l: "Var. 1", s: "I" }
+          ] }, caption: "El tema presenta la progresión I–IV–V–I. La variación conserva el marco tonal (I–…–V7–I) pero cambia la armonía intermediaria (II7 por IV), enriquece la textura y añade la séptima. En una variación ornamental, en cambio, la armonía quedaría igual y cambiaría la melodía." },
+          { type: "note", tone: "clave", title: "Reconocer el tema", html: "<p>El secreto de la variación es el equilibrio entre <strong>memoria y novedad</strong>: si cambia demasiado, el oyente pierde el tema; si cambia poco, la música se vuelve monótona. Escucha siempre qué permanece (el bajo, la armonía, el ritmo, el contorno) y qué cambia (melodía, registro, textura, modo, carácter).</p>" },
+          { type: "note", tone: "fuente", title: "En las fuentes", html: "<p><strong>Kühn, Tratado de la forma musical, cap. H («La idea de lo cíclico»):</strong> Variación; <strong>Schoenberg, Fundamentos de la composición musical:</strong> tema y variaciones; variación progresiva. Se relaciona con el Módulo 14 (variación y desarrollo motívico) y con el Módulo 15 (transformaciones del tema según Zamacois).</p>" }
+        ],
+        exercises: [
+          { title: "Variación y desarrollo", prompt: "Explica la diferencia entre variación y desarrollo temático.", hint: "La variación mantiene el tema completo como referencia; el desarrollo lo fragmenta y reorganiza.", solution: "<p>En la <strong>variación</strong> el tema se presenta completo y reconocible en cada repetición, aunque cambie su superficie (melodía, armonía, textura). En el <strong>desarrollo temático</strong>, el tema se fragmenta, se transporta y se combina sin mantener necesariamente su forma completa; el oyente reconoce motivos, no el tema entero.</p>" },
+          { title: "Tipos de variación", prompt: "Asocia cada definición con su tipo: (a) se adorna la melodía con escalas y trinos manteniendo armonía y estructura; (b) cambian la armonía, el contrapunto y la textura; (c) el tema se recrea con transformaciones profundas y ampliación de proporciones.", hint: "Ornamental/melódica; decorativa o armónico-contrapuntística; amplificativa o gran variación.", solution: "<p>(a) <strong>Variación ornamental o melódica</strong>. (b) <strong>Variación decorativa o armónico-contrapuntística</strong>. (c) <strong>Variación amplificativa, libre o gran variación</strong>.</p>" },
+          { title: "Chacona, pasacalle y ostinato", prompt: "¿Qué tienen en común la chacona, el pasacalle y las variaciones sobre bajo ostinato?", hint: "Un bajo o tema breve se repite mientras las voces superiores varían.", solution: "<p>Las tres se basan en la <strong>repetición de un breve modelo</strong> (un bajo o un tema de pocos compases) mientras las voces superiores varían. El <strong>basso ostinato</strong> repite un bajo; el <strong>pasacalle</strong> suele emplear un bajo descendente reiterado; la <strong>chacona</strong> es una danza lenta en compás ternario construida como serie de variaciones sobre su tema o bajo.</p>" }
+        ],
+        quiz: [
+          { q: "La variación que adorna la melodía manteniendo la armonía y la estructura se llama…", options: ["amplificativa", "ornamental o melódica", "progresiva", "desarrollo"], answer: 1, explain: "La variación ornamental o melódica añade escalas, arpegios y adornos a la melodía sin cambiar la armonía ni la estructura." },
+          { q: "La «variación progresiva» (Schoenberg) se caracteriza por…", options: ["repetir el tema sin cambios", "transformar continuamente el material sin un tema fijo repetido", "variar solo la instrumentación", "suprimir el tema inicial"], answer: 1, explain: "En la variación progresiva el material se transforma de modo continuo a lo largo de la obra, sin un tema que permanezca idéntico." },
+          { q: "¿Cuál de estas formas NO es una forma de variación?", options: ["Chacona", "Pasacalle", "Dobles", "Fuga"], answer: 3, explain: "La fuga es una forma contrapuntística de imitación; chacona, pasacalle y dobles son formas de variación." }
+        ],
+        takeaways: [
+          "Variación: transformar un tema manteniendo reconocible su identidad.",
+          "Tipos: ornamental (melódica), decorativa (armónico-contrapuntística) y amplificativa (gran variación).",
+          "Formas: diferencias y glosas, basso ostinato, chacona, pasacalle, dobles, tema con variaciones.",
+          "Variación clásica: variaciones cerradas sobre un tema fijo.",
+          "Variación progresiva: transformación continua (Brahms, Schoenberg)."
+        ]
+      },
+      /* ============================================================== */
+      {
+        id: "m13l7", title: "La suite y las formas cíclicas",
+        subtitle: "La suite antigua (allemande, courante, sarabande, giga y danzas galantes), la suite moderna, la casación y la idea de lo cíclico.",
+        minutes: 28, level: 2,
+        sources: ["Kühn, Tratado de la forma musical (cap. H: Suite; La idea de lo cíclico)", "Zamacois, Curso de formas musicales (índice, cap. IV: La Suite)"],
+        objectives: [
+          "Identificar las danzas de la suite antigua y sus rasgos musicales.",
+          "Explicar qué es la suite moderna y su relación con el ballet y la ópera.",
+          "Definir la casación, la serenata y el divertimento.",
+          "Reconocer las formas cíclicas y los procedimientos que unen movimientos."
+        ],
+        intro: "La suite es una de las formas instrumentales más antiguas: una sucesión de danzas o piezas breves organizadas como un ciclo. Kühn la estudia junto a la idea de lo cíclico, que recorre también la misa, el ciclo de Lieder, la sinfonía y la variación. El Curso de Zamacois le dedica su capítulo IV, que aquí resumimos con el apoyo del Tratado de Kühn.",
+        sections: [
+          { type: "text", h: "La suite antigua", html: "<p>La <strong>suite</strong> (del francés <em>suite</em>, «serie») es una sucesión de danzas o piezas instrumentales en una misma tonalidad. En el Barroco se fijó un núcleo de cuatro danzas:</p><ul><li><strong>Allemande</strong>: compás binario (4/4), movimiento moderado, comienzo con anacrusa, textura contrapuntística.</li><li><strong>Courante</strong>: compás ternario (3/2 o 6/4), movimiento vivo y elegante, con hemiolas.</li><li><strong>Sarabande</strong>: 3/4, movimiento lento y grave, acento en el segundo tiempo; gran expresividad.</li><li><strong>Giga</strong>: 6/8 (o 12/8), movimiento rápido y continuo, a menudo en estilo fugado.</li></ul><p>Entre ellas, o después de la giga, se intercalaban <strong>danzas galantes</strong> y piezas de carácter: minué, gavota, bourrée, rigodón, passepied, loure, siciliana, musette, hornpipe, air, polonesa; también <strong>pavana</strong> y <strong>gallarda</strong> en la suite del Renacimiento tardío, y variaciones como la <strong>chacona</strong> o el <strong>pasacalle</strong>. Antes de las danzas solía ir un <strong>preludio</strong> y, en la suite francesa, una <strong>obertura</strong>.</p><p>La suite barroca admite dos disposiciones típicas: la <strong>suite francesa</strong> (allemande–courante–sarabande–giga, con piezas galantes) y la <strong>suite alemana</strong> (con preludio y ornamentación más libre). Bach, Händel, Couperin y Rameau cultivaron la forma; las suites de Bach para clave, violonchelo solo, violín solo y orquesta son su cima.</p>" },
+          { type: "table", head: ["Danza / pieza", "Compás", "Carácter", "Rasgo musical"], rows: [
+            ["<strong>Allemande</strong>", "4/4 (binario)", "Moderado, serio", "Comienzo anacrúsico, contrapunto fluido"],
+            ["<strong>Courante</strong>", "3/2 o 6/4", "Vivo, elegante", "Hemiolas, movimiento continuo"],
+            ["<strong>Sarabande</strong>", "3/4", "Lento, grave", "Acento en el segundo tiempo; ornamentación expresiva"],
+            ["<strong>Giga</strong>", "6/8, 12/8", "Rápido, danzante", "Texto fugado o imitativo, movimiento sin pausa"],
+            ["<strong>Minué</strong>", "3/4", "Elegante, moderado", "Danza de corte; a menudo con trío"],
+            ["<strong>Gavota</strong>", "4/4 (binario)", "Solemne, rítmico", "Comienzo en anacrusa de dos corcheas"],
+            ["<strong>Bourrée</strong>", "4/4 (binario)", "Alegre, saltarín", "Anacrusa de una negra, ritmo continuo"],
+            ["<strong>Siciliana</strong>", "6/8 o 12/8", "Pastoril, tranquilo", "Ritmo de corchea-puntillo-semicorchea"]
+          ] },
+          { type: "text", h: "La suite moderna y la casación", html: "<p>En los siglos XIX y XX la suite renace con dos sentidos:</p><ul><li><strong>Suite de ballet o de ópera</strong>: selección de números de una obra escénica, reunidos para concierto (por ejemplo, las suites de <em>El lago de los cisnes</em>, <em>Cascanueces</em>, <em>El pájaro de fuego</em>, <em>La arlesiana</em>, <em>Peer Gynt</em>, <em>Cuadros de una exposición</em> de Mussorgsky–Ravel).</li><li><strong>Suite original</strong>: obra de concierto en varios movimientos breves de carácter contrastante (Suite venezolana de Antonio Lauro, suite sinfónica, etc.).</li></ul><p>En el siglo XVIII, junto a la suite, existía la <strong>casación</strong> (o <strong>serenata</strong>, <strong>divertimento</strong>): un conjunto de piezas ligeras para varios instrumentos (a veces seis o más), con marchas, minués, rondós y variaciones; Mozart y Haydn escribieron divertimentos y serenatas. Es el antecedente directo de la sinfonía y del cuarteto.</p>" },
+          { type: "text", h: "La idea de lo cíclico", html: "<p>Kühn agrupa bajo la <strong>idea de lo cíclico</strong> todas las formas en que varias piezas o movimientos se integran en un todo:</p><ul><li><strong>Lied y ciclo de Lieder</strong>: serie de canciones sobre un hilo poético o musical (Beethoven, <em>El amor lejano</em>; Schubert, <em>La bella molinera</em>, <em>Viaje de invierno</em>; Schumann, <em>Amor de poeta</em>).</li><li><strong>Misa</strong>: ciclo de movimientos sobre el ordinario (Kyrie, Gloria, Credo, Sanctus, Agnus Dei).</li><li><strong>Sinfonía y sonata</strong>: ciclos de tres o cuatro movimientos; en la <strong>sonata cíclica</strong> romántica, un mismo tema retorna transformado en varios movimientos (Berlioz, Franck, Liszt, d'Indy).</li><li><strong>Variación y suite</strong>: ciclos sobre un tema o sobre un proyecto danzario.</li></ul><p>El procedimiento de la <strong>transformación cíclica</strong> consiste en presentar un tema en un movimiento y reutilizarlo transformado en los siguientes; proporciona unidad a obras de gran duración.</p>" },
+          { type: "note", tone: "clave", title: "Suite y sinfonía", html: "<p>La suite y la sinfonía son dos maneras de organizar un ciclo de movimientos: la suite agrupa <strong>piezas contrastantes</strong> (danzas o carácter), a menudo sin gran desarrollo; la sinfonía agrupa <strong>movimientos de gran forma</strong> (sonata, variación, rondó) en torno a un plan tonal y temático. El divertimento y la serenata del siglo XVIII son el eslabón entre ambas.</p>" },
+          { type: "note", tone: "fuente", title: "En las fuentes", html: "<p><strong>Kühn, Tratado de la forma musical, cap. H:</strong> la idea de lo cíclico (Lied y ciclo de Lieder, misa, sinfonía y sonata, variación, suite); cap. G: forma de pieza de suite. <strong>Zamacois, Curso de formas musicales, cap. IV (La Suite):</strong> la suite antigua y la moderna, constitución de la suite, forma de sus piezas, piezas características (allemande, courante, zarabanda, giga, rondó, loure, bourrée y rigodón, gavota, pavana, gallarda, minué, passepied, siciliana, chacona y pasacalle, musette, hornpipe), casación, serenata y divertimento.</p>" }
+        ],
+        exercises: [
+          { title: "Las cuatro danzas nucleares", prompt: "Ordena y describe brevemente las cuatro danzas del núcleo de la suite barroca.", hint: "Allemande (4/4, moderada), courante (ternaria, viva), sarabande (3/4, lenta), giga (6/8, rápida).", solution: "<p><strong>Allemande</strong>: 4/4, moderada, comienzo anacrúsico, contrapuntística. <strong>Courante</strong>: ternaria (3/2 o 6/4), viva y elegante, con hemiolas. <strong>Sarabande</strong>: 3/4, lenta y grave, acento en el segundo tiempo. <strong>Giga</strong>: 6/8 o 12/8, rápida, a menudo fugada. Suelen ir precedidas de preludio u obertura y pueden intercalar piezas galantes (minué, gavota, bourrée…).</p>" },
+          { title: "Suite moderna", prompt: "¿Qué es la suite moderna y cómo se forma? Cita dos ejemplos.", hint: "Selección de números de ballet u ópera para concierto; o suite original de concierto.", solution: "<p>La <strong>suite moderna</strong> (siglos XIX–XX) es una obra de varios movimientos contrastantes. Puede formarse como <strong>selección de números de un ballet o una ópera</strong> para concierto (suites de <em>El lago de los cisnes</em>, <em>Cascanueces</em>, <em>Peer Gynt</em>, <em>Cuadros de una exposición</em>) o como <strong>suite original</strong> de concierto (por ejemplo, la <em>Suite venezolana</em> de Antonio Lauro).</p>" },
+          { title: "Casación y divertimento", prompt: "¿Qué eran la casación, la serenata y el divertimento en el siglo XVIII?", hint: "Conjuntos de piezas ligeras para varios instrumentos, con marchas, minués, rondós; antecedente de la sinfonía y el cuarteto.", solution: "<p>Eran conjuntos de <strong>piezas ligeras</strong> (marchas, minués, rondós, variaciones) escritas para varios instrumentos y destinadas a celebraciones o al aire libre. Mozart y Haydn cultivaron el divertimento y la serenata; son el <strong>antecedente directo</strong> de la sinfonía y del cuarteto clásicos.</p>" }
+        ],
+        quiz: [
+          { q: "La danza lenta y grave en 3/4 de la suite barroca es…", options: ["la giga", "la sarabande", "la courante", "l'allemande"], answer: 1, explain: "La sarabande es lenta, en 3/4, con acento en el segundo tiempo y gran expresividad." },
+          { q: "La giga se caracteriza por…", options: ["compás 6/8 o 12/8 rápido y textura frecuentemente fugada", "compás 4/4 lento", "ser una danza española de 3/4", "ser una pieza vocal religiosa"], answer: 0, explain: "La giga es una danza rápida en 6/8 o 12/8, a menudo con escritura imitativa o fugada." },
+          { q: "La «sonata cíclica» es aquella en la que…", options: ["todos los movimientos tienen la misma forma", "un tema o temas comunes retornan transformados en varios movimientos", "hay un solo movimiento", "se suprime la tonalidad"], answer: 1, explain: "En la sonata (o sinfonía) cíclica del Romanticismo, temas presentados en un movimiento reaparecen transformados en los demás, dando unidad al ciclo." }
+        ],
+        takeaways: [
+          "Suite antigua: allemande, courante, sarabande y giga, con piezas galantes y preludio/obertura.",
+          "Suite moderna: selección de ballet/ópera o suite original de concierto.",
+          "Casación, serenata y divertimento: conjuntos de piezas ligeras del siglo XVIII, antecedentes de la sinfonía.",
+          "Lo cíclico: ciclo de Lieder, misa, sinfonía y sonata, variación, suite.",
+          "Transformación cíclica: temas comunes que retornan transformados entre movimientos."
         ]
       }
     ]

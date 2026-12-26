@@ -1,7 +1,7 @@
-﻿/* Módulo 6 · Contrapunto modal: el arte de la línea */
+/* Módulo 8 · Contrapunto modal: el arte de la línea */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
-  id: "m6", number: 6, title: "Contrapunto modal: el arte de la línea", color: "#2f5a8a",
+  id: "m6", number: 8, title: "Contrapunto modal: el arte de la línea", color: "#2f5a8a",
   tagline: "La polifonía del siglo XVI según Miguel Astor y Tomás Luis de Victoria: modos, reglas melódicas, especies 1:1, 2:1, 4:1 y retardos.",
   description: "El contrapunto es el arte de combinar melodías independientes. La Parte I de Contrapunto para Hoy estudia la polifonía modal del siglo XVI tomando como modelo a Tomás Luis de Victoria. Aquí aprendes el sistema modal y la música ficta, las reglas de construcción melódica, el modelo 1:1 (consonancias), el 2:1 (disonancias melódicas), el retardo (disonancias armónicas) y el modelo 4:1 (cambiata y anticipación). Es el fundamento para el contrapunto libre, imitado y tonal de los módulos siguientes.",
   sourceIds: ["contrapunto"],

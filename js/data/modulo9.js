@@ -1,7 +1,7 @@
-﻿/* Módulo 9 · Contrapunto y armonía del siglo XX */
+/* Módulo 13 · Contrapunto y armonía del siglo XX */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
-  id: "m9", number: 9, title: "Contrapunto y armonía del siglo XX", color: "#3f4654",
+  id: "m9", number: 13, title: "Contrapunto y armonía del siglo XX", color: "#3f4654",
   tagline: "De la crisis de la tonalidad al serialismo: ampliaciones, diatonismo libre, atonalismo, dodecafonismo, Bartók, Hindemith y Messiaen.",
   description: "El siglo XX rompe con el centro tonal y ensaya nuevos sistemas de organización. Este módulo estudia, por un lado, la evaluación de la práctica común y sus ampliaciones (Piston, caps. 29–32: nuevas escalas, acordes extendidos, cromatismo extendido) y, por otro, la Parte III de Contrapunto para Hoy: el diatonismo libre de Stravinski y Shostakóvich, la libertad del atonalismo y la teoría de conjuntos, el rigor del dodecafonismo, el estilo imposible de Bartók, el sistema de Hindemith y el lenguaje de Messiaen.",
   sourceIds: ["contrapunto", "piston"],

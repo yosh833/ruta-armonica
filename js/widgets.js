@@ -1198,9 +1198,245 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /*  12. Taller de contrapunto: especies sobre un cantus firmus          */
+  /* ------------------------------------------------------------------ */
+  const CP_CF = [50, 53, 52, 50, 55, 53, 57, 55, 53, 52, 50];
+  const CP_CFP = ["D3", "F3", "E3", "D3", "G3", "F3", "A3", "G3", "F3", "E3", "D3"];
+  const CP_CFN = ["Re3", "Fa3", "Mi3", "Re3", "Sol3", "Fa3", "La3", "Sol3", "Fa3", "Mi3", "Re3"];
+  const CP_SCALE = [62, 64, 65, 67, 69, 71, 72, 74];
+  const CP_PITCH = { 62: "D4", 64: "E4", 65: "F4", 67: "G4", 69: "A4", 71: "B4", 72: "C5", 74: "D5" };
+  const CP_NAMES = { 62: "Re4", 64: "Mi4", 65: "Fa4", 67: "Sol4", 69: "La4", 71: "Si4", 72: "Do5", 74: "Re5" };
+  const CP_MODELS = {
+    1: [69, 62, 64, 65, 67, 69, 65, 67, 69, 71, 74],
+    2: [74, 71, 69, 71, 72, 71, 74, 72, 71, 67, 69, 67, 65, 65, 64, 62, 65, 69, 67, 69, 71, 74],
+    3: [62, 64, 65, 67, 69, 67, 65, 69, 67, 65, 64, 67, 65, 62, 69, 65, 64, 64, 67, 74, 69, 71, 72, 71, 69, 65, 64, 64, 67, 64, 71, 69, 69, 67, 65, 69, 67, 72, 71, 72, 74, 72, 71, 74]
+  };
+  const cpTwelve = x => ((x % 12) + 12) % 12;
+  const cpSgn = x => Math.sign(x);
+  const cpCons = (a, b) => [0, 3, 4, 7, 8, 9].includes(Math.abs(a - b) % 12);
+  const cpPerf = (a, b) => { const s = Math.abs(a - b) % 12; return s === 0 || s === 7; };
+  const cpLeapOk = (a, b) => { const d = Math.abs(a - b); return d !== 6 && d !== 10 && d !== 11 && d <= 12; };
+
+  function cpCheck(species, cp) {
+    const n = CP_CF.length, need = species === 1 ? n : species === 2 ? n * 2 : n * 4;
+    const per = species === 1 ? 1 : species === 2 ? 2 : 4;
+    const out = [];
+    if (cp.length !== need || cp.some(x => x == null)) return [{ type: "err", t: "Falta completar la línea: aún hay posiciones vacías." }];
+    const where = pos => `compás ${Math.floor(pos / per) + 1}${per > 1 ? ", nota " + ((pos % per) + 1) : ""}`;
+    const par = (i1, i2, noteA, noteB, cls) => out.push({ type: "err", t: `Compases ${i1 + 1}–${i2 + 1}: ${cls === 0 ? "octavas" : "quintas"} paralelas entre el contrapunto y el cantus (${CP_PITCH[noteA]}–${CP_PITCH[noteB]}).` });
+    if (species === 1) {
+      for (let i = 0; i < n; i++) if (!cpCons(cp[i], CP_CF[i])) out.push({ type: "err", t: `Compás ${i + 1}: ${CP_NAMES[cp[i]]} no es consonancia con el cantus ${CP_CFN[i]}.` });
+      if (!cpPerf(cp[0], CP_CF[0])) out.push({ type: "err", t: "El primer sonido debe formar consonancia perfecta (octava, quinta o unísono) con el cantus." });
+      if ((cp[n - 1] - CP_CF[n - 1]) % 12 !== 0) out.push({ type: "err", t: "La última nota debe ser la octava de la tónica (Re)." });
+      for (let i = 0; i < n - 1; i++) {
+        const d1 = cpSgn(cp[i + 1] - cp[i]), d2 = cpSgn(CP_CF[i + 1] - CP_CF[i]);
+        if (d1 !== 0 && d1 === d2 && cpPerf(cp[i], CP_CF[i]) && cpPerf(cp[i + 1], CP_CF[i + 1]) && cpTwelve(cp[i] - CP_CF[i]) === cpTwelve(cp[i + 1] - CP_CF[i + 1])) par(i, i + 1, cp[i], cp[i + 1], cpTwelve(cp[i] - CP_CF[i]));
+        if (!cpLeapOk(cp[i], cp[i + 1])) out.push({ type: "err", t: `Compás ${i + 1}–${i + 2}: salto melódico no admitido (${CP_NAMES[cp[i]]} → ${CP_NAMES[cp[i + 1]]}).` });
+      }
+    } else if (species === 2) {
+      const strong = []; for (let i = 0; i < n; i++) strong.push(cp[2 * i]);
+      for (let i = 0; i < n; i++) {
+        const s = cp[2 * i], w = cp[2 * i + 1];
+        if (!cpCons(s, CP_CF[i])) out.push({ type: "err", t: `Compás ${i + 1}, blanca 1 (parte fuerte): ${CP_NAMES[s]} es disonancia con ${CP_CFN[i]}.` });
+        if (i < n - 1 && !cpCons(w, CP_CF[i])) {
+          const nx = cp[2 * (i + 1)];
+          if (!(Math.abs(w - s) <= 2 && Math.abs(nx - w) <= 2)) out.push({ type: "err", t: `Compás ${i + 1}, blanca 2: ${CP_NAMES[w]} es disonancia y no entra y sale por grado conjunto.` });
+        }
+      }
+      if (!cpPerf(cp[0], CP_CF[0])) out.push({ type: "err", t: "El primer sonido debe formar consonancia perfecta con el cantus." });
+      if ((cp[need - 1] - CP_CF[n - 1]) % 12 !== 0) out.push({ type: "err", t: "La última nota debe ser la octava de la tónica (Re)." });
+      for (let i = 0; i < n - 1; i++) {
+        const d1 = cpSgn(strong[i + 1] - strong[i]), d2 = cpSgn(CP_CF[i + 1] - CP_CF[i]);
+        if (d1 !== 0 && d1 === d2 && cpPerf(strong[i], CP_CF[i]) && cpPerf(strong[i + 1], CP_CF[i + 1]) && cpTwelve(strong[i] - CP_CF[i]) === cpTwelve(strong[i + 1] - CP_CF[i + 1])) par(i, i + 1, strong[i], strong[i + 1], cpTwelve(strong[i] - CP_CF[i]));
+      }
+      for (let i = 0; i < need - 1; i++) if (!cpLeapOk(cp[i], cp[i + 1])) out.push({ type: "err", t: `${where(i)}: salto melódico no admitido (${CP_NAMES[cp[i]]} → ${CP_NAMES[cp[i + 1]]}).` });
+    } else {
+      const struct = [];
+      for (let i = 0; i < n; i++) {
+        const b = [cp[4 * i], cp[4 * i + 1], cp[4 * i + 2], cp[4 * i + 3]];
+        if (!cpCons(b[0], CP_CF[i])) out.push({ type: "err", t: `Compás ${i + 1}, negra 1 (fuerte): ${CP_NAMES[b[0]]} es disonancia con ${CP_CFN[i]}.` });
+        if (!cpCons(b[2], CP_CF[i])) out.push({ type: "err", t: `Compás ${i + 1}, negra 3 (fuerte): ${CP_NAMES[b[2]]} es disonancia con ${CP_CFN[i]}.` });
+        for (const k of [1, 3]) {
+          if (!cpCons(b[k], CP_CF[i])) {
+            const prev = b[k - 1], nxt = k === 1 ? b[2] : (i < n - 1 ? cp[4 * (i + 1)] : null);
+            if (nxt == null) out.push({ type: "err", t: `Compás ${i + 1}, nota 4: la última nota debe ser consonancia perfecta.` });
+            else if (!(Math.abs(b[k] - prev) <= 2 && Math.abs(nxt - b[k]) <= 2)) out.push({ type: "err", t: `Compás ${i + 1}, negra ${k + 1}: ${CP_NAMES[b[k]]} es disonancia y no entra y sale por grado conjunto.` });
+          }
+        }
+        struct.push([b[0], CP_CF[i]], [b[2], CP_CF[i]]);
+      }
+      if (!cpPerf(cp[0], CP_CF[0])) out.push({ type: "err", t: "El primer sonido debe formar consonancia perfecta con el cantus." });
+      if ((cp[need - 1] - CP_CF[n - 1]) % 12 !== 0) out.push({ type: "err", t: "La última nota debe ser la octava de la tónica (Re)." });
+      for (let i = 0; i < struct.length - 1; i++) {
+        const [a1, c1] = struct[i], [a2, c2] = struct[i + 1];
+        const d1 = cpSgn(a2 - a1), d2 = cpSgn(c2 - c1);
+        if (d1 !== 0 && d1 === d2 && cpPerf(a1, c1) && cpPerf(a2, c2) && cpTwelve(a1 - c1) === cpTwelve(a2 - c2)) out.push({ type: "err", t: `Partes fuertes ${i + 1}–${i + 2}: ${cpTwelve(a1 - c1) === 0 ? "octavas" : "quintas"} paralelas (${CP_PITCH[a1]}–${CP_PITCH[a2]}).` });
+      }
+      for (let i = 0; i < need - 1; i++) if (!cpLeapOk(cp[i], cp[i + 1])) out.push({ type: "err", t: `${where(i)}: salto melódico no admitido (${CP_NAMES[cp[i]]} → ${CP_NAMES[cp[i + 1]]}).` });
+    }
+    if (!out.length) {
+      let contrary = 0, links = 0;
+      for (let i = 0; i < n - 1; i++) {
+        const c1 = species === 1 ? cp[i] : species === 2 ? cp[2 * i] : cp[4 * i];
+        const c2 = species === 1 ? cp[i + 1] : species === 2 ? cp[2 * (i + 1)] : cp[4 * (i + 1)];
+        const d1 = cpSgn(c2 - c1), d2 = cpSgn(CP_CF[i + 1] - CP_CF[i]);
+        if (d1 !== 0 && d2 !== 0) { links++; if (d1 === -d2) contrary++; }
+      }
+      out.push({ type: "ok", t: "¡Línea correcta! Sin disonancias mal tratadas, sin paralelas y con comienzo y final en consonancia perfecta." });
+      out.push({ type: "ok", t: `Movimiento contrario con el cantus en ${contrary} de ${links} enlaces con movimiento.` });
+      if (contrary / Math.max(1, links) < 0.4) out.push({ type: "warn", t: "Predomina el movimiento directo: para un estilo más elegante, busca más movimiento contrario." });
+    }
+    return out;
+  }
+
+  function contrapunto(el, props) {
+    props = props || {};
+    let sp = props.species || 1;
+    let cp = new Array(CP_CF.length * (sp === 1 ? 1 : sp === 2 ? 2 : 4)).fill(null);
+    let cur = 0;
+    const spNeed = s => CP_CF.length * (s === 1 ? 1 : s === 2 ? 2 : 4);
+    const spDur = s => s === 1 ? 4 : s === 2 ? 2 : 1;
+    const spDesc = {
+      1: "Primera especie (1:1): una redonda contra cada redonda del cantus firmus. Todo debe ser consonante; empieza y termina en consonancia perfecta y evita quintas u octavas paralelas.",
+      2: "Segunda especie (2:1): dos blancas por cada redonda del cantus. La blanca del tiempo fuerte debe ser consonante; la del tiempo débil puede ser disonante si entra y sale por grado conjunto (nota de paso o florecillo).",
+      3: "Tercera especie (4:1): cuatro negras por redonda. Las negras 1.ª y 3.ª (partes fuertes) deben ser consonantes; las débiles pueden ser disonantes si van por grado conjunto."
+    };
+    el.innerHTML = `
+      <div class="w-keys cp-tabs" data-x="tabs"></div>
+      <p class="w-hint cp-desc" data-x="desc" style="margin:8px 0 10px"></p>
+      <div class="w-panel cp-staff-wrap"><div data-x="staff"></div></div>
+      <div class="cp-slots" data-x="slots"></div>
+      <div class="cp-entry">
+        <div class="w-field"><span>Nota para la posición actual <em data-x="pos" style="font-style:normal;color:var(--ink)"></em></span>
+          <div class="w-keys cp-palette" data-x="palette"></div>
+        </div>
+        <div class="w-actions" style="margin-top:10px">
+          <button type="button" class="btn xs soft" data-x="undo">← Borrar última</button>
+          <button type="button" class="btn xs ghost" data-x="reset">Reiniciar</button>
+          <button type="button" class="btn sm primary" data-x="check">Comprobar</button>
+          <button type="button" class="btn sm soft" data-x="model">Solución modelo</button>
+        </div>
+      </div>
+      <div class="sp-fb" data-x="fb"></div>
+      <div class="w-hint">Cantus firmus en modo dórico sobre Re (Re3 → Re3, once redondas). El contrapunto se mueve entre Re4 y Re5. Las soluciones modelo son una propuesta válida entre otras muchas: cualquier línea que cumpla las reglas es aceptable.</div>`;
+    const tabsEl = $('[data-x="tabs"]', el), staffEl = $('[data-x="staff"]', el), slotsEl = $('[data-x="slots"]', el),
+      palEl = $('[data-x="palette"]', el), fbEl = $('[data-x="fb"]', el), posEl = $('[data-x="pos"]', el);
+    function renderStaff() {
+      const need = spNeed(sp), d = spDur(sp);
+      const ev = [];
+      for (let i = 0; i < need; i++) ev.push(cp[i] != null ? { n: [CP_PITCH[cp[i]]], d } : { rest: true, d });
+      const cfEv = CP_CFP.map(p => ({ n: [p], d: 4 }));
+      const spec = { staves: [{ clef: "treble", events: ev, stem: "up" }, { clef: "bass", events: cfEv, stem: "down" }], barLabels: CP_CF.map((_, i) => String(i + 1)) };
+      try { const svg = window.Staff.render(spec); staffEl.innerHTML = ""; staffEl.appendChild(svg); } catch (e) { staffEl.innerHTML = '<p class="w-hint">No se pudo dibujar el pentagrama.</p>'; }
+    }
+    function paint() {
+      tabsEl.innerHTML = [[1, "1.ª especie (1:1)"], [2, "2.ª especie (2:1)"], [3, "3.ª especie (4:1)"]].map(([s, t]) => `<button type="button" class="key-chip ${s === sp ? "on" : ""}" data-sp="${s}">${t}</button>`).join("");
+      $$("[data-sp]", tabsEl).forEach(b => b.addEventListener("click", () => { sp = +b.dataset.sp; cp = new Array(spNeed(sp)).fill(null); cur = 0; fbEl.innerHTML = ""; paint(); }));
+      $('[data-x="desc"]', el).textContent = spDesc[sp];
+      const per = sp === 1 ? 1 : sp === 2 ? 2 : 4;
+      slotsEl.innerHTML = CP_CF.map((cf, b) => {
+        let inner = "";
+        for (let k = 0; k < per; k++) { const idx = b * per + k; inner += `<span class="cp-slot ${idx === cur && cur < cp.length ? "cur" : ""} ${cp[idx] != null ? "fill" : ""}">${cp[idx] != null ? CP_NAMES[cp[idx]] : "—"}</span>`; }
+        return `<div class="cp-bar"><b>${b + 1}</b><span class="cp-cf">${CP_CFN[b]}</span>${inner}</div>`;
+      }).join("");
+      palEl.innerHTML = CP_SCALE.map(m => `<button type="button" class="key-chip cp-key" data-m="${m}">${CP_NAMES[m]}</button>`).join("");
+      $$(".cp-key", palEl).forEach(b => b.addEventListener("click", () => enter(+b.dataset.m)));
+      posEl.textContent = cur < cp.length ? `(${sp === 1 ? "compás " + (cur + 1) : "compás " + (Math.floor(cur / per) + 1) + ", nota " + ((cur % per) + 1)})` : "(línea completa)";
+      renderStaff();
+    }
+    function enter(m) {
+      if (cur >= cp.length) { fbEl.innerHTML = `<div class="sp-msg warn">La línea ya está completa: pulsa «Comprobar», «Borrar última» o «Reiniciar».</div>`; return; }
+      cp[cur] = m; cur++; fbEl.innerHTML = ""; paint();
+    }
+    $('[data-x="undo"]', el).addEventListener("click", () => {
+      let last = cur - 1; while (last >= 0 && cp[last] == null) last--;
+      if (last < 0) return; cp[last] = null; cur = last; fbEl.innerHTML = ""; paint();
+    });
+    $('[data-x="reset"]', el).addEventListener("click", () => { cp = new Array(spNeed(sp)).fill(null); cur = 0; fbEl.innerHTML = ""; paint(); });
+    $('[data-x="check"]', el).addEventListener("click", () => {
+      const res = cpCheck(sp, cp);
+      fbEl.innerHTML = res.slice(0, 12).map(r => `<div class="sp-msg ${r.type === "err" ? "err" : r.type === "ok" ? "ok" : "warn"}">${r.t}</div>`).join("");
+    });
+    $('[data-x="model"]', el).addEventListener("click", () => {
+      cp = CP_MODELS[sp].slice(); cur = cp.length;
+      fbEl.innerHTML = `<div class="sp-msg ok">Solución modelo cargada. Pulsa «Comprobar» para ver el análisis o «Reiniciar» para intentarlo de nuevo.</div>`;
+      paint();
+    });
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  13. Práctica de fuga                                               */
+  /* ------------------------------------------------------------------ */
+  const FUGA_POOL = [
+    { q: "¿Cuál de estas condiciones NO es propia del sujeto de una fuga escolar?", options: ["Que sea breve y con personalidad", "Que tenga una dirección tonal clara", "Que sea lo más largo y cromático posible", "Que permita el desarrollo y la imitación"], answer: 2, explain: "El sujeto debe ser breve (2–4 compases), con personalidad y buena dirección tonal; la longitud y el cromatismo excesivos dificultan la respuesta y los episodios." },
+    { q: "La respuesta real es…", options: ["una transposición exacta del sujeto", "una imitación con mutaciones para mantenerse en la tonalidad", "el contrapunto que acompaña al sujeto", "la última entrada de la fuga"], answer: 0, explain: "La respuesta real transpone el sujeto sin cambiar intervalos. La tonal introduce mutaciones (cambios de intervalo) para no abandonar la tonalidad." },
+    { q: "Las diferencias de intervalos entre la respuesta tonal y el sujeto se llaman…", options: ["modulaciones", "mutaciones", "divertimentos", "estrechos"], answer: 1, explain: "Zamacois y Gedalge llaman mutaciones a las alteraciones de intervalo que sufre el sujeto en la respuesta tonal." },
+    { q: "Un sujeto que comienza en la tónica y salta inmediatamente a la dominante suele recibir…", options: ["respuesta real", "respuesta tonal", "un estrecho", "un pedal de tónica"], answer: 1, explain: "La regla clásica pide responder a la dominante con la tónica (mutación), es decir, respuesta tonal, para no afianzar demasiado pronto la tonalidad de la dominante." },
+    { q: "En la fuga escolar de tipo francés, el orden de las cuatro entradas de la exposición es…", options: ["S – S – R – R", "S – R – S – R", "R – S – R – S", "S – R – R – S"], answer: 1, explain: "El tipo francés expone cuatro entradas alternando sujeto y respuesta: S–R–S–R, cada una en una voz distinta." },
+    { q: "¿Qué es un episodio o divertimento en la fuga?", options: ["Una entrada del sujeto en el tono principal", "Un pasaje entre entradas, construido con material temático y a menudo modulante", "Un acorde de séptima disminuida", "El acorde final de la fuga"], answer: 1, explain: "En la fuga, el episodio (que Gedalge llama divertimento) une las entradas, elabora motivos del sujeto o del contrasujeto y prepara la tonalidad de la entrada siguiente." },
+    { q: "Un estrecho se produce cuando…", options: ["la fuga cambia de compás", "una entrada comienza antes de que termine la anterior", "el pedal de dominante se prolonga demasiado", "el sujeto se presenta en pianissimo"], answer: 1, explain: "El estrecho superpone entradas: la nueva entrada ataca antes de que acabe la anterior. Cuanto más próxima es la entrada, más cerrado es el estrecho." },
+    { q: "¿Qué transformación del sujeto duplica la duración de todas sus figuras?", options: ["La disminución", "El movimiento contrario", "El retrógrado", "La aumentación"], answer: 3, explain: "En la aumentación cada valor se duplica (negras → blancas, blancas → redondas); en la disminución se reduce a la mitad; el contrario invierte los intervalos; el retrógrado lee la melodía al revés." },
+    { q: "La sección de la fuga que tiene una estructura fija y estable es…", options: ["la exposición", "la sección media", "la reexposición", "el pedal final"], answer: 0, explain: "La exposición es la única sección con un plan fijo: cada voz entra con el sujeto o la respuesta. Las demás son más libres." },
+    { q: "La contraexposición es…", options: ["la repetición del contrasujeto en el mismo tono", "una segunda exposición, con nuevas entradas del sujeto o la respuesta", "el pedal de tónica del final", "un tipo de estrecho por movimiento contrario"], answer: 1, explain: "Gedalge llama contraexposición a una segunda exposición de la fuga; en ella el sujeto y la respuesta vuelven a presentarse, a menudo con cambios de voz, orden o tonalidad." },
+    { q: "En la fuga, el pedal de dominante suele emplearse…", options: ["al principio de la exposición", "en la sección final, para preparar la cadencia conclusiva", "en lugar del contrasujeto", "solo en las fugas a dos voces"], answer: 1, explain: "El pedal de dominante sostiene la dominante en el bajo mientras la armonía se mueve por encima; crea tensión y prepara la conclusión (la cadencia final)." },
+    { q: "¿Qué tonalidades se emplean preferentemente en la sección media de la fuga?", options: ["Tonalidades muy lejanas sin relación", "Tonalidades vecinas (relativo, supertónica, subdominante, dominante…)", "Solo la tonalidad principal", "Cualquiera, sin importar el plan tonal"], answer: 1, explain: "Las entradas de la sección media recorren tonalidades vecinas; las modulaciones se preparan con los divertimentos, sin agotar el tono de la próxima entrada." },
+    { q: "En Gedalge, ¿cuál es el papel del contrasujeto?", options: ["Es obligatorio y siempre único", "Es opcional; acompaña al sujeto o a la respuesta y puede ser reconocido y reutilizado", "Sustituye al sujeto en la reexposición", "Es un pedal de dominante"], answer: 1, explain: "El contrasujeto es un contrapunto característico, opcional, que acompaña al sujeto o a la respuesta; puede haber varios (hasta n–1) y también tratarse en estrecho." },
+    { q: "¿Cuál es el orden de trabajo más razonable para componer una fuga?", options: ["Empezar por el estrecho final y luego inventar el sujeto", "Sujeto → respuesta → contrasujeto → divertimentos → estrechos → plan y realización", "Elegir el pedal y después el sujeto", "Escribir primero todos los episodios"], answer: 1, explain: "Gedalge ordena el trabajo desde el sujeto y la respuesta hacia el contrasujeto, los divertimentos, los estrechos y el plan general antes de la realización definitiva." },
+    { q: "La fuga con dos sujetos se llama…", options: ["doble fuga", "fugueta", "fugado", "contrafuga"], answer: 0, explain: "La doble fuga tiene dos sujetos, expuestos por separado y luego combinados o presentados simultáneamente desde el comienzo. La fugueta es una fuga breve." },
+    { q: "Un pasaje de estilo fugado dentro de una sonata o de una misa, sin ser una fuga independiente, se denomina…", options: ["fuga escolástica", "fugado o estilo fugado", "contraexposición", "divertimento"], answer: 1, explain: "El fugado o estilo fugado es una textura imitativa que aparece dentro de una obra mayor; la fugueta es una fuga breve e independiente." }
+  ];
+
+  function fuga(el, props) {
+    props = props || {};
+    const ROUND = 8;
+    let items = [], idx = 0, score = 0, answered = false;
+    function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    el.innerHTML = `
+      <div class="fq-top"><span class="chip accent" data-x="prog"></span><span class="chip ok" data-x="score"></span></div>
+      <div class="fq-q" data-x="q"></div>
+      <div class="fq-opts" data-x="opts"></div>
+      <div class="fq-fb" data-x="fb"></div>
+      <div class="w-actions" style="margin-top:10px"><button type="button" class="btn sm soft" data-x="next">Siguiente pregunta →</button><button type="button" class="btn sm ghost" data-x="restart">Nueva ronda</button></div>
+      <div class="w-hint">Ocho preguntas al azar de un banco de ${FUGA_POOL.length} sobre el sujeto, la respuesta, el contrasujeto, los episodios o divertimentos, los estrechos y el plan de la fuga. Cada respuesta se corrige al instante.</div>`;
+    const qEl = $('[data-x="q"]', el), optsEl = $('[data-x="opts"]', el), fbEl = $('[data-x="fb"]', el), nextBtn = $('[data-x="next"]', el);
+    function start() { items = shuffle(FUGA_POOL).slice(0, ROUND); idx = 0; score = 0; answered = false; nextBtn.hidden = true; show(); }
+    function show() {
+      if (idx >= items.length) { finish(); return; }
+      answered = false; nextBtn.hidden = true; fbEl.innerHTML = "";
+      const it = items[idx];
+      $('[data-x="prog"]', el).textContent = `Pregunta ${idx + 1} de ${items.length}`;
+      $('[data-x="score"]', el).textContent = `Aciertos: ${score}`;
+      qEl.textContent = it.q;
+      optsEl.innerHTML = it.options.map((o, i) => `<button type="button" class="fq-opt" data-o="${i}">${o}</button>`).join("");
+      $$(".fq-opt", optsEl).forEach(b => b.addEventListener("click", () => pick(+b.dataset.o)));
+    }
+    function pick(oi) {
+      if (answered) return; answered = true;
+      const it = items[idx];
+      const btns = $$(".fq-opt", optsEl);
+      btns.forEach((b, i) => { b.disabled = true; if (i === it.answer) b.classList.add("ok"); else if (i === oi) b.classList.add("bad"); });
+      const ok = oi === it.answer; if (ok) score++;
+      fbEl.innerHTML = `<div class="sp-msg ${ok ? "ok" : "err"}">${ok ? "✓ Correcto. " : "✗ Respuesta incorrecta. "}${it.explain}</div>`;
+      $('[data-x="score"]', el).textContent = `Aciertos: ${score}`;
+      nextBtn.hidden = false; nextBtn.textContent = idx === items.length - 1 ? "Ver resultado →" : "Siguiente pregunta →";
+    }
+    function finish() {
+      $('[data-x="prog"]', el).textContent = "Ronda completada";
+      qEl.textContent = score === items.length ? "¡Excelente! Dominas la estructura de la fuga." : score >= 6 ? "Muy buen resultado: repasa los puntos fallados." : "Conviene releer el módulo de fuga y volver a intentarlo.";
+      optsEl.innerHTML = "";
+      fbEl.innerHTML = `<div class="sp-msg ${score >= 6 ? "ok" : "warn"}">Resultado: ${score} de ${items.length} respuestas correctas.</div>`;
+      nextBtn.hidden = true;
+    }
+    nextBtn.addEventListener("click", () => { idx++; show(); });
+    $('[data-x="restart"]', el).addEventListener("click", start);
+    start();
+  }
+
+  /* ------------------------------------------------------------------ */
   /*  Montaje                                                            */
   /* ------------------------------------------------------------------ */
-  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta };
+  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta, contrapunto, fuga };
   function mountAll(root) {
     $$("[data-widget]", root).forEach(holder => {
       if (holder.dataset.mounted === "1") return;

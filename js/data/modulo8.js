@@ -1,7 +1,7 @@
-﻿/* Módulo 8 · Contrapunto tonal: Bach como modelo */
+/* Módulo 11 · Contrapunto tonal: Bach como modelo */
 window.COURSE_MODULES = window.COURSE_MODULES || [];
 window.COURSE_MODULES.push({
-  id: "m8", number: 8, title: "Contrapunto tonal: Bach como modelo", color: "#7a3f6d",
+  id: "m8", number: 11, title: "Contrapunto tonal: Bach como modelo", color: "#7a3f6d",
   tagline: "Coral a cuatro voces, armonización de corales, minueto, imitación y contrapunto invertible, contrapunto libre instrumental e invención a dos voces.",
   description: "La Parte II de Contrapunto para Hoy toma a Johann Sebastian Bach como modelo. En la música tonal, la armonía funcional y el contrapunto se imbrican: las voces son líneas melódicas, pero cada acorde cumple una función. Este módulo estudia el coral a cuatro voces, el procedimiento para armonizar corales, el minueto y la forma instrumental, la imitación y el contrapunto invertible, el contrapunto libre instrumental y el estilo fugado de las invenciones a dos voces. Se complementa con Piston (cap. 13 y apéndice sobre corales).",
   sourceIds: ["contrapunto", "piston"],

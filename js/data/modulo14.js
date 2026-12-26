@@ -1,10 +1,10 @@
-/* Módulo 14 · Orquestación: la orquesta y sus familias (Walter Piston, Orquestación) */
+/* Módulo 17 · Orquestación: la orquesta y sus familias (Walter Piston, Orquestación) */
 (function () {
   "use strict";
 
   window.COURSE_MODULES = window.COURSE_MODULES || [];
   window.COURSE_MODULES.push({
-    id: "m14", number: 14, title: "Orquestación: la orquesta y sus familias", color: "#a06a2c",
+    id: "m14", number: 17, title: "Orquestación: la orquesta y sus familias", color: "#a06a2c",
     tagline: "Orquestación según Walter Piston: los instrumentos y sus técnicas, las familias de la orquesta, los tipos de textura y los problemas de orquestación.",
     description: "Módulo de orquestación basado en Orquestación de Walter Piston (traducción de Ramón Barce, Llorenç Barber y Alicia Perris; Real Musical, Madrid; original de 1955). Recorre las tres partes de la obra: (I) los instrumentos de la orquesta —cuerdas (violín, viola, violonchelo, contrabajo), maderas (flauta y afines, oboe y afines, clarinete y afines, fagot y contrafagot), metales (trompa, trompeta, trombón, tuba), percusión, arpa e instrumentos de teclado— con su construcción, extensión, transposición, técnicas de ejecución y efectos de color; (II) el análisis de la orquestación a través de siete tipos de textura (unísono orquestal, melodía con acompañamiento, melodía secundaria, escritura a varias voces, textura contrapuntística, acordes y textura compleja); y (III) los problemas de orquestación (orquestar una melodía, fondo y acompañamiento, orquestación de acordes, voz principal y contrapunto). Un complemento instrumental a los módulos de armonía, contrapunto y formas musicales.",
     sourceIds: ["orquestacion"],
