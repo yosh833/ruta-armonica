@@ -24,6 +24,68 @@
   });
   const TOTAL_MINUTES = ALL_LESSONS.reduce((a, l) => a + (l.minutes || 25), 0);
 
+  /* ------------------------------------------------------------------ */
+  /*  Periodos y certificados simbólicos                                 */
+  /* ------------------------------------------------------------------ */
+  const PERIODS = [
+    {
+      id: "p1", roman: "I", color: "#8a6f4d",
+      name: "Fundamentos y armonía tonal",
+      short: "Fundamentos y armonía tonal",
+      tagline: "Leer, oír, armonizar y analizar: de las tríadas a los acordes extendidos.",
+      description: "Del lenguaje de la música a la armonía cromática y extendida: ritmo, lectura, escalas, tríadas, conducción de voces, frase y cadencia, séptima de dominante, tríadas secundarias y acordes extendidos, con la Armonía I y II de Violeta Lárez como columna, el marco de Piston y la forma musical de Kühn.",
+      certText: "por completar las lecciones y los módulos del Periodo I, dedicados a los fundamentos del lenguaje musical y a la armonía tonal, desde la tríada y la conducción de voces hasta la séptima de dominante, las tríadas secundarias y los acordes extendidos.",
+      modules: ["m0", "m1", "m2", "m3", "m4", "m5"]
+    },
+    {
+      id: "p2", roman: "II", color: "#7a3f6d",
+      name: "Armonía práctica y contrapunto",
+      short: "Armonía práctica y contrapunto",
+      tagline: "Del cromatismo a la polifonía: Rimsky-Korsakov, Chopin y el arte de la línea.",
+      description: "La armonía en acción y el arte de la polifonía: armonía práctica según Rimsky-Korsakov, cromatismo tardorromántico y análisis en Chopin (De la Motte, Damschroder y Schoenberg), contrapunto modal, las cinco especies del contrapunto severo, del contrapunto florido al motete y el contrapunto tonal de Bach como modelo.",
+      certText: "por completar las lecciones y los módulos del Periodo II, dedicados a la armonía práctica de Rimsky-Korsakov, la armonía tardorromántica y el análisis en Chopin, y el contrapunto modal, severo, florido, imitativo y tonal.",
+      modules: ["m11", "m15", "m6", "m10", "m7", "m8"]
+    },
+    {
+      id: "p3", roman: "III", color: "#3f7a5e",
+      name: "Fuga, formas musicales y siglo XX",
+      short: "Fuga, formas y siglo XX",
+      tagline: "Construir fugas, reconocer formas y comprender la música del siglo XX.",
+      description: "La arquitectura de la música: taller de fuga según Gedalge, contrapunto y armonía del siglo XX (Astor, Piston y Schoenberg), la forma musical como proceso y análisis (Kühn, Schoenberg y Pla Llacer), las formas musicales de Zamacois (frase, fuga, variación, suite, sonata, sinfonía, concierto, ópera) y la teoría de las funciones formales de Caplin.",
+      certText: "por completar las lecciones y los módulos del Periodo III, dedicados a la fuga, al contrapunto y la armonía del siglo XX, a los principios de la forma musical, a las formas musicales de Zamacois y a la teoría de las funciones formales de Caplin.",
+      modules: ["m17", "m9", "m16", "m12", "m13", "m19"]
+    },
+    {
+      id: "p4", roman: "IV", color: "#b0622c",
+      name: "Orquestación, repertorios, jazz y creación",
+      short: "Orquestación, jazz y creación",
+      tagline: "Llevar la música a la orquesta, al jazz, a la canción y al arreglo.",
+      description: "La música en su contexto y en la práctica: orquestación según Piston, música venezolana y latinoamericana (Lengwinat, Alirio Díaz, Gómez y Rodríguez), armonía del jazz de Berklee, composición y arreglo musical del material a la partitura y composición y arreglo de música popular con el método de Alchourrón.",
+      certText: "por completar las lecciones y los módulos del Periodo IV, dedicados a la orquestación, a la música venezolana y latinoamericana, a la armonía del jazz de Berklee y a la composición y el arreglo general y de música popular.",
+      modules: ["m14", "m18", "m20", "m21", "m22"]
+    }
+  ];
+  PERIODS.forEach(p => {
+    p.moduleList = p.modules.map(id => MODULES.find(m => m.id === id)).filter(Boolean);
+    p.lessonList = [];
+    p.moduleList.forEach(m => { m.period = p; m.lessons.forEach(l => p.lessonList.push(l)); });
+    p.minutes = p.lessonList.reduce((a, l) => a + (l.minutes || 25), 0);
+    p.modCount = p.moduleList.length;
+    p.lessonCount = p.lessonList.length;
+  });
+  const COURSE_TARGET = {
+    id: "curso", roman: "★", color: "#7d2b36", isCourse: true,
+    name: "Armonía, contrapunto, formas, jazz y música popular",
+    short: "Curso completo",
+    tagline: "Todos los periodos, todos los módulos, todas las lecciones.",
+    description: "El recorrido completo de Ruta Armónica: de los fundamentos del lenguaje musical a la composición y el arreglo de música popular, pasando por la armonía tonal y cromática, el contrapunto, la fuga, las formas musicales, la orquestación, el jazz y las músicas venezolana y latinoamericana.",
+    certText: "por completar todas las lecciones y todos los módulos del programa Ruta Armónica, desde los fundamentos del lenguaje musical hasta la composición y el arreglo de música popular, pasando por la armonía tonal y cromática, el contrapunto, la fuga, las formas musicales, la orquestación, el jazz y las músicas venezolana y latinoamericana.",
+    modules: PERIODS.reduce((a, p) => a.concat(p.modules), []),
+    moduleList: PERIODS.reduce((a, p) => a.concat(p.moduleList), []),
+    lessonList: ALL_LESSONS, minutes: TOTAL_MINUTES,
+    modCount: MODULES.length, lessonCount: ALL_LESSONS.length
+  };
+
   const TOOLS = [
     { id: "explorador", name: "Explorador de escalas y acordes", icon: "𝄞", desc: "Escucha y visualiza escalas, modos y acordes en el teclado y en el pentagrama.", w: "explorador", props: {} },
     { id: "constructor", name: "Constructor de acordes", icon: "♬", desc: "Forma cualquier acorde, cambia su estado (inversión) y observa qué nota queda en el bajo.", w: "constructor", props: {} },
@@ -87,10 +149,10 @@
     },
     {
       id: "formas", cls: "v7", kind: "Formas musicales · Análisis", title: "Curso de formas musicales", author: "Joaquín Zamacois",
-      meta: "Editorial Labor · Barcelona · 1959 · 47 pp. escaneadas (PDF)", file: "curso-de-formas-musicales-joaquin-zamacois.pdf",
-      desc: "Curso de análisis formal del Conservatorio Superior Municipal de Música de Barcelona. Estudia la forma musical y sus elementos (tema, motivo y diseño; la frase y el ictus; estructuras binarias y ternarias; procesos tonal y modulante; simetría y asimetría; los pequeños tipos primario, binario y ternario); la fuga completa (sujeto, respuesta real y tonal, contrasujeto, entradas, episodios, estrechos, cadencias, plan formal, fuga escolástica, tipo francés, doble fuga y formas afines); la sonata clásica y sus tiempos (tiempo vivo inicial, tiempo lento, minué y scherzo, rondó y rondó-sonata, sonata posclásica y cíclica); el cuarteto, la sinfonía y el concierto; la obertura y el preludio; el poema sinfónico, el ballet y las ilustraciones musicales; y la música profana y dramática (cantata, oratorio, ópera y concertantes).",
-      note: "Es la fuente de los Módulos 15 y 16. Aporta el vocabulario y los esquemas del análisis formal y completa el estudio de la frase del Módulo 2 y del contrapunto imitado de los módulos 10 y 11. El escaneo disponible comprende los capítulos I, II y V–VIII (los capítulos III, variación, y IV, suite, solo figuran en el índice; el nuevo escaneo completo de la carpeta «nuevo» está dañado, con páginas en blanco). El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
-      chapters: "Cap. I–II y V–VIII · apéndices", link: "#/ruta"
+      meta: "Editorial Labor · Barcelona · 1960 (1.ª ed. 1959) · edición completa en línea (145 pp. de imágenes) · PDF local parcial (caps. I–II y V–VIII)", file: "curso-de-formas-musicales-joaquin-zamacois.pdf",
+      desc: "Curso de análisis formal del Conservatorio Superior Municipal de Música de Barcelona. Estudia la forma musical y sus elementos (tema, motivo y diseño; la frase y el ictus; estructuras binarias y ternarias; procesos tonal y modulante; simetría y asimetría; los pequeños tipos primario, binario y ternario); la imitación, el canon y la fuga completa (sujeto, respuesta real y tonal, contrasujeto, entradas, episodios, estrechos, cadencias, plan formal, fuga escolástica, tipo francés, doble fuga y formas afines); la variación y sus tipos (ornamental, armónico-contrapuntística y amplificativa; ostinato, chacona, pasacalle y dobles); la suite antigua y moderna y la casación, serenata o divertimento; la sonata clásica y sus tiempos (tiempo vivo inicial, tiempo lento, minué y scherzo, rondó y rondó-sonata, sonata posclásica y cíclica); el cuarteto, la sinfonía y el concierto; la obertura y el preludio; el poema sinfónico, el ballet y las ilustraciones musicales; otros tipos de composición (marcha, polonesa, mazurca, vals, tarantela, fantasía, capricho, tocata, romanza, balada, rapsodia, barcarola…); y la música dramática profana y religiosa (canción y Lied, madrigal, cantata, oratorio, ópera, coral, motete y misa).",
+      note: "Es la fuente de los Módulos 15 y 16 y del capítulo de fuga del Módulo 12. Aporta el vocabulario y los esquemas del análisis formal y completa el estudio de la frase del Módulo 2 y del contrapunto imitado de los módulos 10 y 11. La edición completa se consultó en línea en Scribd (145 páginas de imágenes; enlace aportado por el usuario): permitió revisar los nueve capítulos y el apéndice, en particular el capítulo III (La variación, §§ 104–117), el IV (La suite y la casación, serenata o divertimento, §§ 118–140), el IX (Música dramática profana) y el X (Música religiosa). El PDF local de 47 pp. solo comprende los capítulos I–II y V–VIII, y el nuevo escaneo de la carpeta «nuevo» está dañado (páginas en blanco). El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.",
+      chapters: "9 capítulos + apéndice", link: "#/ruta"
     },
     {
       id: "orquestacion", cls: "v8", kind: "Orquestación · Instrumentación", title: "Orquestación", author: "Walter Piston",
@@ -216,7 +278,9 @@
     sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
     moon: svg('<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/>'),
     head: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2ZM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2Z"/><path d="M18 16v1a3 3 0 0 1-3 3h-3"/>'),
-    trash: svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>')
+    trash: svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'),
+    download: svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
+    lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
   };
 
   /* ------------------------------------------------------------------ */
@@ -224,7 +288,7 @@
   /* ------------------------------------------------------------------ */
   const Store = {
     key: "ruta-armonica-v1", data: null,
-    defaults() { return { completed: {}, quiz: {}, exercises: {}, notes: {}, theme: "light", last: null, examBest: null }; },
+    defaults() { return { completed: {}, quiz: {}, exercises: {}, notes: {}, theme: "light", last: null, examBest: null, learnerName: "", certificates: {} }; },
     load() {
       try { const raw = localStorage.getItem(this.key); this.data = raw ? Object.assign(this.defaults(), JSON.parse(raw)) : this.defaults(); }
       catch (e) { this.data = this.defaults(); }
@@ -232,12 +296,22 @@
       if (!this.data.quiz) this.data.quiz = {};
       if (!this.data.exercises) this.data.exercises = {};
       if (!this.data.notes) this.data.notes = {};
+      if (!this.data.certificates || typeof this.data.certificates !== "object") this.data.certificates = {};
+      if (typeof this.data.learnerName !== "string") this.data.learnerName = "";
       return this.data;
     },
     save() { try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch (e) {} },
     isDone(id) { return !!this.data.completed[id]; },
     setDone(id, val) { if (val) this.data.completed[id] = new Date().toISOString(); else delete this.data.completed[id]; this.save(); },
-    quizScore(id) { return this.data.quiz[id] || null; }
+    quizScore(id) { return this.data.quiz[id] || null; },
+    certificate(id) { return this.data.certificates[id] || null; },
+    issueCertificate(id) {
+      if (this.data.certificates[id]) return this.data.certificates[id];
+      const t = certTarget(id); if (!t || !targetComplete(t)) return null;
+      const stamps = t.lessonList.map(l => Store.data.completed[l.id]).filter(Boolean).map(d => new Date(d).getTime()).filter(n => !isNaN(n));
+      const rec = { date: new Date(stamps.length ? Math.max.apply(null, stamps) : Date.now()).toISOString() };
+      this.data.certificates[id] = rec; this.save(); return rec;
+    }
   };
   Store.load();
 
@@ -249,6 +323,19 @@
     const done = m.lessons.filter(l => Store.isDone(l.id)).length;
     return { done, total: m.lessons.length, pct: m.lessons.length ? Math.round(done / m.lessons.length * 100) : 0 };
   }
+  function targetStats(t) {
+    const total = t.lessonList.length;
+    const done = t.lessonList.filter(l => Store.isDone(l.id)).length;
+    return { done, total, pct: total ? Math.round(done / total * 100) : 0, minutes: t.minutes, hours: Math.round(t.minutes / 60) };
+  }
+  function targetComplete(t) { return t.lessonList.length > 0 && t.lessonList.every(l => Store.isDone(l.id)); }
+  function certTarget(id) { return id === "curso" ? COURSE_TARGET : (PERIODS.find(p => p.id === id) || null); }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString("es-VE", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  const DEFAULT_LEARNER = "Estudiante de Ruta Armónica";
+  function learnerName() { return String(Store.data.learnerName || "").trim() || DEFAULT_LEARNER; }
   function quizAvg() {
     const vals = Object.values(Store.data.quiz);
     if (!vals.length) return null;
@@ -292,26 +379,37 @@
   }
 
   function sidebarHTML(activeView, activeLessonId) {
+    const navActive = activeView === "certificado" ? "certificados" : activeView;
     const items = [
       ["inicio", "Inicio", "home", "#/inicio"],
       ["ruta", "Ruta de aprendizaje", "route", "#/ruta"],
+      ["certificados", "Periodos y certificados", "layers", "#/certificados"],
+      ["perfil", "Perfil de egreso", "target", "#/perfil"],
       ["herramientas", "Herramientas", "tools", "#/herramientas"],
       ["glosario", "Glosario", "glossary", "#/glosario"],
       ["examen", "Examen final", "exam", "#/examen"],
       ["cuaderno", "Mi cuaderno", "notes", "#/cuaderno"],
       ["fuentes", "Fuentes y bibliografía", "sources", "#/fuentes"]
     ];
-    let nav = items.map(([id, label, ic, href]) => `<a class="side-link ${activeView === id ? "active" : ""}" href="${href}" data-nav>${ICON[ic]}<span>${label}</span></a>`).join("");
+    let nav = items.map(([id, label, ic, href]) => `<a class="side-link ${navActive === id ? "active" : ""}" href="${href}" data-nav>${ICON[ic]}<span>${label}</span></a>`).join("");
     document.getElementById("side-nav").innerHTML = nav;
     let mods = "";
-    MODULES.forEach(m => {
-      const st = moduleStats(m);
-      const activeMod = activeLessonId && LESSON_INDEX[activeLessonId] && LESSON_INDEX[activeLessonId].moduleId === m.id;
-      mods += `<details class="side-mod" style="--mc:${m.color}" ${activeMod ? "open" : ""}>
-        <summary><span class="side-mod-num">${String(m.number).padStart(2, "0")}</span><span class="side-mod-title">${esc(m.title)}</span><span class="side-mod-count">${st.done}/${st.total}</span></summary>
-        <div class="side-mod-prog"><i style="width:${st.pct}%"></i></div>
-        <div class="side-lessons">${m.lessons.map(l => `<a class="side-lesson ${Store.isDone(l.id) ? "done" : ""} ${l.id === activeLessonId ? "active" : ""}" href="#/leccion/${l.id}" data-nav><span class="dot">✓</span><span>${esc(l.title)}</span></a>`).join("")}</div>
-      </details>`;
+    PERIODS.forEach(p => {
+      const ps = targetStats(p);
+      mods += `<div class="side-period" style="--pc:${p.color}">
+        <span class="sp-roman">Periodo ${p.roman}</span>
+        <b>${esc(p.short)}</b>
+        <span class="sp-count">${ps.done}/${ps.total}</span>
+      </div>`;
+      p.moduleList.forEach(m => {
+        const st = moduleStats(m);
+        const activeMod = activeLessonId && LESSON_INDEX[activeLessonId] && LESSON_INDEX[activeLessonId].moduleId === m.id;
+        mods += `<details class="side-mod" style="--mc:${m.color}" ${activeMod ? "open" : ""}>
+          <summary><span class="side-mod-num">${String(m.number).padStart(2, "0")}</span><span class="side-mod-title">${esc(m.title)}</span><span class="side-mod-count">${st.done}/${st.total}</span></summary>
+          <div class="side-mod-prog"><i style="width:${st.pct}%"></i></div>
+          <div class="side-lessons">${m.lessons.map(l => `<a class="side-lesson ${Store.isDone(l.id) ? "done" : ""} ${l.id === activeLessonId ? "active" : ""}" href="#/leccion/${l.id}" data-nav><span class="dot">✓</span><span>${esc(l.title)}</span></a>`).join("")}</div>
+        </details>`;
+      });
     });
     document.getElementById("side-modules").innerHTML = mods;
     const o = overall();
@@ -408,13 +506,15 @@
     const next = nextLesson();
     const avg = quizAvg();
     const modsDone = MODULES.filter(m => m.lessons.every(l => Store.isDone(l.id))).length;
+    const certsDone = PERIODS.filter(p => targetComplete(p)).length;
     const hours = Math.round(TOTAL_MINUTES / 60);
     let cont;
     if (next) {
       const mod = next.module;
+      const per = mod.period;
       cont = `<div class="continue-card">
         <div>
-          <div class="pathline">${o.done === 0 ? "Empieza por aquí" : "Continúa donde lo dejaste"} · Módulo ${mod.number}</div>
+          <div class="pathline">${o.done === 0 ? "Empieza por aquí" : "Continúa donde lo dejaste"} · Periodo ${per ? per.roman : ""} · Módulo ${String(mod.number).padStart(2, "0")}</div>
           <h2>${esc(next.title)}</h2>
           <p class="muted" style="margin-bottom:0">${esc(next.subtitle || mod.tagline)}</p>
         </div>
@@ -425,17 +525,31 @@
         </div>
       </div>`;
     } else {
-      cont = `<div class="continue-card"><div><div class="pathline">¡Ruta completada!</div><h2>Has terminado las ${ALL_LESSONS.length} lecciones</h2><p class="muted" style="margin-bottom:0">Es el momento de repasar con el cuaderno, poner a prueba lo aprendido en el examen final y volver a los laboratorios.</p></div><div class="chips"><a class="btn primary" href="#/examen">Ir al examen final ${ICON.arrowRight}</a><a class="btn ghost" href="#/cuaderno">Abrir mi cuaderno</a></div></div>`;
+      cont = `<div class="continue-card"><div><div class="pathline">¡Ruta completada!</div><h2>Has terminado las ${ALL_LESSONS.length} lecciones</h2><p class="muted" style="margin-bottom:0">Es el momento de reunir tus certificados simbólicos, revisar tu perfil de egreso, repasar con el cuaderno y poner a prueba lo aprendido en el examen final.</p></div><div class="chips"><a class="btn primary" href="#/certificados">Ver mis certificados ${ICON.arrowRight}</a><a class="btn ghost" href="#/perfil">Mi perfil de egreso</a><a class="btn ghost" href="#/examen">Examen final</a></div></div>`;
     }
 
     const modCards = MODULES.filter(m => m.lessons.length).map(m => {
       const st = moduleStats(m);
       const first = m.lessons.find(l => !Store.isDone(l.id)) || m.lessons[0];
+      const per = m.period;
       return `<a class="mod-card" style="--mc:${m.color}" href="#/leccion/${first.id}">
-        <div class="mod-card-top"><span class="mod-num"><i></i>Módulo ${String(m.number).padStart(2, "0")}</span><span class="chip">${st.total} lecciones</span></div>
+        <div class="mod-card-top"><span class="mod-num"><i></i>Módulo ${String(m.number).padStart(2, "0")}</span><span class="chip">${per ? "Periodo " + per.roman + " · " : ""}${st.total} lecc.</span></div>
         <h3>${esc(m.title)}</h3>
         <p>${esc(m.tagline)}</p>
         <div class="mod-card-foot"><div class="mini-bar"><i style="width:${st.pct}%"></i></div><span>${st.done}/${st.total}</span></div>
+      </a>`;
+    }).join("");
+
+    const periodStrip = PERIODS.map(p => {
+      const ps = targetStats(p), complete = targetComplete(p), rec = Store.data.certificates[p.id];
+      const nextP = p.lessonList.find(l => !Store.isDone(l.id));
+      return `<a class="period-mini" style="--pc:${p.color}" href="#/certificado/${p.id}">
+        <div class="period-mini-top"><span class="period-roman">Periodo ${p.roman}</span><span class="chip ${complete ? "ok" : ""}">${complete ? (rec ? "Certificado emitido" : "Certificado disponible") : ps.pct + "%"}</span></div>
+        <h3>${esc(p.short)}</h3>
+        <p>${esc(p.tagline)}</p>
+        <div class="period-mini-meta"><span>${p.modCount} módulos</span><span>${ps.total} lecciones</span><span>≈ ${Math.round(p.minutes / 60)} h</span></div>
+        <div class="period-mini-bar"><i style="width:${ps.pct}%"></i></div>
+        <div class="period-mini-foot"><span>${ps.done}/${ps.total} lecciones</span><span class="pm-link">${complete ? "Ver certificado" : nextP ? "Continuar" : "Ver periodo"} ${ICON.arrowRight}</span></div>
       </a>`;
     }).join("");
 
@@ -447,14 +561,15 @@
             <span class="hero-logo"><img src="logo.png" alt="UNEARTE" width="544" height="367"></span>
           </div>
           <h1>Armonía y Contrapunto:<br><em>de la tríada al siglo XX</em></h1>
-          <p>Una ruta completa de aprendizaje construida a partir de veintiuna obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación, jazz, composición y arreglo, música popular y músicas venezolana y latinoamericana— con la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
+          <p>Una ruta completa de aprendizaje construida a partir de veintiuna obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación, jazz, composición y arreglo, música popular y músicas venezolana y latinoamericana— organizada en cuatro periodos con certificados simbólicos de culminación y un perfil de egreso que resume lo que serás capaz de hacer. Incluye la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#/leccion/${(next || ALL_LESSONS[0]).id}">${o.done ? "Continuar la ruta" : "Comenzar la ruta"} ${ICON.arrowRight}</a>
             <a class="btn ghost" href="#/ruta">Explorar el programa</a>
-            <a class="btn ghost" href="#/herramientas">Abrir herramientas</a>
+            <a class="btn ghost" href="#/certificados">Periodos y certificados</a>
           </div>
           <div class="hero-meta">
             <span>${ICON.layers} <b>${MODULES.length}</b> módulos</span>
+            <span>${ICON.route} <b>${PERIODS.length}</b> periodos</span>
             <span>${ICON.glossary} <b>${ALL_LESSONS.length}</b> lecciones</span>
             <span>${ICON.clock} <b>≈ ${hours} h</b> de estudio</span>
             <span>${ICON.head} <b>${TOOLS.length}</b> laboratorios interactivos</span>
@@ -469,21 +584,40 @@
           <div class="progress-stats">
             <div class="pstat"><b>${o.done}/${o.total}</b><span>Lecciones</span></div>
             <div class="pstat"><b>${modsDone}/${MODULES.length}</b><span>Módulos</span></div>
+            <div class="pstat"><b>${certsDone}/${PERIODS.length}</b><span>Periodos completos</span></div>
             <div class="pstat"><b>${avg === null ? "—" : avg + "%"}</b><span>Media en repasos</span></div>
             <div class="pstat"><b>${Store.data.examBest ? Store.data.examBest.pct + "%" : "—"}</b><span>Mejor examen final</span></div>
+            <div class="pstat"><b>≈ ${hours} h</b><span>Duración total</span></div>
           </div>
         </div>
       </div>
 
-      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Veintitrés módulos que avanzan desde los materiales de la música hasta el contrapunto, las formas musicales, la armonía tardorromántica, la forma clásica, la música venezolana y latinoamericana, la armonía del jazz, la orquestación, la composición y el arreglo y la composición y el arreglo de música popular: incluyen talleres de contrapunto severo y de fuga, métodos prácticos de armonía y de arreglo, prácticas de géneros y de jazz y exploradores interactivos. Entra en cualquier módulo para ver sus lecciones.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
-      <div class="mod-grid">${modCards}</div>
+      <div class="section-head"><div><h2>La ruta de aprendizaje</h2><p>Veintitrés módulos organizados en cuatro periodos progresivos: fundamentos y armonía tonal; armonía práctica y contrapunto; fuga, formas y siglo XX; y orquestación, repertorios, jazz y creación. Cada periodo termina con un certificado simbólico de culminación.</p></div><a class="btn sm ghost" href="#/ruta">Ver programa completo ${ICON.arrowRight}</a></div>
+      <div class="period-strip">${periodStrip}</div>
+      <div class="mod-grid" style="margin-top:16px">${modCards}</div>
+
+      <section class="profile-teaser">
+        <div class="profile-teaser-copy">
+          <div class="eyebrow">Perfil de egreso</div>
+          <h2>¿Qué perfil alcanza quien completa todo el curso?</h2>
+          <p>Al terminar las ${ALL_LESSONS.length} lecciones, la persona egresada no solo conoce reglas: puede analizar, escribir, arreglar y escuchar con criterio. El perfil integra siete áreas, desde la armonía tonal y el contrapunto hasta la fuga, la orquestación, el jazz, la composición y las músicas venezolana y latinoamericana.</p>
+          <div class="chips"><a class="btn primary" href="#/perfil">Ver el perfil completo ${ICON.arrowRight}</a><a class="btn ghost" href="#/certificados">Periodos y certificados</a></div>
+        </div>
+        <ul class="profile-teaser-list">
+          <li><b>Analiza</b> partituras y grabaciones: armonía, contrapunto, forma, textura y orquestación.</li>
+          <li><b>Escribe</b> contrapunto modal, tonal y de especies, fugas escolásticas, temas y arreglos.</li>
+          <li><b>Arregla</b> para distintas formaciones con herramientas de jazz y música popular.</li>
+          <li><b>Orquesta</b> con criterio de registro, balance, color y textura.</li>
+          <li><b>Sitúa</b> la música venezolana y latinoamericana en su contexto cultural.</li>
+        </ul>
+      </section>
 
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
       <div class="steps-grid">
         <div class="step-card"><span class="n">1</span><h3>Comprende lo esencial</h3><p>Objetivos claros, teoría seleccionada de los textos y avisos sobre los errores frecuentes. Sin relleno.</p></div>
         <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Los laboratorios te dejan manipular la teoría.</p></div>
         <div class="step-card"><span class="n">3</span><h3>Resuelve y compruébate</h3><p>Ejercicios prácticos con pistas y soluciones, más un repaso de tres preguntas por lección con retroalimentación inmediata.</p></div>
-        <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al final, un examen aleatorio de 20 preguntas y tu cuaderno de apuntes.</p></div>
+        <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al completar cada periodo obtienes un certificado simbólico y al final te esperan el perfil de egreso, el examen y tu cuaderno de apuntes.</p></div>
       </div>
 
       <div class="section-head"><div><h2>Veintiuna obras, una ruta</h2><p>El programa está trazado sobre veintiuna obras de referencia: los tratados de armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición y arreglo de música popular y música venezolana y latinoamericana que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
@@ -513,42 +647,494 @@
   /* ------------------------------------------------------------------ */
   function viewRuta() {
     const o = overall();
-    const mods = MODULES.map(m => {
-      const st = moduleStats(m);
-      const lessons = m.lessons.map((l, i) => {
-        const done = Store.isDone(l.id), q = Store.quizScore(l.id);
-        return `<a class="lesson-item ${done ? "done" : ""}" href="#/leccion/${l.id}">
-          <span class="li-num">${done ? "✓" : String(i + 1).padStart(2, "0")}</span>
-          <span class="li-body"><span class="li-title">${esc(l.title)}</span><span class="li-meta">${l.minutes || 25} min${q ? ` · Repaso: ${q.best}/${q.total}` : ""}</span></span>
-          <span class="li-arrow">${ICON.arrowRight}</span>
-        </a>`;
+    const periodsHTML = PERIODS.map(p => {
+      const ps = targetStats(p), complete = targetComplete(p);
+      const mods = p.moduleList.map(m => {
+        const st = moduleStats(m);
+        const lessons = m.lessons.map((l, i) => {
+          const done = Store.isDone(l.id), q = Store.quizScore(l.id);
+          return `<a class="lesson-item ${done ? "done" : ""}" href="#/leccion/${l.id}">
+            <span class="li-num">${done ? "✓" : String(i + 1).padStart(2, "0")}</span>
+            <span class="li-body"><span class="li-title">${esc(l.title)}</span><span class="li-meta">${l.minutes || 25} min${q ? ` · Repaso: ${q.best}/${q.total}` : ""}</span></span>
+            <span class="li-arrow">${ICON.arrowRight}</span>
+          </a>`;
+        }).join("");
+        return `<section class="route-mod" id="mod-${m.id}" style="--mc:${m.color}">
+          <div class="route-mod-num"><small>Módulo</small>${String(m.number).padStart(2, "0")}</div>
+          <div>
+            <h2>${esc(m.title)}</h2>
+            <p>${esc(m.description || m.tagline)}</p>
+            <div class="route-mod-sources">${(m.sources || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}<span class="chip ok">${st.done}/${st.total} completadas</span></div>
+            ${m.project ? `<div class="route-project">${ICON.target}<div><b>Proyecto de módulo</b>${esc(m.project)}</div></div>` : ""}
+            <div class="lesson-list">${lessons}</div>
+          </div>
+        </section>`;
       }).join("");
-      return `<section class="route-mod" id="mod-${m.id}" style="--mc:${m.color}">
-        <div class="route-mod-num"><small>Módulo</small>${String(m.number).padStart(2, "0")}</div>
-        <div>
-          <h2>${esc(m.title)}</h2>
-          <p>${esc(m.description || m.tagline)}</p>
-          <div class="route-mod-sources">${(m.sources || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}<span class="chip ok">${st.done}/${st.total} completadas</span></div>
-          ${m.project ? `<div class="route-project">${ICON.target}<div><b>Proyecto de módulo</b>${esc(m.project)}</div></div>` : ""}
-          <div class="lesson-list">${lessons}</div>
-        </div>
+      return `<section class="route-period" id="periodo-${p.id}" style="--pc:${p.color}">
+        <header class="route-period-head">
+          <div class="rp-num"><small>Periodo</small>${p.roman}</div>
+          <div class="rp-body">
+            <h2>${esc(p.name)}</h2>
+            <p>${esc(p.description)}</p>
+            <div class="rp-meta">
+              <span class="chip">${p.modCount} módulos</span>
+              <span class="chip">${ps.total} lecciones</span>
+              <span class="chip">≈ ${Math.round(p.minutes / 60)} h</span>
+              <span class="chip ${complete ? "ok" : ""}">${ps.done}/${ps.total} completadas</span>
+              <a class="btn sm ${complete ? "primary" : "soft"}" href="#/certificado/${p.id}">${complete ? "Ver certificado simbólico" : "Certificado del periodo"} ${ICON.arrowRight}</a>
+            </div>
+            <div class="rp-progress"><i style="width:${ps.pct}%"></i></div>
+          </div>
+        </header>
+        ${mods}
       </section>`;
     }).join("");
+    const cs = targetStats(COURSE_TARGET), cComplete = targetComplete(COURSE_TARGET), rec = Store.data.certificates.curso;
+    const finalBlock = `<section class="route-final ${cComplete ? "complete" : ""}" id="cierre">
+      <div>
+        <div class="eyebrow">Cierre del curso</div>
+        <h2>${cComplete ? "Has completado toda la ruta" : "Al completar los cuatro periodos"}</h2>
+        <p>${cComplete ? "Ya puedes consultar tu perfil de egreso y tu certificado simbólico del curso completo." : "El recorrido completo abarca 23 módulos, 163 lecciones y aproximadamente 77 horas de estudio. Al terminar podrás consultar tu perfil de egreso y obtener el certificado simbólico del curso completo."}</p>
+        <div class="rp-meta">
+          <span class="chip">${cs.done}/${cs.total} lecciones</span>
+          <span class="chip">${PERIODS.filter(p => targetComplete(p)).length}/${PERIODS.length} periodos completos</span>
+          <a class="btn primary" href="#/perfil">Ver perfil de egreso ${ICON.arrowRight}</a>
+          <a class="btn ${cComplete ? "primary" : "ghost"}" href="#/certificado/curso">${rec ? "Ver certificado del curso" : "Certificado del curso completo"}</a>
+        </div>
+        <div class="rp-progress"><i style="width:${cs.pct}%"></i></div>
+      </div>
+    </section>`;
     const html = `<div class="page">
       <div class="page-head">
         <div class="eyebrow">Programa del curso</div>
         <h1>Ruta de aprendizaje</h1>
-        <p>Un recorrido progresivo en veintitrés módulos: fundamentos, armonía diatónica, frase y cadencia, cromatismo y tonalidad ensanchada, acordes extendidos, armonía práctica según Rimsky-Korsakov, armonía tardorromántica y análisis en Chopin (con Schoenberg), contrapunto modal y tonal, taller de contrapunto severo según el Manual de Fernández de Larrinoa, taller de fuga según Gedalge, música del siglo XX (con el Tratado de armonía de Schoenberg), las formas musicales según Zamacois, Kühn, Schoenberg y Pla Llacer, la forma clásica según Caplin, orquestación según Piston, música venezolana y latinoamericana, armonía del jazz según el método de Berklee, composición y arreglo musical, y composición y arreglo de música popular según Alchourrón. Cada módulo se apoya en capítulos o páginas concretas de tus fuentes y termina con un proyecto práctico.</p>
+        <p>Un recorrido progresivo en cuatro periodos y veintitrés módulos: fundamentos y armonía tonal (Armonía I y II de Lárez; Piston); armonía práctica, Chopin y contrapunto (Rimsky-Korsakov, De la Motte, Damschroder, Schoenberg, Astor y el Manual de contrapunto severo); fuga, formas musicales y siglo XX (Gedalge, Kühn, Schoenberg, Pla Llacer, Zamacois y Caplin); y orquestación, repertorios, jazz y creación (Piston, Lengwinat, Alirio Díaz, Gómez y Rodríguez, Berklee, Schoenberg, Kühn, Caplin, Pla Llacer, Rimsky-Korsakov y Alchourrón). Cada periodo termina con un certificado simbólico de culminación y cada módulo con un proyecto práctico.</p>
       </div>
       <div class="route-intro">
-        <span class="chip accent lg">${ICON.layers} ${MODULES.length} módulos</span>
+        <span class="chip accent lg">${ICON.layers} ${PERIODS.length} periodos</span>
+        <span class="chip lg">${MODULES.length} módulos</span>
         <span class="chip lg">${ICON.glossary} ${ALL_LESSONS.length} lecciones</span>
         <span class="chip lg">${ICON.clock} ≈ ${Math.round(TOTAL_MINUTES / 60)} horas</span>
         <span class="chip ok lg">${ICON.check} ${o.done} completadas (${o.pct}%)</span>
       </div>
-      ${mods}
+      ${periodsHTML}
+      ${finalBlock}
     </div>`;
     return { title: "Ruta de aprendizaje", crumbs: [{ t: "Inicio", href: "#/inicio" }, { t: "Ruta de aprendizaje" }], html, view: "ruta" };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Certificados simbólicos y perfil de egreso                         */
+  /* ------------------------------------------------------------------ */
+  const CERT_CSS = `
+  @page cert { size: A4 landscape; margin: 8mm; }
+  .cert-sheet { --cs-ink: #2b2117; --cs-ink-2: #5a4a3a; --cs-gold: #9a7434; --cs-gold-2: #c9a45e; --cs-accent: var(--cert-accent, #7d2b36); --cs-paper: #fcf8ee; position: relative; width: 100%; max-width: 960px; margin: 0 auto; padding: clamp(18px, 3.2vw, 40px); background: radial-gradient(circle at 18% 12%, rgba(201, 164, 94, 0.16), transparent 38%), radial-gradient(circle at 82% 88%, rgba(125, 43, 54, 0.07), transparent 42%), var(--cs-paper); color: var(--cs-ink); border: 1px solid var(--cs-gold); border-radius: 6px; box-shadow: 0 24px 60px -28px rgba(40, 28, 12, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.8); font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.5; page: cert; }
+  .cert-sheet::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(154, 116, 52, 0.55); border-radius: 3px; pointer-events: none; }
+  .cert-sheet::after { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(154, 116, 52, 0.38); border-radius: 2px; pointer-events: none; }
+  .cert-inner { position: relative; z-index: 1; padding: clamp(8px, 1.6vw, 18px) clamp(6px, 1.6vw, 20px); }
+  .cert-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(154, 116, 52, 0.35); }
+  .cert-brand { display: flex; align-items: center; gap: 12px; }
+  .cert-brand-mark { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif; font-size: 26px; color: #fffaf0; background: var(--cs-accent); box-shadow: 0 0 0 2px var(--cs-gold-2), 0 0 0 4px var(--cs-paper), 0 0 0 5px rgba(154, 116, 52, 0.5); }
+  .cert-brand b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.1; color: var(--cs-ink); }
+  .cert-brand small { display: block; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cs-ink-2); margin-top: 3px; }
+  .cert-tag { flex: none; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cs-accent); border: 1px solid rgba(154, 116, 52, 0.5); border-radius: 999px; padding: 5px 11px; background: rgba(255, 255, 255, 0.4); }
+  .cert-main { text-align: center; padding: clamp(16px, 3.2vw, 34px) 0 clamp(12px, 2.4vw, 22px); }
+  .cert-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cs-gold); margin-bottom: 8px; }
+  .cert-title { margin: 0 0 4px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--cs-accent); font-weight: 700; }
+  .cert-period { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 2.3vw, 1.5rem); color: var(--cs-ink); margin-bottom: clamp(12px, 2.2vw, 22px); }
+  .cert-granted { margin: 0 0 2px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cs-ink-2); }
+  .cert-name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.55rem, 3.8vw, 2.55rem); font-weight: 700; line-height: 1.12; color: var(--cs-ink); padding: 6px 18px 8px; margin: 0 auto 12px; max-width: 720px; border-bottom: 1px solid rgba(154, 116, 52, 0.55); overflow-wrap: anywhere; }
+  .cert-text { max-width: 700px; margin: 0 auto 14px; font-size: clamp(0.84rem, 1.4vw, 0.98rem); line-height: 1.64; color: var(--cs-ink-2); }
+  .cert-modules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; max-width: 780px; margin: 0 auto; }
+  .cert-modules span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; line-height: 1.35; padding: 4px 9px; border: 1px solid rgba(154, 116, 52, 0.3); border-radius: 999px; background: rgba(255, 255, 255, 0.45); color: var(--cs-ink-2); }
+  .cert-modules b { color: var(--cs-accent); font-weight: 700; letter-spacing: 0.04em; }
+  .cert-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: clamp(12px, 2.2vw, 20px) 0; padding: 12px 6px; border-top: 1px solid rgba(154, 116, 52, 0.3); border-bottom: 1px solid rgba(154, 116, 52, 0.3); text-align: center; }
+  .cert-meta b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(0.92rem, 1.7vw, 1.15rem); color: var(--cs-ink); line-height: 1.2; }
+  .cert-meta span { display: block; font-size: 0.6rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cs-ink-2); margin-top: 2px; line-height: 1.35; }
+  .cert-sign { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: clamp(10px, 2.5vw, 30px); margin-top: 6px; }
+  .cert-sign-item { text-align: center; min-width: 0; }
+  .cert-sign-line { display: block; height: 1px; background: var(--cs-ink-2); opacity: 0.55; margin-bottom: 6px; }
+  .cert-sign-item b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(0.85rem, 1.5vw, 1rem); color: var(--cs-ink); line-height: 1.25; }
+  .cert-sign-item small { display: block; font-size: 0.6rem; letter-spacing: 0.06em; color: var(--cs-ink-2); line-height: 1.35; margin-top: 2px; }
+  .cert-seal { width: clamp(92px, 13vw, 124px); aspect-ratio: 1; color: var(--cs-gold); flex: none; display: grid; place-items: center; }
+  .cert-seal-svg { width: 100%; height: 100%; display: block; }
+  .cert-disclaimer { margin: clamp(10px, 2vw, 16px) 0 0; padding-top: 9px; border-top: 1px solid rgba(154, 116, 52, 0.3); font-size: 0.61rem; line-height: 1.5; color: var(--cs-ink-2); text-align: center; }
+  @media (max-width: 640px) {
+    .cert-sheet { padding: 14px; }
+    .cert-head { flex-direction: column; align-items: flex-start; }
+    .cert-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cert-sign { grid-template-columns: 1fr; justify-items: center; }
+    .cert-seal { order: -1; }
+    .cert-sign-item { width: 100%; }
+  }
+  @media print {
+    .cert-sheet { box-shadow: none !important; max-width: none !important; width: 100% !important; margin: 0 !important; border-radius: 0 !important; padding: 7mm 10mm !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cert-inner { padding: 0 !important; }
+    .cert-head { padding-bottom: 8px !important; }
+    .cert-main { padding: 12px 0 8px !important; }
+    .cert-kicker { margin-bottom: 4px !important; }
+    .cert-title { font-size: 2.45rem !important; }
+    .cert-period { font-size: 1.15rem !important; margin-bottom: 8px !important; }
+    .cert-name { font-size: 1.9rem !important; padding: 2px 18px 4px !important; margin-bottom: 7px !important; }
+    .cert-text { font-size: 0.8rem !important; line-height: 1.48 !important; margin-bottom: 8px !important; max-width: 760px !important; }
+    .cert-modules { gap: 4px 6px !important; }
+    .cert-modules span { font-size: 0.6rem !important; padding: 2px 7px !important; }
+    .cert-meta { margin: 9px 0 !important; padding: 6px 6px !important; }
+    .cert-meta b { font-size: 0.95rem !important; }
+    .cert-seal { width: 78px !important; }
+    .cert-sign { margin-top: 0 !important; }
+    .cert-sign-line { margin-bottom: 4px !important; }
+    .cert-disclaimer { margin-top: 7px !important; padding-top: 5px !important; font-size: 0.54rem !important; line-height: 1.4 !important; }
+  }
+  `;
+  (function injectCertSheetCSS() {
+    const s = document.createElement("style"); s.id = "cert-sheet-css"; s.textContent = CERT_CSS; document.head.appendChild(s);
+  })();
+  const CERT_EXPORT_EXTRA = `html, body { margin: 0; padding: 0; background: #f2ecdf; } body { padding: 24px; } @media print { body { padding: 0; background: #ffffff; } .cert-sheet { box-shadow: none !important; } }`;
+  const CERT_SEAL_SVG = `<svg class="cert-seal-svg" viewBox="0 0 140 140" role="img" aria-label="Sello simbólico de Ruta Armónica">
+    <circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 4"/>
+    <circle cx="70" cy="70" r="59" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="70" cy="70" r="50" fill="currentColor" opacity="0.07"/>
+    <circle cx="70" cy="70" r="50" fill="none" stroke="currentColor" stroke-width="1"/>
+    <text x="70" y="35" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="currentColor" font-family="Georgia, serif">RUTA ARMÓNICA</text>
+    <text x="70" y="111" text-anchor="middle" font-size="6.8" font-weight="700" letter-spacing="1.5" fill="currentColor" font-family="Georgia, serif">SIMBÓLICO</text>
+    <text x="70" y="87" text-anchor="middle" font-size="48" fill="currentColor" font-family="'Segoe UI Symbol', 'Noto Music', 'Apple Symbols', serif">𝄞</text>
+    <path d="M34 41l1.8 3.7 4.1 0.6-3 2.9 0.7 4.1-3.6-1.9-3.6 1.9 0.7-4.1-3-2.9 4.1-0.6z" fill="currentColor"/>
+    <path d="M106 41l1.8 3.7 4.1 0.6-3 2.9 0.7 4.1-3.6-1.9-3.6 1.9 0.7-4.1-3-2.9 4.1-0.6z" fill="currentColor"/>
+  </svg>`;
+
+  function certSheetHTML(t) {
+    const st = targetStats(t);
+    const rec = Store.issueCertificate(t.id) || { date: new Date().toISOString() };
+    const modChips = t.isCourse
+      ? PERIODS.map(p => `<span><b>${p.roman}</b> ${esc(p.short)}</span>`).join("")
+      : t.moduleList.map(m => `<span><b>${String(m.number).padStart(2, "0")}</b> ${esc(m.title)}</span>`).join("");
+    return `<article class="cert-sheet" id="cert-sheet" style="--cert-accent:${t.color}" aria-label="Certificado simbólico de culminación">
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-brand">
+            <span class="cert-brand-mark" aria-hidden="true">𝄞</span>
+            <span><b>Ruta Armónica</b><small>Programa de estudios musicales · UNEARTE · PNF Música</small></span>
+          </div>
+          <span class="cert-tag">Certificado simbólico</span>
+        </header>
+        <div class="cert-main">
+          <div class="cert-kicker">Certificado simbólico de culminación</div>
+          <h1 class="cert-title">${t.isCourse ? "Curso completo" : "Periodo " + t.roman}</h1>
+          <div class="cert-period">${esc(t.name)}</div>
+          <p class="cert-granted">Se otorga simbólicamente a</p>
+          <div class="cert-name" data-cert-name>${esc(learnerName())}</div>
+          <p class="cert-text">${esc(t.certText)}</p>
+          <div class="cert-modules">${modChips}</div>
+        </div>
+        <div class="cert-meta">
+          <div><b>${st.total}</b><span>lecciones completadas</span></div>
+          <div><b>${t.modCount}</b><span>módulos</span></div>
+          <div><b>≈ ${Math.round(t.minutes / 60)} h</b><span>dedicación estimada</span></div>
+          <div><b>${esc(fmtDate(rec.date))}</b><span>fecha de emisión</span></div>
+        </div>
+        <div class="cert-sign">
+          <div class="cert-sign-item"><span class="cert-sign-line"></span><b>Ruta Armónica</b><small>Programa de estudios · constancia simbólica</small></div>
+          <div class="cert-seal">${CERT_SEAL_SVG}</div>
+          <div class="cert-sign-item"><span class="cert-sign-line"></span><b>Yoseph A. Guevara S.</b><small>Autor y coordinador · PNF Música, UNEARTE</small></div>
+        </div>
+        <p class="cert-disclaimer">Documento simbólico y no oficial. No constituye título académico, certificación profesional ni crédito universitario. Acredita únicamente el recorrido de estudio completado en esta aplicación, cuyo progreso se guarda en este navegador.</p>
+      </div>
+    </article>`;
+  }
+
+  function wireCertName() {
+    $$("[data-cert-name-input]", main).forEach(inp => {
+      inp.addEventListener("input", () => {
+        Store.data.learnerName = inp.value; Store.save();
+        const name = learnerName();
+        $$("[data-cert-name]", main).forEach(el => { el.textContent = name; });
+        $$("[data-cert-name-input]", main).forEach(other => { if (other !== inp && other.value !== inp.value) other.value = inp.value; });
+      });
+    });
+  }
+
+  function wireCertActions(t) {
+    const printBtn = $("#cert-print", main);
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+    const dlBtn = $("#cert-download", main);
+    if (dlBtn) dlBtn.addEventListener("click", () => downloadCertificate(t));
+  }
+
+  function downloadCertificate(t) {
+    const sheet = $("#cert-sheet", main); if (!sheet) return;
+    const title = `Certificado simbólico · ${t.isCourse ? "Curso completo" : "Periodo " + t.roman} · Ruta Armónica`;
+    const doc = `<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(title)}</title>\n<style>${CERT_CSS}\n${CERT_EXPORT_EXTRA}</style>\n</head>\n<body>\n${sheet.outerHTML}\n</body>\n</html>`;
+    const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `Certificado-Ruta-Armonica-${t.isCourse ? "Curso-Completo" : "Periodo-" + t.roman}.html`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("Certificado descargado en HTML");
+  }
+
+  function viewCertificados() {
+    const cards = PERIODS.map(p => {
+      const st = targetStats(p), complete = targetComplete(p), rec = Store.data.certificates[p.id];
+      const next = p.lessonList.find(l => !Store.isDone(l.id));
+      const mods = p.moduleList.map(m => {
+        const ms = moduleStats(m);
+        const first = m.lessons.find(l => !Store.isDone(l.id)) || m.lessons[0];
+        return `<a class="cert-mod-row ${ms.done === ms.total ? "done" : ""}" href="#/leccion/${first.id}"><span class="cmr-num">${String(m.number).padStart(2, "0")}</span><span class="cmr-title">${esc(m.title)}</span><span class="cmr-count">${ms.done}/${ms.total}</span></a>`;
+      }).join("");
+      return `<article class="cert-card" id="periodo-${p.id}" style="--pc:${p.color}">
+        <div class="cert-card-head"><span class="period-roman">Periodo ${p.roman}</span><span class="chip ${complete ? "ok" : ""}">${complete ? (rec ? "Certificado emitido" : "Certificado disponible") : "En curso · " + st.pct + "%"}</span></div>
+        <h2>${esc(p.name)}</h2>
+        <p class="cert-card-desc">${esc(p.description)}</p>
+        <div class="chips"><span class="chip">${p.modCount} módulos</span><span class="chip">${st.total} lecciones</span><span class="chip">≈ ${Math.round(p.minutes / 60)} h</span></div>
+        <div class="cert-progress"><i style="width:${st.pct}%"></i></div>
+        <div class="cert-progress-label"><span>${st.done}/${st.total} lecciones completadas</span><span>${st.pct}%</span></div>
+        <div class="cert-mod-list">${mods}</div>
+        <div class="cert-card-foot">
+          <a class="btn ${complete ? "primary" : "soft"}" href="#/certificado/${p.id}">${complete ? (rec ? "Ver certificado" : "Emitir certificado") : "Ver requisitos y avance"} ${ICON.arrowRight}</a>
+          ${next ? `<a class="cert-next" href="#/leccion/${next.id}">${ICON.play}<span>Siguiente: ${esc(next.title)}</span></a>` : ""}
+        </div>
+        ${rec ? `<div class="cert-issued">Emitido el ${esc(fmtDate(rec.date))}</div>` : ""}
+      </article>`;
+    }).join("");
+    const cs = targetStats(COURSE_TARGET), cComplete = targetComplete(COURSE_TARGET), cRec = Store.data.certificates.curso;
+    const html = `<div class="page cert-page">
+      <div class="page-head">
+        <div class="eyebrow">Culminación por periodos</div>
+        <h1>Periodos y certificados simbólicos</h1>
+        <p>El curso se organiza en cuatro periodos progresivos. Al completar todas las lecciones de un periodo se habilita su certificado simbólico de culminación; al terminar los cuatro, se habilita el certificado del curso completo y el perfil de egreso. El progreso se guarda en este navegador.</p>
+      </div>
+      <div class="cert-note">${ICON.target}<div><b>Certificados simbólicos, no oficiales.</b> Son una constancia personal de estudio: no constituyen título académico, certificación profesional ni crédito universitario, y no sustituyen la evaluación de un docente. Puedes personalizarlos con tu nombre, imprimirlos o guardarlos en PDF y descargarlos en HTML.</div></div>
+      <div class="cert-name-row">
+        <div><label for="cert-name-input">Nombre para tus certificados</label><p>Se guarda solo en este navegador. Si lo dejas vacío se usará «${DEFAULT_LEARNER}».</p></div>
+        <input id="cert-name-input" data-cert-name-input type="text" maxlength="70" value="${esc(Store.data.learnerName || "")}" placeholder="${DEFAULT_LEARNER}" autocomplete="name">
+      </div>
+      <div class="period-grid">${cards}</div>
+      <section class="final-cert-card ${cComplete ? "complete" : ""}" style="--pc:${COURSE_TARGET.color}">
+        <div class="final-cert-copy">
+          <div class="eyebrow">Certificado de cierre</div>
+          <h2>Certificado simbólico del curso completo</h2>
+          <p>Se emite al completar las ${cs.total} lecciones de los ${MODULES.length} módulos. Resume el recorrido íntegro, desde los fundamentos del lenguaje musical hasta la composición y el arreglo de música popular.</p>
+          <div class="chips">
+            <span class="chip">${cs.done}/${cs.total} lecciones</span>
+            <span class="chip">≈ ${Math.round(TOTAL_MINUTES / 60)} h</span>
+            <span class="chip ${cComplete ? "ok" : ""}">${cComplete ? (cRec ? "Emitido el " + fmtDate(cRec.date) : "Listo para emitir") : "Faltan " + (cs.total - cs.done) + " lecciones"}</span>
+          </div>
+          <div class="rp-progress"><i style="width:${cs.pct}%"></i></div>
+        </div>
+        <div class="final-cert-actions">
+          <a class="btn ${cComplete ? "primary" : "soft"}" href="#/certificado/curso">${cComplete ? (cRec ? "Ver certificado del curso" : "Emitir certificado del curso") : "Ver requisitos"} ${ICON.arrowRight}</a>
+          <a class="btn ghost" href="#/perfil">Perfil de egreso</a>
+        </div>
+      </section>
+      <div class="cert-more"><p>¿Quieres saber qué perfil alcanza quien completa todo el recorrido? El perfil de egreso resume las siete áreas de conocimiento, las competencias transversales y las evidencias de aprendizaje.</p><a class="btn ghost" href="#/perfil">Ver perfil de egreso ${ICON.arrowRight}</a></div>
+    </div>`;
+    return { title: "Periodos y certificados", crumbs: [{ t: "Inicio", href: "#/inicio" }, { t: "Periodos y certificados" }], html, view: "certificados", after: wireCertName };
+  }
+
+  function viewCertificado(id) {
+    const t = certTarget(id);
+    if (!t) return viewNotFound();
+    const st = targetStats(t), complete = targetComplete(t);
+    const heading = t.isCourse ? "Certificado del curso completo" : "Periodo " + t.roman + ": " + t.name;
+    const title = t.isCourse ? "Certificado del curso completo" : "Certificado · Periodo " + t.roman;
+    const crumbs = [{ t: "Inicio", href: "#/inicio" }, { t: "Periodos y certificados", href: "#/certificados" }, { t: heading }];
+    if (!complete) {
+      const next = t.lessonList.find(l => !Store.isDone(l.id));
+      const pendingMods = t.moduleList.map(m => {
+        const ms = moduleStats(m);
+        const first = m.lessons.find(l => !Store.isDone(l.id)) || m.lessons[0];
+        return `<a class="pending-mod ${ms.done === ms.total ? "done" : ""}" href="#/leccion/${first.id}"><span class="pm-num">${String(m.number).padStart(2, "0")}</span><span class="pm-title">${esc(m.title)}</span><span class="pm-count">${ms.done}/${ms.total}</span></a>`;
+      }).join("");
+      const html = `<div class="page cert-view">
+        <div class="page-head">
+          <div class="eyebrow">Certificado simbólico · ${t.isCourse ? "Curso completo" : "Periodo " + t.roman}</div>
+          <h1>${esc(heading)}</h1>
+          <p>Este certificado todavía no puede emitirse. Completa las lecciones que faltan y vuelve a esta página: se emitirá automáticamente con la fecha en que terminaste.</p>
+        </div>
+        <div class="cert-locked card card-pad">
+          <div class="cert-locked-head"><span class="cert-locked-ico">${ICON.lock}</span><div><h2>Faltan ${st.total - st.done} de ${st.total} lecciones</h2><p>Llevas ${st.done} completadas (${st.pct}%). El certificado es simbólico y no oficial, pero requiere completar todas las lecciones de este ${t.isCourse ? "curso" : "periodo"}.</p></div></div>
+          <div class="rp-progress"><i style="width:${st.pct}%"></i></div>
+          <div class="chips" style="margin-top:16px">
+            ${next ? `<a class="btn primary" href="#/leccion/${next.id}">Continuar: ${esc(next.title)} ${ICON.arrowRight}</a>` : ""}
+            <a class="btn ghost" href="#/certificados">Volver a los periodos</a>
+            <a class="btn ghost" href="#/ruta">Ver la ruta</a>
+          </div>
+          <h3 class="pending-title">Módulos de este ${t.isCourse ? "curso" : "periodo"}</h3>
+          <div class="pending-list">${pendingMods}</div>
+        </div>
+      </div>`;
+      return { title, crumbs, html, view: "certificado" };
+    }
+    const rec = Store.issueCertificate(t.id) || { date: new Date().toISOString() };
+    const html = `<div class="page cert-view">
+      <div class="cert-toolbar">
+        <div class="cert-toolbar-row">
+          <a class="btn sm ghost" href="#/certificados">${ICON.arrowLeft} Periodos y certificados</a>
+          <span class="chip ok lg">${ICON.check} ${t.isCourse ? "Curso completo" : "Periodo " + t.roman + " completado"}</span>
+        </div>
+        <div class="cert-toolbar-row cert-toolbar-actions">
+          <label class="cert-name-edit"><span>Nombre en el certificado</span><input id="cert-name-input" data-cert-name-input type="text" maxlength="70" value="${esc(Store.data.learnerName || "")}" placeholder="${DEFAULT_LEARNER}" autocomplete="name"></label>
+          <button class="btn sm soft" type="button" id="cert-print">${ICON.print} Imprimir / guardar PDF</button>
+          <button class="btn sm soft" type="button" id="cert-download">${ICON.download} Descargar HTML</button>
+        </div>
+      </div>
+      ${certSheetHTML(t)}
+      <div class="cert-after">
+        <p class="cert-fine">Certificado emitido el ${esc(fmtDate(rec.date))} · Documento simbólico y no oficial: acredita el recorrido de estudio en esta aplicación, no un título académico ni una certificación profesional.</p>
+        <div class="chips">
+          <a class="btn sm ghost" href="#/perfil">Ver perfil de egreso</a>
+          <a class="btn sm ghost" href="#/certificados">Todos los certificados</a>
+          ${!t.isCourse ? `<a class="btn sm ghost" href="#/certificado/curso">Certificado del curso completo</a>` : ""}
+        </div>
+      </div>
+    </div>`;
+    return { title, crumbs, html, view: "certificado", after() { wireCertName(); wireCertActions(t); } };
+  }
+
+  const PROFILE_AREAS = [
+    {
+      n: "01", title: "Lenguaje musical y armonía tonal",
+      lead: "Lee, escucha, analiza y armoniza en la práctica común.",
+      text: "Reconoce y construye intervalos, escalas, tonalidades y acordes; armoniza melodías y bajos a cuatro voces con conducción correcta; identifica funciones, cadencias, notas extrañas, séptimas, tríadas secundarias y acordes extendidos; aplica el cifrado funcional y el análisis por grados; comprende el cromatismo, la modulación, la enarmonía y los recursos tardorrománticos (Chopin, Wagner, Liszt, Debussy) y maneja el método práctico de Rimsky-Korsakov.",
+      modules: ["m0", "m1", "m2", "m3", "m4", "m5", "m11", "m15"]
+    },
+    {
+      n: "02", title: "Contrapunto y fuga",
+      lead: "Escribe y analiza polifonía a varias voces, del Renacimiento a la fuga.",
+      text: "Aplica las reglas melódicas y armónicas del contrapunto modal, las cinco especies del contrapunto severo, el contrapunto florido, la imitación, el canon y el motete; escribe contrapunto tonal a la manera de Bach; comprende las técnicas del siglo XX y construye y analiza fugas con sujeto, respuesta real y tonal, contrasujeto, exposiciones, divertimentos, estrechos y pedales.",
+      modules: ["m6", "m10", "m7", "m8", "m9", "m17"]
+    },
+    {
+      n: "03", title: "Forma y análisis musical",
+      lead: "Reconoce, describe y compara estructuras formales con criterio.",
+      text: "Distingue la forma como proceso y como esquema; delimita motivos, frases, períodos y temas; reconoce funciones formales (presentación, continuación, cadencia, transición, desarrollo, recapitulación, cierre) según Caplin; identifica los tipos de Zamacois y las categorías de Kühn, Schoenberg y Pla Llacer: fuga, variación, suite, sonata, sinfonía, cuarteto, concierto, rondó, obertura, poema sinfónico, ballet, ópera, cantata, oratorio y música religiosa; analiza obras con partitura y grabación.",
+      modules: ["m16", "m12", "m13", "m19"]
+    },
+    {
+      n: "04", title: "Orquestación y escritura instrumental",
+      lead: "Conoce la orquesta y sabe cómo usarla.",
+      text: "Identifica familias, instrumentos, registros, extensiones, transposiciones y recursos; distingue texturas orquestales; orquesta melodías, bajos, acordes y contrapuntos; aplica criterios de balance, doblaje, color y disposición; conecta la orquestación con la composición y el arreglo.",
+      modules: ["m14", "m21"]
+    },
+    {
+      n: "05", title: "Jazz, armonía moderna y arreglo",
+      lead: "Piensa y escribe música popular con herramientas profesionales.",
+      text: "Maneja el método de Berklee: funciones y ciclos de séptimas, tensiones, escalas de acorde, notas a evitar, dominantes secundarias y extendidas, II–V, SubV, intercambio modal, armonía menor, blues, rhythm changes, voicings y resoluciones; compone y arregla para diferentes formaciones; escribe a 2–5 partes, rearmoniza, instrumenta, orquesta y organiza el trabajo de copia, ensayo, grabación y mezcla (Alchourrón); integra letra, prosodia y forma.",
+      modules: ["m20", "m21", "m22"]
+    },
+    {
+      n: "06", title: "Músicas venezolanas y latinoamericanas",
+      lead: "Reconoce la diversidad musical del continente y la sitúa en su contexto.",
+      text: "Distingue las funciones de la música tradicional venezolana (utilitaria, normativa, placentera bailada y no bailada); reconoce joropos, merengues, gaitas, tambores, carnavales y diversiones; describe instrumentos, formas, contextos y creadores; identifica especies y complejos genéricos de México, Centroamérica, el Caribe y Sudamérica, y dialoga críticamente con fuentes etnográficas, históricas y de repertorio.",
+      modules: ["m18"]
+    },
+    {
+      n: "07", title: "Composición, pensamiento crítico y autonomía",
+      lead: "Convierte el conocimiento en proyectos y en criterio propio.",
+      text: "Desarrolla ideas motívicas, planifica formas y tonalidades, elabora arreglos y obras breves, documenta decisiones en un cuaderno y revisa su trabajo con oído crítico; usa laboratorios y exploradores para experimentar; aprende a estudiar con fuentes primarias y a distinguir entre regla, modelo y excepción; construye un método personal de análisis y creación.",
+      modules: ["m0", "m16", "m21", "m22"]
+    }
+  ];
+
+  function viewPerfil() {
+    const o = overall(), full = o.total > 0 && o.done === o.total;
+    const next = nextLesson();
+    const cs = targetStats(COURSE_TARGET), cRec = Store.data.certificates.curso;
+    const totalEx = ALL_LESSONS.reduce((a, l) => a + (l.exercises || []).length, 0);
+    const totalQuiz = ALL_LESSONS.reduce((a, l) => a + (l.quiz || []).length, 0);
+    const totalExamples = ALL_LESSONS.reduce((a, l) => a + ((l.sections || []).filter(s => s.type === "example").length), 0);
+    const totalLabs = ALL_LESSONS.reduce((a, l) => a + ((l.sections || []).filter(s => s.type === "widget").length), 0);
+    const projects = MODULES.filter(m => m.project).length;
+    const areasHTML = PROFILE_AREAS.map(a => {
+      const refs = Array.from(new Set(a.modules.map(id => MODULES.find(m => m.id === id)).filter(Boolean)));
+      return `<article class="profile-area">
+        <div class="profile-area-head"><span class="profile-area-num">${a.n}</span><div><h3>${esc(a.title)}</h3><p class="profile-area-lead">${esc(a.lead)}</p></div></div>
+        <p class="profile-area-text">${esc(a.text)}</p>
+        <div class="profile-area-mods">${refs.map(m => `<a class="profile-mod" href="#/leccion/${m.lessons[0].id}"><b>${String(m.number).padStart(2, "0")}</b><span>${esc(m.title)}</span></a>`).join("")}</div>
+      </article>`;
+    }).join("");
+    const competencias = [
+      "<strong>Análisis auditivo y visual:</strong> escucha con partitura, reconoce procesos armónicos, formales y contrapuntísticos y justifica sus interpretaciones con evidencia.",
+      "<strong>Escritura musical:</strong> plasma correctamente acordes, melodías, bajos, contrapuntos y esquemas formales en el pentagrama.",
+      "<strong>Composición:</strong> genera y desarrolla material temático, planifica formas y tonalidades y elabora obras breves y proyectos de módulo.",
+      "<strong>Arreglo y orquestación:</strong> adapta música a distintas plantillas, rearmoniza, instrumenta, equilibra texturas y prepara la partitura para el ensayo.",
+      "<strong>Investigación y contextualización:</strong> consulta fuentes primarias y secundarias, distingue datos de interpretaciones y sitúa las músicas en su contexto histórico y cultural.",
+      "<strong>Comunicación:</strong> explica con vocabulario técnico preciso sus análisis y sus decisiones creativas.",
+      "<strong>Aprendizaje autónomo:</strong> planifica su estudio, usa laboratorios y autoevaluaciones, registra apuntes y proyectos y detecta sus propios vacíos.",
+      "<strong>Pensamiento crítico:</strong> contrasta reglas, modelos y excepciones, reconoce los límites de los esquemas y elabora criterios propios."
+    ];
+    const compHTML = competencias.map(c => `<li>${c}</li>`).join("");
+    const html = `<div class="page perfil-page">
+      <div class="page-head">
+        <div class="eyebrow">Perfil de egreso</div>
+        <h1>¿Qué perfil tiene alguien que completa todo el curso?</h1>
+        <p>Al terminar las ${ALL_LESSONS.length} lecciones, la persona egresada ha construido una base amplia y ordenada de fundamentos avanzados, un método de análisis y un portafolio de ejercicios y proyectos. Este es el perfil que resume ese recorrido.</p>
+      </div>
+      <div class="profile-hero ${full ? "full" : ""}">
+        <div class="profile-hero-copy">
+          <div class="eyebrow">${full ? "Perfil alcanzado" : "Perfil en construcción"}</div>
+          <h2>${full ? "Has completado el curso completo" : "Tu avance hacia el perfil de egreso"}</h2>
+          <p>${full ? "Has recorrido los cuatro periodos y las " + ALL_LESSONS.length + " lecciones. El perfil que se describe abajo ya forma parte de tu formación: revisa tus evidencias y comparte tu certificado simbólico del curso." : "Llevas " + o.done + " de " + o.total + " lecciones (" + o.pct + "%). El perfil describe lo que serás capaz de hacer al completar los cuatro periodos; cada lección y cada proyecto te acerca a él."}</p>
+          <div class="chips">
+            <span class="chip">${o.done}/${o.total} lecciones</span>
+            <span class="chip">${PERIODS.filter(p => targetComplete(p)).length}/${PERIODS.length} periodos completos</span>
+            <span class="chip ${full ? "ok" : ""}">${full ? (cRec ? "Certificado del curso emitido" : "Certificado del curso disponible") : "Faltan " + (o.total - o.done) + " lecciones"}</span>
+          </div>
+          <div class="rp-progress"><i style="width:${cs.pct}%"></i></div>
+        </div>
+        <div class="profile-hero-actions">
+          ${full ? `<a class="btn primary" href="#/certificado/curso">${cRec ? "Ver certificado del curso" : "Emitir certificado del curso"} ${ICON.arrowRight}</a>` : (next ? `<a class="btn primary" href="#/leccion/${next.id}">Continuar la ruta ${ICON.arrowRight}</a>` : "")}
+          <a class="btn ghost" href="#/certificados">Periodos y certificados</a>
+        </div>
+      </div>
+
+      <div class="profile-portrait card card-pad">
+        <div class="eyebrow">Retrato de egreso</div>
+        <p class="lead">Quien completa Ruta Armónica es una persona con una formación amplia, ordenada y crítica en música: lee y escucha con partitura, armoniza y analiza con criterio, escribe contrapunto y fugas, reconoce formas musicales, conoce la orquesta, armoniza y arregla jazz y música popular, y sitúa los repertorios venezolanos y latinoamericanos en su contexto.</p>
+        <p>No es un virtuoso de la interpretación ni un posgrado en composición: es alguien que ha construido una base sólida de fundamentos avanzados, un método de trabajo y un portafolio de ejercicios y proyectos para seguir creciendo. Su perfil combina <strong>saber</strong> (conceptos y repertorios), <strong>saber hacer</strong> (análisis, escritura, arreglo, composición) y <strong>saber valorar</strong> (criterio histórico, cultural y estético).</p>
+      </div>
+
+      <div class="section-head"><div><h2>Las siete áreas del perfil</h2><p>Conocimientos y capacidades que se desarrollan a lo largo de los cuatro periodos.</p></div><a class="btn sm ghost" href="#/ruta">Ver módulos ${ICON.arrowRight}</a></div>
+      <div class="profile-areas">${areasHTML}</div>
+
+      <div class="section-head"><div><h2>Competencias transversales</h2><p>Habilidades que atraviesan todos los módulos y se practican en ejercicios, repasos y proyectos.</p></div></div>
+      <div class="profile-comp card card-pad"><ul>${compHTML}</ul></div>
+
+      <div class="section-head"><div><h2>Evidencias del recorrido</h2><p>Lo que deja el curso cuando se completa: práctica, evaluación y documentación.</p></div></div>
+      <div class="evidence-grid">
+        <div><b>${MODULES.length}</b><span>módulos</span></div>
+        <div><b>${ALL_LESSONS.length}</b><span>lecciones</span></div>
+        <div><b>${totalEx}</b><span>ejercicios prácticos</span></div>
+        <div><b>${totalQuiz}</b><span>preguntas de repaso</span></div>
+        <div><b>${totalExamples}</b><span>ejemplos musicales</span></div>
+        <div><b>${totalLabs}</b><span>laboratorios en lecciones</span></div>
+        <div><b>${TOOLS.length}</b><span>herramientas independientes</span></div>
+        <div><b>${GLOSARIO.length}</b><span>términos de glosario</span></div>
+        <div><b>${projects}</b><span>proyectos de módulo</span></div>
+        <div><b>≈ ${Math.round(TOTAL_MINUTES / 60)} h</b><span>de estudio estimado</span></div>
+        <div><b>${PERIODS.length}</b><span>periodos y certificados simbólicos</span></div>
+        <div><b>20</b><span>preguntas en el examen final</span></div>
+      </div>
+
+      <div class="profile-scope card card-pad">
+        <div class="eyebrow">Alcance y continuidad</div>
+        <h2>Qué acredita este perfil (y qué no)</h2>
+        <ul>
+          <li><strong>Nivel formativo:</strong> fundamentos avanzados y práctica guiada, adecuados como base para primeros ciclos de estudios formales o para el trabajo autodidacta. El recorrido cubre teoría, análisis, escritura y proyectos, no la práctica instrumental ni la dirección de ensambles.</li>
+          <li><strong>Qué no es:</strong> la aplicación no emite títulos universitarios ni certificaciones profesionales. Los certificados son simbólicos y no oficiales; el perfil describe competencias formativas, no una habilitación laboral.</li>
+          <li><strong>Continuidad recomendada:</strong> composición, arreglo, producción musical, educación musical, interpretación, musicología o dirección, según el interés de cada persona. El cuaderno, los proyectos de módulo y el examen final son buenos puntos de partida para un portafolio.</li>
+        </ul>
+        <div class="chips" style="margin-top:14px">
+          <a class="btn primary" href="#/certificado/curso">${full ? (cRec ? "Ver certificado del curso" : "Emitir certificado del curso") : "Ver certificado del curso"} ${ICON.arrowRight}</a>
+          <a class="btn ghost" href="#/certificados">Periodos y certificados</a>
+          <a class="btn ghost" href="#/examen">Examen final</a>
+          <a class="btn ghost" href="#/cuaderno">Mi cuaderno</a>
+        </div>
+      </div>
+    </div>`;
+    return { title: "Perfil de egreso", crumbs: [{ t: "Inicio", href: "#/inicio" }, { t: "Perfil de egreso" }], html, view: "perfil" };
   }
 
   /* ------------------------------------------------------------------ */
@@ -1127,6 +1713,9 @@
     let res;
     if (view === "inicio" || view === "") res = viewHome();
     else if (view === "ruta") res = viewRuta();
+    else if (view === "certificados") res = viewCertificados();
+    else if (view === "certificado") res = viewCertificado(parts[1]);
+    else if (view === "perfil") res = viewPerfil();
     else if (view === "leccion") res = viewLesson(parts[1]);
     else if (view === "herramientas") res = parts[1] ? viewTool(parts[1]) : viewTools();
     else if (view === "glosario") res = viewGlosario();
@@ -1138,6 +1727,7 @@
     currentView = res.view;
     document.title = res.title + " · Ruta Armónica";
     main.innerHTML = res.html;
+    document.body.classList.toggle("cert-printing", !!document.getElementById("cert-sheet"));
     document.getElementById("crumbs").innerHTML = (res.crumbs || []).map((c, i, arr) => (i === arr.length - 1) ? `<span class="cur">${esc(c.t)}</span>` : `<a href="${c.href || "#/inicio"}">${esc(c.t)}</a><span class="sep">/</span>`).join("");
     closeSidebar();
     refreshChrome(res.view, res.lesson ? res.lesson.id : null);

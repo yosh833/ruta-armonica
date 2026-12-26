@@ -23,7 +23,9 @@ Aplicación web interactiva de nivel universitario para estudiar **armonía, con
 
 > **Nota:** la versión publicada en línea no incluye los PDF originales (obras de terceros); la aplicación funciona completa sin ellos.
 
-Es un curso completo y autocontenido: ruta de aprendizaje en **23 módulos y 163 lecciones** (≈ 77 h de estudio), teoría esencial, **173 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **489 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **489 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
+Es un curso completo y autocontenido: ruta de aprendizaje en **4 periodos, 23 módulos y 163 lecciones** (≈ 77 h de estudio), **certificados simbólicos de culminación por periodo y del curso completo**, **perfil de egreso**, teoría esencial, **173 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa), **30 laboratorios dentro de las lecciones**, **15 herramientas independientes**, **489 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **489 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
+
+Los cuatro periodos son: **I. Fundamentos y armonía tonal**, **II. Armonía práctica y contrapunto**, **III. Fuga, formas musicales y siglo XX** y **IV. Orquestación, repertorios, jazz y creación**. Cada periodo tiene su certificado simbólico (no oficial) y, al completar toda la ruta, se habilita el certificado del curso completo y el perfil de egreso.
 
 ---
 
@@ -69,7 +71,7 @@ python -m http.server 8000
 | 13 | Contrapunto y armonía del siglo XX | 7 | Astor, Parte III, caps. I–VI · Piston, caps. 29–32 · Schoenberg, Tratado de armonía (lección 7) |
 | 14 | La forma musical: principios y análisis | 7 | Kühn, Tratado de la forma musical · Schoenberg, Fundamentos de la composición musical · Llacer Pla, Guía analítica · Piston, Armonía · Astor, Contrapunto para Hoy · Zamacois |
 | 15 | Las formas musicales I: la forma, la frase y la fuga | 5 | Zamacois, Curso de formas musicales, caps. I–II y apéndices |
-| 16 | Las formas musicales II: sonata, sinfonía, géneros, variación y suite | 7 | Zamacois, caps. IV–VIII · Kühn, cap. H (variación, suite y lo cíclico) |
+| 16 | Las formas musicales II: sonata, sinfonía, géneros, variación y suite | 7 | Zamacois, caps. III–IX (edición completa en Scribd) · Kühn, cap. H (variación, suite y lo cíclico) |
 | 17 | La forma clásica: teoría de las funciones formales (Caplin) | 9 | Caplin, Classical Form, caps. 1–17 y glosario · Kühn · Schoenberg, Fundamentos · Zamacois |
 | 18 | Orquestación: la orquesta y sus familias | 7 | Piston, Orquestación, partes I–III |
 | 19 | Música venezolana y latinoamericana | 11 | Lengwinat (ed.), Manifestaciones profanas · Alirio Díaz, Ensayos sobre música venezolana · Gómez y Rodríguez, Música latinoamericana y caribeña |
@@ -79,6 +81,46 @@ python -m http.server 8000
 
 Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos con partitura y audio, avisos sobre errores frecuentes, referencias a capítulos o páginas de las fuentes, un repaso de tres preguntas con corrección automática, tres ejercicios con pista y solución comentada, ideas clave y un espacio de apuntes. Cada módulo propone además un **proyecto práctico**.
 
+### Los cuatro periodos y los certificados simbólicos
+
+La ruta se organiza en cuatro periodos progresivos y contiguos. Cada uno agrupa módulos completos, con su propio cómputo de lecciones y horas:
+
+| Periodo | Módulos | Contenido | Lecciones | Horas |
+|---|---|---|---|---|
+| **I. Fundamentos y armonía tonal** | 00–05 | Lenguaje musical, armonía diatónica, frase y cadencia, expansión del modo y séptima de dominante, tríadas secundarias y tonalidad ensanchada, acordes extendidos | 36 | ≈ 16 h |
+| **II. Armonía práctica y contrapunto** | 06–11 | Armonía práctica (Rimsky-Korsakov), armonía tardorromántica y Chopin, contrapunto modal, contrapunto severo, contrapunto florido y motete, contrapunto tonal (Bach) | 37 | ≈ 17 h |
+| **III. Fuga, formas musicales y siglo XX** | 12–17 | Taller de fuga (Gedalge), contrapunto y armonía del siglo XX, forma musical (Kühn–Schoenberg–Pla Llacer), formas musicales I y II (Zamacois–Kühn), forma clásica (Caplin) | 42 | ≈ 20 h |
+| **IV. Orquestación, repertorios, jazz y creación** | 18–22 | Orquestación (Piston), música venezolana y latinoamericana, armonía del jazz (Berklee), composición y arreglo musical, composición y arreglo de música popular (Alchourrón) | 48 | ≈ 24 h |
+| **Total** | **23** | | **163** | **≈ 77 h** |
+
+**Cómo funcionan los certificados simbólicos de culminación:**
+
+- Cada periodo tiene su **certificado simbólico de culminación** en `#/certificados` y `#/certificado/p1`…`#/certificado/p4`. Se habilita cuando todas las lecciones del periodo están marcadas como completadas; la fecha de emisión es la de la última lección completada. Al terminar los cuatro periodos se habilita además el certificado simbólico del curso completo (`#/certificado/curso`).
+- El nombre que aparece en los certificados se escribe en la vista de certificados (por defecto «Estudiante de Ruta Armónica») y se guarda solo en este navegador.
+- El certificado se puede **imprimir o guardar en PDF** (se oculta la interfaz y el documento se compone en A4 horizontal) y **descargar como HTML autocontenido** desde el botón correspondiente.
+- Los certificados son **simbólicos y no oficiales**: no son títulos académicos, no otorgan créditos y no constituyen certificación profesional. Acreditan únicamente el recorrido de estudio completado en la aplicación, cuyo progreso se guarda en `localStorage`. Si se desmarca una lección, el certificado vuelve a quedar bloqueado; al completarla de nuevo se conserva el registro de emisión.
+- La vista **Ruta de aprendizaje** agrupa los módulos por periodo con su progreso y enlace al certificado, y la barra lateral muestra los periodos como cabeceras de grupo. La portada resume el avance por periodos.
+
+### El perfil de quien completa todo el curso
+
+Quien completa las 163 lecciones no solo conoce reglas: ha construido una **formación amplia, ordenada y crítica** que combina saber, saber hacer y saber valorar. El retrato de egreso completo se consulta en la vista **Perfil de egreso** (`#/perfil`), que se adapta al avance (perfil en construcción o perfil alcanzado) y muestra las evidencias del recorrido.
+
+**Las siete áreas del perfil:**
+
+1. **Lenguaje musical y armonía tonal:** lee, escucha, analiza y armoniza en la práctica común; construye intervalos, escalas y acordes; armoniza a cuatro voces; reconoce funciones, cadencias, notas extrañas, séptimas, tríadas secundarias y acordes extendidos; comprende el cromatismo, la modulación, la enarmonía y los recursos tardorrománticos, y aplica el método práctico de Rimsky-Korsakov.
+2. **Contrapunto y fuga:** escribe y analiza polifonía a varias voces desde el Renacimiento hasta la fuga; aplica las reglas del contrapunto modal, las cinco especies, el contrapunto florido, la imitación, el canon y el motete; escribe contrapunto tonal a la manera de Bach y construye y analiza fugas con sujeto, respuesta, contrasujeto, exposiciones, divertimentos, estrechos y pedales.
+3. **Forma y análisis musical:** distingue la forma como proceso y como esquema; delimita motivos, frases, períodos y temas; reconoce funciones formales según Caplin y los tipos de Zamacois, Kühn, Schoenberg y Pla Llacer (fuga, variación, suite, sonata, sinfonía, cuarteto, concierto, rondó, obertura, poema sinfónico, ballet, ópera, cantata, oratorio y música religiosa); analiza obras con partitura y grabación.
+4. **Orquestación y escritura instrumental:** identifica familias, instrumentos, registros, extensiones, transposiciones y recursos; distingue texturas orquestales; orquesta melodías, bajos, acordes y contrapuntos con criterios de balance, doblaje, color y disposición.
+5. **Jazz, armonía moderna y arreglo:** maneja el método de Berklee (séptimas, tensiones, escalas de acorde, notas a evitar, dominantes secundarias y extendidas, II–V, SubV, intercambio modal, armonía menor, blues, rhythm changes, voicings y resoluciones); compone y arregla para distintas formaciones; escribe a 2–5 partes, rearmoniza, instrumenta, orquesta y organiza el trabajo de copia, ensayo, grabación y mezcla.
+6. **Músicas venezolanas y latinoamericanas:** distingue las funciones de la música tradicional venezolana, reconoce joropos, merengues, gaitas, tambores, carnavales y diversiones; describe instrumentos, formas, contextos y creadores; identifica especies y complejos genéricos de México, Centroamérica, el Caribe y Sudamérica y dialoga con fuentes etnográficas, históricas y de repertorio.
+7. **Composición, pensamiento crítico y autonomía:** desarrolla ideas motívicas, planifica formas y tonalidades, elabora arreglos y obras breves, documenta decisiones en el cuaderno y revisa su trabajo con oído crítico; usa laboratorios y exploradores; aprende a estudiar con fuentes primarias y a distinguir entre regla, modelo y excepción.
+
+**Competencias transversales:** análisis auditivo y visual con partitura; escritura musical en el pentagrama; composición y desarrollo temático; arreglo y orquestación; investigación y contextualización; comunicación con vocabulario técnico; aprendizaje autónomo; pensamiento crítico.
+
+**Evidencias del recorrido:** 23 módulos, 163 lecciones, 489 ejercicios prácticos, 489 preguntas de repaso, 173 ejemplos musicales, 30 laboratorios dentro de las lecciones, 15 herramientas independientes, 342 términos de glosario, 23 proyectos de módulo, ≈ 77 h de estudio estimado, 4 certificados simbólicos de periodo, certificado simbólico del curso completo y examen final de 20 preguntas.
+
+**Alcance y límites:** es un perfil formativo de fundamentos avanzados y práctica guiada, adecuado como base para primeros ciclos de estudios formales o para el trabajo autodidacta. La aplicación no emite títulos universitarios ni certificaciones profesionales y el recorrido no sustituye la práctica instrumental ni la dirección de ensambles. Como continuidad se sugieren composición, arreglo, producción musical, educación musical, interpretación, musicología o dirección, según el interés de cada persona.
+
 ### Los módulos nuevos y ampliados
 
 - **Módulo 07 · Armonía tardorromántica y análisis en Chopin** (7 lecciones): De la Motte y Damschroder (pilares de tónica, líneas de tercera, colisiones, correspondencia de tercera, liberación de la tónica, Wagner/Liszt/Debussy); la lección 6 integra el **Tratado de armonía de Schoenberg** (tonalidad fluctuante y suspendida, acordes errantes, acordes por cuartas, escala de tonos enteros, acordes de seis y más sonidos, melodía de timbres). Incluye ejemplos didácticos en gran pentagrama y un ejercicio con pentagrama. La lección 7 es un taller de análisis chopiniano paso a paso con guía de escucha de las obras estudiadas.
@@ -86,7 +128,7 @@ Cada lección incluye objetivos, introducción, secciones de teoría, ejemplos c
 - **Módulo 13 · Contrapunto y armonía del siglo XX** (7 lecciones): incluye la lección 7 sobre el **Tratado de armonía de Schoenberg** (tonalidad suspendida, acordes errantes y por cuartas, melodía de timbres, camino hacia la emancipación de la disonancia) con ejemplos y ejercicio en gran pentagrama.
 - **Módulo 14 · La forma musical: principios y análisis** (7 lecciones): Kühn, Schoenberg y Pla Llacer; se añadieron ejemplos en gran pentagrama (período, variación progresiva, forma cíclica), una lección práctica con el método de Pla Llacer y un ejercicio con pentagrama. Las lecciones 5–7 añaden el método de análisis de Pla Llacer (delimitar, identificar, comparar, describir desviaciones, con ejercicio en pentagrama), las formas heredadas de lo vocal y de la danza (ricercar, canzona, tocata, suite y sonata) y la forma y la libertad en el siglo XX (Lutosławski, Boulez, Ligeti, forma abierta).
 - **Módulo 15 · Las formas musicales I** (5 lecciones): Zamacois, cap. I–II y apéndices; incluye la práctica de fuga.
-- **Módulo 16 · Las formas musicales II** (7 lecciones): Zamacois, cap. IV–VIII y Kühn; incluye las lecciones de variación y de suite y formas cíclicas, con un ejemplo rítmico de sarabanda.
+- **Módulo 16 · Las formas musicales II** (7 lecciones): Zamacois, cap. III–IX (edición completa consultada en Scribd) y Kühn; incluye las lecciones de variación (con la canzona, los dobles, el ostinato, la amplificativa y la posclásica según Zamacois), de suite y formas cíclicas, y la música vocal y dramática (cap. IX), con un ejemplo rítmico de sarabanda.
 - **Módulo 17 · La forma clásica: teoría de las funciones formales (Caplin)** (9 lecciones): la teoría de las funciones formales de William E. Caplin (Oxford, 1998). Función formal frente a agrupación; progresiones armónicas fundamentales, cadencias y ritmo armónico; la frase sentencial; el período; los cuatro temas híbridos y los temas compuestos; el pequeño ternario y el pequeño binario; tema subordinado, transición y sección de cierre; desarrollo, recapitulación y coda; y las formas de movimiento completo (sonata, movimiento lento, ternario amplio, sonata sin desarrollo, variaciones, minueto/trío, rondó y concierto). Incluye ejemplos esquemáticos en gran pentagrama y ejercicios con pentagrama.
 - **Módulo 18 · Orquestación según Piston** (7 lecciones): instrumentos y familias, texturas y problemas de orquestación (antes Módulo 17).
 - **Módulo 19 · Música venezolana y latinoamericana** (11 lecciones): se amplió de 6 a 11 lecciones. Además de las lecciones 1–6 (funciones y enfoques, cantos utilitarios y rituales, joropo/merengue/gaitas/fiestas, instrumentos y creadores, México-Centroamérica-Caribe, Sudamérica), las lecciones 7–11 desarrollan:
@@ -149,21 +191,22 @@ Se revisó cada módulo de 4 o 6 lecciones y se ampliaron los que estaban más c
   - *Modo armónico en gran pentagrama* (clave de sol + clave de fa unidas): se usa en la mayoría de los ejemplos harmónicos y en los ejercicios con acordes; las notas desde Do central (C4) hacia arriba se escriben en clave de sol y las inferiores en clave de fa, con armadura y líneas adicionales correctas en cada pentagrama. También hay ejemplos melódicos a una sola voz que permanecen en un solo pentagrama (clave de sol o de fa según su registro).
   - *Modo armónico simple*: un solo pentagrama para líneas melódicas, escalas o arpegios.
   - *Modo rítmico*: uno o dos pentagramas alineados (gran pentagrama con clave de sol y clave de fa en los ejemplos a dos voces), con cifra de compás, barras de compás, plicas, corcheas unidas, puntillos, silencios y ligaduras.
-- **Progreso**: se guarda solo en tu navegador (`localStorage`, clave `ruta-armonica-v1`): lecciones completadas, mejores notas de repaso, examen final, ejercicios resueltos y apuntes. No se envía nada a ningún servidor. Para reiniciar el progreso, borra los datos del sitio en tu navegador o ejecuta en la consola: `localStorage.removeItem('ruta-armonica-v1')`.
+- **Progreso**: se guarda solo en tu navegador (`localStorage`, clave `ruta-armonica-v1`): lecciones completadas, mejores notas de repaso, examen final, ejercicios resueltos, apuntes, nombre para certificados y certificados simbólicos emitidos. No se envía nada a ningún servidor. Para reiniciar el progreso, borra los datos del sitio en tu navegador o ejecuta en la consola: `localStorage.removeItem('ruta-armonica-v1')`.
+- **Periodos, certificados y perfil**: las vistas `#/certificados`, `#/certificado/p1`…`#/certificado/p4`, `#/certificado/curso` y `#/perfil` organizan la culminación por periodos. Los certificados se generan en el navegador (hoja imprimible en A4 horizontal y descarga HTML autocontenida) y son simbólicos y no oficiales. Los estilos de la hoja del certificado se inyectan desde `js/app.js` (`CERT_CSS`) para que la descarga conserve el diseño sin conexión.
 - **Tema claro/oscuro**, diseño responsive (móvil, tableta, escritorio) y estilos de impresión.
 - **Atajos**: `Ctrl + K` o `/` abren el buscador; `Esc` lo cierra.
 
 ### Estructura de archivos
 
 ```
-index.html                 Estructura de la aplicación (carga los 23 módulos en orden)
+index.html                 Estructura de la aplicación (carga los 23 módulos en orden, agrupados en 4 periodos desde la app)
 logo.png                   Logotipo de la UNEARTE (logo principal de la página)
 iniciar-app.bat            Abre la app en el navegador (Windows; solo en la carpeta local)
-css/styles.css             Estilos (temas claro/oscuro, componentes, portadas, widgets, impresión)
+css/styles.css             Estilos (temas claro/oscuro, componentes, portadas, periodos, certificados, perfil, widgets, impresión)
 js/core.js                 Teoría musical (notas, intervalos, escalas, acordes) y síntesis de audio
 js/staff.js                Renderizador SVG de partituras (gran pentagrama armónico, pentagrama simple y modo rítmico)
 js/widgets.js              Laboratorios interactivos (incluidos contrapunto, fuga, géneros y jazz)
-js/app.js                  Router, vistas, progreso, buscador, repaso y examen
+js/app.js                  Router, vistas (periodos, certificados y perfil), progreso, buscador, repaso y examen
 js/data/glosario.js        342 términos de glosario
 js/data/modulo0.js … modulo22.js   Contenido completo de los 23 módulos
 LEEME.md                   Este archivo
@@ -191,7 +234,7 @@ Tras editar, recarga la página.
 - **Manual de contrapunto severo** (Rafael Fernández de Larrinoa, 2010) aporta la organización en cinco especies de Fux con el estilo de Palestrina. El PDF se transcribió mediante OCR.
 - **Armonía** y **Orquestación** (Walter Piston) aportan la conducción de voces, el bajo cifrado, las notas extrañas, las cadencias, la modulación, las dominantes secundarias, las sextas aumentadas, la práctica común y su superación; y el conocimiento de los instrumentos, los siete tipos de textura orquestal y los problemas de orquestación.
 - **Tratado práctico de armonía** (Nikolái Rimsky-Korsakov, edición corregida por Maximilian Steinberg, trad. Jacobo y Miguel Ficher, Ricordi) aporta la escuela práctica rusa: disposición y movimiento de voces, enlaces, cadencias, séptimas y novenas, cadenas de séptimas, modulación, figuración melódica y acordes alterados.
-- **Curso de formas musicales** (Joaquín Zamacois, Editorial Labor, 1959) aporta la teoría de la forma y sus elementos, las estructuras binarias y ternarias, los procesos tonal y modulante, la fuga, la sonata clásica, el cuarteto, la sinfonía, el concierto, la obertura, el preludio, el poema sinfónico, el ballet y la música vocal y dramática. El escaneo disponible comprende los capítulos I, II y V–VIII y los apéndices.
+- **Curso de formas musicales** (Joaquín Zamacois, Editorial Labor, Barcelona, 1960; 1.ª ed. 1959) aporta la teoría de la forma y sus elementos, las estructuras binarias y ternarias, los procesos tonal y modulante, la imitación, el canon y la fuga, la variación y sus tipos, la suite antigua y moderna y la casación, la sonata clásica, el cuarteto, la sinfonía, el concierto, la obertura, el preludio, el poema sinfónico, el ballet, otros tipos de composición y la música dramática profana y religiosa. La edición completa en línea de Scribd (145 páginas de imágenes; enlace aportado por el usuario) permitió consultar los nueve capítulos y el apéndice, en particular el cap. III (La variación, §§ 104–117), el IV (La suite y la casación, serenata o divertimento, §§ 118–140), el IX (Música dramática profana) y el X (Música religiosa). El PDF local de 47 páginas solo comprende los capítulos I–II y V–VIII. El PDF es un escaneo sin capa de texto: el contenido se trabajó mediante OCR.
 - **Tratado de la forma musical** (Clemens Kühn, Idea Books) aporta la forma como proceso, conformación y coherencia, movimiento, equilibrio, lógica y elaboración motívica, variación progresiva, reexposición, la idea de lo cíclico, variación y suite. Es fuente principal del Módulo 14 y de las lecciones de variación y suite del Módulo 16.
 - **Armonía** (Diether de la Motte, Idea Books, trad. Luis Romano Haces) aporta la historia de la armonía: correspondencia de tercera, series de séptimas de libre función, liberación de la tónica, cadencias en espacio atónico, acorde de Tristán, tonalidad como recuerdo, slendro, tonos enteros y la armonía de Schönberg a Messiaen. Es fuente principal del Módulo 07 junto con Damschroder.
 - **Harmony in Chopin** (David Damschroder, Cambridge University Press, 2012, PDF en inglés) aporta el análisis de las mazurcas y las grandes obras de Chopin mediante pilares de tónica, líneas de tercera, trayectorias tonales, pilares irregulares, colisiones y armonías que emulan funciones.
@@ -214,10 +257,10 @@ Tras editar, recarga la página.
 - El audio es una síntesis de piano básica; puede sonar más artificial que un piano real y algunos acordes densos saturan ligeramente. En el explorador de la orquesta, la audición sirve para situar la altura y la extensión de cada instrumento, no para imitar su timbre real.
 - El Laboratorio de especies y el Taller de contrapunto trabajan un único cantus firmus (dórico en Re, 11 notas) y un subconjunto de reglas de las especies 1.ª a 3.ª. No sustituyen la corrección de un profesor para otros modos o para las especies 4.ª y 5.ª.
 - Los pentagramas rítmicos y armónicos están pensados para leerse y escucharse; no son un editor de partituras.
-- El escaneo nuevo de la carpeta `nuevo/` del Curso de formas musicales de Zamacois resultó dañado (páginas en blanco) y el capítulo completo no está disponible; los capítulos III (variación) y IV (suite) se cubren con el Tratado de la forma musical de Kühn en el Módulo 16.
+- El PDF local de *Curso de formas musicales* de Zamacois es parcial (capítulos I–II y V–VIII) y el nuevo escaneo de la carpeta `nuevo/` está dañado (páginas en blanco). La edición completa en línea de Scribd (145 páginas de imágenes; enlace aportado por el usuario) permitió revisar el índice y los capítulos III (La variación), IV (La suite y la casación, serenata o divertimento), IX (Música dramática profana) y X (Música religiosa), que se resumen en los Módulos 15, 16 y 12.
 - El PDF local de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado; su contenido se trabajó a partir de la edición de 106 páginas publicada en Scribd (enlace aportado por el usuario), por lo que la paginación puede no coincidir con el PDF local.
 - Las extensiones de los instrumentos que muestra el explorador de la orquesta son aproximadas y pueden variar según el modelo del instrumento y la escuela de orquestación.
-- El progreso y los apuntes son locales a cada navegador; no se sincronizan entre dispositivos.
+- El progreso, los apuntes, el nombre y los certificados simbólicos emitidos son locales a cada navegador; no se sincronizan entre dispositivos.
 - El examen final elige 20 preguntas al azar entre las 489 del curso; cada intento es distinto.
 
 ---
