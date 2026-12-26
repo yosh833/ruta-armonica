@@ -1,6 +1,6 @@
 /* ==========================================================================
    Ruta Armónica · Cápsulas animadas nativas
-   Módulo 00 · Fundamentos del lenguaje musical
+   Módulos 00 y 01 · Fundamentos del lenguaje musical y Armonía diatónica
    Cada escena tiene: id (para el audio de narración), caption, narrate,
    html, staff opcional y cues de audio opcionales.
    El motor (js/capsulas.js) añade duración y narración desde capsulas_audio.js.
@@ -647,6 +647,708 @@
             ${card("4 · Oído", "Comprueba y elige la ortografía.", "gold", 3)}
           </div>`,
         cues: [{ at: 4.6, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L1 · Las tres funciones tonales y el parentesco de las tríadas       */
+  /* ---------------------------------------------------------------------- */
+  C.m1l1 = {
+    id: "m1l1",
+    kicker: "Módulo 01",
+    title: "Las tres funciones tonales y el parentesco de las tríadas",
+    subtitle: "Tónica, subdominante y dominante: reposo, preparación y tensión.",
+    scenes: [
+      {
+        id: "m1l1-01",
+        caption: "Tónica (T), subdominante (S) y dominante (D): reposo, preparación y tensión.",
+        narrate: "Toda tonalidad se organiza en torno a tres funciones: tónica, subdominante y dominante. No son tres acordes aislados: son tres maneras de estar en la música, reposar, preparar y tensar.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 01</div>
+          <h1 class="cap-h1">Las tres funciones:<br><em>tónica, subdominante</em> y dominante</h1>
+          <p class="cap-lead cap-anim" style="--i:1">Tres funciones organizan la tonalidad: reposo, preparación y tensión que vuelve al reposo.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center"><div class="cap-big">T</div><h3 style="margin-top:4px">Tónica</h3><p>Reposo. Do–Mi–Sol.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3;text-align:center"><div class="cap-big">S</div><h3 style="margin-top:4px">Subdominante</h3><p>Prepara. Fa–La–Do.</p></div>
+            <div class="cap-card red cap-anim" style="--i:4;text-align:center"><div class="cap-big">D</div><h3 style="margin-top:4px">Dominante</h3><p>Tensa. Sol–Si–Re.</p></div>
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.42 }]
+      },
+      {
+        id: "m1l1-02",
+        caption: "T – S – D – T en Do mayor: la cadencia que confirma la tonalidad.",
+        narrate: "Escucha la cadencia que define la tonalidad: tónica, subdominante, dominante y tónica. La sensible, el si, sube a do; la dominante resuelve en la tónica y todo el sistema queda confirmado.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La cadencia que define la tonalidad</div>
+          <h2 class="cap-h2">T – S – D – T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Tónica · Subdominante · Dominante · Tónica")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("T", "gold")}${pill("S", "green")}${pill("D", "red")}${pill("T", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C4", "E4", "G4"], l: "T", s: "Do–Mi–Sol" },
+          { n: ["F4", "A4", "C5"], l: "S", s: "Fa–La–Do" },
+          { n: ["G4", "B4", "D5"], l: "D", s: "Sol–Si–Re" },
+          { n: ["C4", "E4", "G4"], l: "T", s: "Do–Mi–Sol" }
+        ] }],
+        cues: [{ at: 1.8, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.48 }]
+      },
+      {
+        id: "m1l1-03",
+        caption: "I, IV y V contienen toda la escala; la dominante incluye la sensible (VII grado).",
+        narrate: "La tónica es el centro de reposo. La subdominante prepara el movimiento y abre el camino. La dominante contiene la sensible, el séptimo grado, que atrae con fuerza hacia la tónica.",
+        html: `<div class="cap-kicker">Qué hace cada función</div>
+          <h2 class="cap-h2">Reposo, preparación y tensión</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>T · I</h3><p><strong>Do–Mi–Sol.</strong> Centro de reposo: da nombre a la tonalidad y atrae hacia sí.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>S · IV</h3><p><strong>Fa–La–Do.</strong> Prepara el movimiento y abre el camino hacia la dominante.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>D · V</h3><p><strong>Sol–Si–Re.</strong> Contiene la sensible (Si), que atrae hacia Do.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Entre I, IV y V aparecen las siete notas de la escala: son las <strong>notas tonales</strong>.</p>`
+      },
+      {
+        id: "m1l1-04",
+        caption: "Notas tonales: I, IV, V (Do, Fa, Sol). Notas modales: III, VI, VII (Mi, La, Si).",
+        narrate: "Las notas de primero, cuarto y quinto grado, do, fa y sol en Do mayor, son las notas tonales: comunes al modo mayor y al menor. Las terceras de esos acordes, mi, la y si, son las notas modales: cambian con el modo.",
+        html: `<div class="cap-kicker">Notas tonales y modales</div>
+          <h2 class="cap-h2">Las notas de la escala se reparten funciones</h2>
+          <div style="margin-top:12px">
+            ${scale([{ deg: "I", note: "Do", sub: "tonal", cls: "hl" }, { deg: "II", note: "Re", sub: "—" }, { deg: "III", note: "Mi", sub: "modal", cls: "mode" }, { deg: "IV", note: "Fa", sub: "tonal", cls: "hl" }, { deg: "V", note: "Sol", sub: "tonal", cls: "hl" }, { deg: "VI", note: "La", sub: "modal", cls: "mode" }, { deg: "VII", note: "Si", sub: "modal", cls: "mode" }])}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:7"><h3>Notas tonales</h3><p><strong>I · IV · V:</strong> Do, Fa y Sol. Contienen toda la escala y son las mismas en mayor y en menor.</p></div>
+            <div class="cap-card green cap-anim" style="--i:8"><h3>Notas modales</h3><p><strong>III · VI · VII:</strong> Mi, La y Si. Son las terceras de I, IV y V; cambian con el modo.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l1-05",
+        caption: "Quinta: 1 nota común. Segunda: 0 notas comunes. Tercera: 2 notas comunes.",
+        narrate: "Dos tríadas se relacionan según la distancia entre sus fundamentales. A una quinta hay un sonido común y el enlace es natural. A una segunda no hay notas comunes: pedirá movimiento contrario. Y a una tercera hay dos sonidos comunes: el enlace es muy suave.",
+        html: `<div class="cap-kicker">Parentesco entre tríadas</div>
+          <h2 class="cap-h2">Según la distancia entre fundamentales</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Relación de quinta</h3><p><strong>1 sonido común.</strong> Enlace natural: se mantiene la nota común. Do–Sol, Do–Fa, Fa–Do, Sol–Do.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Relación de segunda</h3><p><strong>Ningún sonido común.</strong> Movimiento contrario; cuidado con las paralelas. Fa–Sol, Sol–La.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Relación de tercera</h3><p><strong>2 sonidos comunes.</strong> Enlace muy suave; aparecen con las tríadas secundarias. Do–La menor, Fa–Re menor.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l1-06",
+        caption: "T ↔ S: natural. S → D: natural. D → S: limitado; la subdominante suele ir en 1.ª inversión.",
+        narrate: "Las funciones tienen una dirección. La tónica y la subdominante se enlazan con libertad; la subdominante pasa con naturalidad a la dominante. En cambio, la dominante hacia la subdominante es un giro limitado: suele usarse la subdominante en primera inversión o intercalar la tónica.",
+        html: `<div class="cap-kicker">La progresión y sus límites</div>
+          <h2 class="cap-h2">¿Qué función sigue a cuál?</h2>
+          <div class="cap-row" style="margin-top:12px">
+            ${pill("T ↔ S · natural", "green")}${pill("S → D · natural", "green")}${pill("D → T · resuelve", "gold")}${pill("D → S · limitado", "red")}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Enlaces naturales</h3><p>T y S se enlazan sin problemas; S pasa con naturalidad a D; D resuelve en T.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>D → S: con cuidado</h3><p>La subdominante suele colocarse en <strong>primera inversión</strong> (D – T – S…) o después de la tónica.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l1-07",
+        caption: "La función depende del contexto tonal: Sol–Si–Re es D en Do mayor, pero T en Sol mayor.",
+        narrate: "Recuerda: función no es lo mismo que cualidad. Sol, si, re es dominante en Do mayor, pero es tónica en Sol mayor. Lo que define la función es la posición y el comportamiento dentro de la tonalidad.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Función ≠ cualidad</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>En Do mayor</h3><p><strong>Sol–Si–Re</strong> es la dominante (D): contiene la sensible Si y resuelve en Do mayor.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>En Sol mayor</h3><p>El mismo acorde <strong>Sol–Si–Re</strong> es la tónica (T): centro de reposo.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">El giro <strong>S → D → T</strong> es el esqueleto de la cadencia perfecta.</p>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L2 · Escritura a cuatro voces: el coro mixto                         */
+  /* ---------------------------------------------------------------------- */
+  C.m1l2 = {
+    id: "m1l2",
+    kicker: "Módulo 01",
+    title: "Escritura a cuatro voces: el coro mixto",
+    subtitle: "Soprano, contralto, tenor y bajo: registro, distancia y disposición.",
+    scenes: [
+      {
+        id: "m1l2-01",
+        caption: "Escribir a cuatro voces es ordenar cuatro registros: soprano, contralto, tenor y bajo.",
+        narrate: "Escribir a cuatro voces es ordenar cuatro registros: soprano, contralto, tenor y bajo. Cada voz tiene su ámbito y su lugar; juntas forman el coro mixto.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 02</div>
+          <h1 class="cap-h1">Escribir a cuatro voces:<br><em>el coro mixto</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Soprano, contralto, tenor y bajo: registros, distancias, disposición y posición.</p>
+          <div class="cap-grid four" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Soprano</h3><p>La voz aguda. Clave de sol.</p></div>
+            <div class="cap-card cap-anim" style="--i:3"><h3>Contralto</h3><p>Voz media-aguda. Clave de sol.</p></div>
+            <div class="cap-card cap-anim" style="--i:4"><h3>Tenor</h3><p>Voz media-grave. Clave de fa o sol octavada.</p></div>
+            <div class="cap-card cap-anim" style="--i:5"><h3>Bajo</h3><p>La voz grave. Clave de fa.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l2-02",
+        caption: "Orden de agudo a grave: S–A–T–B. No debe haber cruces entre voces.",
+        narrate: "De agudo a grave: soprano, contralto, tenor y bajo. Las voces no deben cruzarse: la soprano queda por encima del contralto, el contralto por encima del tenor y el tenor por encima del bajo.",
+        html: `<div class="cap-kicker">Orden y registro</div>
+          <h2 class="cap-h2">Sin cruces entre voces</h2>
+          <div class="cap-col" style="gap:8px;margin-top:12px;max-width:520px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Soprano · S</h3><p>La línea superior.</p></div>
+            <div class="cap-card cap-anim" style="--i:1"><h3>Contralto · A</h3><p>Debajo de la soprano.</p></div>
+            <div class="cap-card cap-anim" style="--i:2"><h3>Tenor · T</h3><p>Debajo del contralto.</p></div>
+            <div class="cap-card cap-anim" style="--i:3"><h3>Bajo · B</h3><p>La línea inferior.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l2-03",
+        caption: "S–A y A–T: hasta una 6.ª. T–B: hasta dos octavas, preferiblemente una 11.ª.",
+        narrate: "Para que el coro suene equilibrado, respeta las distancias: entre soprano y contralto, hasta una sexta; entre contralto y tenor, hasta una sexta; entre tenor y bajo, hasta dos octavas, preferiblemente una undécima.",
+        html: `<div class="cap-kicker">Distancias entre voces</div>
+          <h2 class="cap-h2">Ni demasiado juntas ni demasiado separadas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0;text-align:center"><div class="cap-big">6.ª</div><h3 style="margin-top:4px">Soprano–Contralto</h3><p>Hasta una sexta.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1;text-align:center"><div class="cap-big">6.ª</div><h3 style="margin-top:4px">Contralto–Tenor</h3><p>Hasta una sexta.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2;text-align:center"><div class="cap-big">11.ª</div><h3 style="margin-top:4px">Tenor–Bajo</h3><p>Hasta dos octavas; mejor, una undécima.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l2-04",
+        caption: "Cerrada: no cabe ninguna nota del acorde entre las voces superiores. Abierta: sí cabe.",
+        narrate: "Según cómo se repartan las tres voces superiores, la disposición es cerrada o abierta. En la cerrada no cabe ninguna nota del acorde entre tenor, contralto y soprano; en la abierta sí cabe. Escucha el mismo Do mayor en las dos.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Disposición</div>
+          <h2 class="cap-h2">Cerrada y abierta</h2>
+          <div style="margin-top:10px">${staffBox(0, "Do mayor: cerrada y abierta")}</div>
+          <div class="cap-grid two" style="margin-top:10px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Cerrada</h3><p>Las voces superiores están tan juntas que <strong>no cabe ninguna nota</strong> del acorde entre ellas.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Abierta</h3><p>Entre las voces superiores <strong>sí cabe</strong> alguna nota del acorde. El tenor salta a Sol y el soprano a Mi.</p></div>
+          </div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C4", "E4", "G4", "C5"], l: "Cerrada", s: "Bajo–Tenor–Contralto–Soprano" },
+          { n: ["C4", "G4", "C5", "E5"], l: "Abierta", s: "misma tríada, otras distancias" }
+        ] }],
+        cues: [{ at: 1.8, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.46 }]
+      },
+      {
+        id: "m1l2-05",
+        caption: "Posición = nota del soprano: octava, tercera o quinta. En estado fundamental se duplica la fundamental.",
+        narrate: "La posición la determina la nota que lleva el soprano: octava si es la fundamental, tercera si es la tercera, quinta si es la quinta. En estado fundamental se duplica la fundamental. La tercera y la sensible, por regla general, no se duplican.",
+        html: `<div class="cap-kicker">Posición y duplicación</div>
+          <h2 class="cap-h2">El soprano manda en la posición</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Posición</h3><p>La nota del <strong>soprano</strong> da nombre a la posición: <strong>de octava</strong> (fundamental), <strong>de tercera</strong> o <strong>de quinta</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Duplicación</h3><p>En estado fundamental se duplica la <strong>fundamental</strong>. No se duplica la tercera ni la sensible.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">En la partitura coral, la fundamental está en el bajo, la tercera define mayor o menor y la quinta completa la tríada.</p>`
+      },
+      {
+        id: "m1l2-06",
+        caption: "Orden práctico: bajo → soprano → contralto → tenor → revisar.",
+        narrate: "Un orden práctico: escribe primero el bajo, luego el soprano, después el contralto y por último el tenor. Revisa cruces, distancias y que el acorde esté completo. Y evita duplicar la tercera o la sensible en estado fundamental.",
+        html: `<div class="cap-kicker">Método de trabajo</div>
+          <h2 class="cap-h2">Cuatro pasos y una revisión</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Bajo", "Coloca la fundamental o la nota del cifrado.", "gold", 0)}
+            ${card("2 · Soprano", "Elige la posición: 8.ª, 3.ª o 5.ª.", "gold", 1)}
+            ${card("3 · Contralto", "Completa el acorde sin cruzar voces.", "gold", 2)}
+            ${card("4 · Tenor", "Cierra la disposición y revisa distancias.", "gold", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">Revisa: acorde completo, sin cruces, S–A y A–T hasta 6.ª, T–B hasta 11.ª, y <strong>sin duplicar la tercera ni la sensible</strong>.</p>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L3 · Movimiento de voces y enlace natural de acordes                 */
+  /* ---------------------------------------------------------------------- */
+  C.m1l3 = {
+    id: "m1l3",
+    kicker: "Módulo 01",
+    title: "Movimiento de voces y enlace natural de acordes",
+    subtitle: "Directo, contrario y oblicuo; paralelas prohibidas; enlace por quinta y por segunda.",
+    scenes: [
+      {
+        id: "m1l3-01",
+        caption: "Tres movimientos entre dos voces: directo, contrario y oblicuo.",
+        narrate: "Cuando dos voces se mueven a la vez, su relación puede ser directa, contraria u oblicua. Distinguir estos movimientos es la base para enlazar acordes sin caer en paralelas.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 03</div>
+          <h1 class="cap-h1">Movimiento de voces<br><em>y enlace natural</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Directo, contrario y oblicuo; quintas y octavas paralelas; enlace por quinta y por segunda.</p>
+          <div class="cap-row" style="margin-top:14px">${pill("Directo", "gold")}${pill("Contrario", "green")}${pill("Oblicuo", "red")}</div>`
+      },
+      {
+        id: "m1l3-02",
+        caption: "Directo: misma dirección (paralelo si conserva el intervalo). Contrario: direcciones opuestas. Oblicuo: una voz se queda.",
+        narrate: "El movimiento directo lleva las dos voces en la misma dirección; si conservan el mismo intervalo, es paralelo. El contrario las lleva en direcciones opuestas. Y el oblicuo deja una voz quieta mientras la otra se mueve.",
+        html: `<div class="cap-kicker">Tipos de movimiento</div>
+          <h2 class="cap-h2">Cómo se mueven dos voces</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Directo</h3><p>Las dos voces van en la <strong>misma dirección</strong>. Si conservan el mismo intervalo, se llama <strong>paralelo</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Contrario</h3><p>Las voces se mueven en <strong>direcciones opuestas</strong>: una sube y la otra baja.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Oblicuo</h3><p>Una voz se mueve y la otra <strong>se queda</strong> en su nota.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l3-03",
+        caption: "Evita 5.ª y 8.ª paralelas; también las directas alcanzadas por salto.",
+        narrate: "Las quintas y las octavas paralelas están prohibidas: dos voces no deben llegar a una quinta u octava moviéndose en paralelo, porque el intervalo suena vacío y la independencia se pierde. También se evitan las quintas y octavas directas alcanzadas por salto.",
+        html: `<div class="cap-kicker">Las paralelas prohibidas</div>
+          <h2 class="cap-h2">Quintas y octavas</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>Prohibidas</h3><p><strong>5.ª y 8.ª paralelas:</strong> dos voces se mueven en paralelo conservando el intervalo. Pierden independencia.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>También directas</h3><p><strong>Por salto:</strong> dos voces saltan y llegan juntas a una quinta u octava. Evítalas, sobre todo entre extremos.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Las consonancias perfectas son bellas, pero deben llegar por movimiento contrario o con una voz quieta.</p>`
+      },
+      {
+        id: "m1l3-04",
+        caption: "Enlace natural por quinta: el bajo salta 4.ª/5.ª, la nota común se queda y las demás voces van por grado conjunto.",
+        narrate: "En el enlace por relación de quinta, la fundamental del bajo salta una cuarta o una quinta; la nota común se conserva en su voz; y las demás voces se mueven por grado conjunto, por la vía más cercana.",
+        html: `<div class="cap-kicker">Enlace natural por quinta</div>
+          <h2 class="cap-h2">La vía más cercana</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · El bajo", "Salta una <strong>4.ª o 5.ª</strong> hasta la fundamental del siguiente acorde.", "green", 0)}
+            ${card("2 · Nota común", "El sonido común de ambos acordes <strong>se mantiene en la misma voz</strong>.", "green", 1)}
+            ${card("3 · Las demás", "Las otras dos voces van <strong>por grado conjunto</strong> a la nota más cercana.", "green", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Mueve primero la tercera del acorde inicial. Si el primero era cerrado, el segundo suele seguir cerrado.</p>`
+      },
+      {
+        id: "m1l3-05",
+        caption: "T–D–T en Do mayor: la nota común se queda; las demás voces se mueven por grado conjunto.",
+        narrate: "Escucha T–D–T en Do mayor. En T–D el bajo baja de Do a Sol, el Sol del tenor se mantiene como nota común, el contralto Do baja a Si y el soprano Mi baja a Re. En D–T, el Si sube a Do y el Re sube a Mi. No hay paralelas.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">T – D – T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Enlace natural por relación de quinta")}</div>
+          <p class="cap-text" style="margin-top:8px">Bajo: Do3–Sol2–Do3. Tenor: Sol3 se queda. Contralto: Do4–Si3–Do4. Soprano: Mi4–Re4–Mi4.</p>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "B–T–A–S" },
+          { n: ["G2", "D3", "G3", "B3"], l: "D", s: "Sol en el bajo" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "resolución" }
+        ] }],
+        cues: [{ at: 2.2, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.45 }]
+      },
+      {
+        id: "m1l3-06",
+        caption: "Enlace por segunda: sin notas comunes, el bajo mueve 2.ª y las voces superiores van en sentido contrario.",
+        narrate: "En la relación de segunda no hay notas comunes. El bajo se mueve una segunda y las voces superiores se conducen en dirección contraria hacia la nota más cercana. Dos voces superiores van por segunda y la fundamental duplicada se mueve una tercera.",
+        html: `<div class="cap-kicker">Enlace natural por segunda</div>
+          <h2 class="cap-h2">Sin notas comunes: movimiento contrario</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("El bajo", "Se mueve una <strong>2.ª</strong>, no una séptima, hasta la fundamental siguiente.", "gold", 0)}
+            ${card("Voces superiores", "Van en <strong>dirección contraria</strong> al bajo hacia el sonido más cercano.", "gold", 1)}
+            ${card("La fundamental", "La fundamental duplicada se mueve una <strong>3.ª</strong>; dos voces van por 2.ª.", "gold", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">En la subdominante, tenor y bajo <strong>no deben estar al unísono</strong>: sin movimiento contrario aparecerían quintas u octavas paralelas.</p>`
+      },
+      {
+        id: "m1l3-07",
+        caption: "Revisa siempre: sin 5.ª/8.ª paralelas ni directas, sensible resuelta y voces por la vía más cercana.",
+        narrate: "Antes de dar por bueno un enlace, toca cada voz y escucha. Revisa que no haya quintas ni octavas paralelas, que la sensible resuelva y que las voces se muevan por la vía más cercana. La claridad del bajo y del soprano guía todo lo demás.",
+        html: `<div class="cap-kicker">Antes de seguir</div>
+          <h2 class="cap-h2">Lista de control del enlace</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Movimiento", "¿Directo, contrario u oblicuo? ¿Hay paralelas o directas?", "red", 0)}
+            ${card("2 · Nota común", "En relación de quinta, ¿se queda en la misma voz?", "gold", 1)}
+            ${card("3 · Grado conjunto", "Las demás voces, ¿van a la nota más cercana?", "gold", 2)}
+            ${card("4 · Sensible", "¿Resuelve ascendiendo a la tónica?", "green", 3)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.6, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L4 · Enlace libre de tríadas y síncopa armónica                      */
+  /* ---------------------------------------------------------------------- */
+  C.m1l4 = {
+    id: "m1l4",
+    kicker: "Módulo 01",
+    title: "Enlace libre de tríadas y síncopa armónica",
+    subtitle: "Variantes del enlace natural, tónica incompleta y el pecado de la síncopa armónica.",
+    scenes: [
+      {
+        id: "m1l4-01",
+        caption: "Enlace natural: conserva la nota común y va por la vía más cercana. Enlace libre: es correcto, pero no sigue ese camino.",
+        narrate: "El enlace natural conserva la nota común en la misma voz y conduce las demás por la vía más cercana. El enlace libre es cualquier enlace correcto que no sigue ese camino: porque no conserva el sonido común, porque cambia la disposición o porque mueve la voz que tenía la nota común.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 04</div>
+          <h1 class="cap-h1">Enlace libre de tríadas<br><em>y síncopa armónica</em></h1>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Enlace natural</h3><p>Conserva la <strong>nota común</strong> en la misma voz y conduce las demás por la <strong>vía más cercana</strong>.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Enlace libre</h3><p>Es correcto, pero <strong>no conserva</strong> la nota común, cambia la disposición o mueve esa voz.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l4-02",
+        caption: "Enlace libre por quinta conservando la nota común: cambia la disposición. Si la sensible está en el soprano, debe subir a la tónica.",
+        narrate: "En relación de quinta, el enlace libre puede conservar el sonido común y, aun así, separarse del enlace natural al cambiar la disposición o el movimiento de las otras voces. Cuidado con la sensible en el soprano: cuando la dominante resuelve a la tónica, debe subir a la tónica.",
+        html: `<div class="cap-kicker">Enlace libre por quinta</div>
+          <h2 class="cap-h2">Conservar la nota común… y cambiar la disposición</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Qué cambia</h3><p>La fundamental del bajo pasa a la siguiente; la nota común se mantiene; la tercera puede saltar a la tercera siguiente y la disposición cambia (cerrada ↔ abierta).</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Sensible en el soprano</h3><p>Cuando la dominante con la sensible en el soprano resuelve a la tónica, la sensible <strong>debe resolver subiendo</strong> a la fundamental.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l4-03",
+        caption: "Sin conservar la nota común: el bajo va a la fundamental y las voces superiores se mueven cerca, preferentemente en sentido contrario.",
+        narrate: "También puedes enlazar sin conservar la nota común: el bajo va a la fundamental siguiente y las voces superiores se mueven a un sonido cercano del nuevo acorde. Es preferible mover el bajo por cuarta ascendente o descendente y que las voces superiores vayan en movimiento contrario.",
+        html: `<div class="cap-kicker">Enlace libre por quinta sin nota común</div>
+          <h2 class="cap-h2">Mover las voces con suavidad</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card cap-anim" style="--i:0"><h3>El bajo</h3><p>Va a la fundamental siguiente; se prefiere el salto de <strong>cuarta</strong> ascendente o descendente.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Las voces superiores</h3><p>Se mueven a un sonido cercano del nuevo acorde, preferentemente por <strong>movimiento contrario</strong>.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">La regla no cambia: sin paralelas, sin directas por salto y con la sensible bien conducida.</p>`
+      },
+      {
+        id: "m1l4-04",
+        caption: "Enlace de quinta con movimiento melódico: T–D–T en Do mayor.",
+        narrate: "Escucha este enlace de quinta con movimiento melódico: en T–D, el tenor mantiene Sol, el bajo salta a Sol grave, el contralto Do baja a Si y el soprano Mi baja a Re. En D–T, el Si sube a Do y el Re sube a Mi.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">T – D – T con movimiento melódico</h2>
+          <div style="margin-top:10px">${staffBox(0, "Enlace de quinta con movimiento melódico")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("T · posición de 3.ª", "gold")}${pill("D · nota común Sol3", "red")}${pill("T · resolución", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "G3", "C4", "E4"], l: "T", s: "posición de 3.ª" },
+          { n: ["G2", "G3", "B3", "D4"], l: "D", s: "nota común Sol3" },
+          { n: ["C3", "G3", "C4", "E4"], l: "T", s: "resolución" }
+        ] }],
+        cues: [{ at: 2.2, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.45 }]
+      },
+      {
+        id: "m1l4-05",
+        caption: "D completa → T incompleta (sin 5.ª, fundamental triplicada). T completa → D incompleta (sin 5.ª).",
+        narrate: "Cuando una dominante completa resuelve a tónica, es frecuente obtener una tónica incompleta: se omite la quinta y se triplica la fundamental. Si prefieres una tónica completa, parte de una dominante incompleta, sin su quinta y con la fundamental duplicada.",
+        html: `<div class="cap-kicker">Tónica completa o incompleta</div>
+          <h2 class="cap-h2">¿Cómo resolver la dominante?</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>D completa → T incompleta</h3><p>Si la dominante lleva su quinta, la tónica puede omitir la quinta y <strong>triplicar la fundamental</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>D incompleta → T completa</h3><p>Si quieres tónica completa, parte de una dominante <strong>sin quinta</strong> y con la fundamental duplicada.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l4-06",
+        caption: "Síncopa armónica: no repitas en tiempo fuerte el acorde que sonó en el tiempo débil anterior.",
+        narrate: "Evita la síncopa armónica: no repitas en tiempo fuerte el acorde que ya sonó en el tiempo débil anterior, ni cambies de armonía en parte débil. Si lo haces, el oyente percibe un desplazamiento incómodo del acento.",
+        html: `<div class="cap-kicker">El pecado de la síncopa armónica</div>
+          <h2 class="cap-h2">La armonía también tiene acento</h2>
+          <div class="cap-rhythm" style="margin-top:12px">
+            <div class="cap-beat cap-anim" style="--i:0"><strong>1</strong><span>fuerte · acorde A</span></div>
+            <div class="cap-beat weak cap-anim" style="--i:1"><strong>2</strong><span>débil · acorde B</span></div>
+            <div class="cap-beat accent cap-anim" style="--i:2"><strong>3</strong><span>fuerte · ¿B otra vez?</span></div>
+            <div class="cap-beat weak cap-anim" style="--i:3"><strong>4</strong><span>débil</span></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">Repetir B en el tiempo fuerte 3 produce <strong>síncopa armónica</strong>: el acento métrico y el armónico se desalinean.</p>`
+      },
+      {
+        id: "m1l4-07",
+        caption: "Natural si la melodía lo permite; libre si necesitas movimiento. Revisa sensible, paralelas y síncopa.",
+        narrate: "La regla práctica: si puedes mantener la nota común sin empobrecer la melodía, usa el enlace natural. Si la nota común está en el soprano y necesitas una línea más viva, usa el enlace libre. En ambos casos revisa la sensible, las paralelas y la síncopa armónica.",
+        html: `<div class="cap-kicker">Regla práctica</div>
+          <h2 class="cap-h2">¿Natural o libre?</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Usa el natural</h3><p>Si puedes conservar la nota común y la melodía queda bien.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Usa el libre</h3><p>Si la nota común está en el soprano y necesitas una línea más viva. Cuida la sensible.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Y siempre: sin quintas ni octavas paralelas, sin síncopa armónica.</p>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.7, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L5 · Inversiones: el acorde de sexta y el de cuarta y sexta          */
+  /* ---------------------------------------------------------------------- */
+  C.m1l5 = {
+    id: "m1l5",
+    kicker: "Módulo 01",
+    title: "Inversiones: el acorde de sexta y el de cuarta y sexta",
+    subtitle: "Primera inversión (6) y segunda inversión (6/4): duplicaciones, usos y el 6/4 cadencial.",
+    scenes: [
+      {
+        id: "m1l5-01",
+        caption: "La misma tríada cambia de peso según la nota del bajo: 5/3, 6 y 6/4.",
+        narrate: "Una tríada puede presentarse en tres estados según la nota que quede en el bajo. El estado fundamental reposa; la primera inversión da fluidez; la segunda inversión es inestable y tiene usos muy precisos.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 05</div>
+          <h1 class="cap-h1">Inversiones:<br><em>el acorde de sexta</em> y el 6/4</h1>
+          <p class="cap-lead cap-anim" style="--i:1">La misma tríada en tres estados: fundamental, primera inversión y segunda inversión.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center"><div class="cap-big">5/3</div><h3 style="margin-top:4px">Fundamental</h3><p>Do en el bajo. Reposa.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3;text-align:center"><div class="cap-big">6</div><h3 style="margin-top:4px">1.ª inversión</h3><p>Mi en el bajo. Fluida.</p></div>
+            <div class="cap-card red cap-anim" style="--i:4;text-align:center"><div class="cap-big">6/4</div><h3 style="margin-top:4px">2.ª inversión</h3><p>Sol en el bajo. Inestable.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l5-02",
+        caption: "1.ª inversión (6): 3.ª en el bajo. Libre; duplica fundamental o 5.ª, nunca la sensible.",
+        narrate: "En la primera inversión, la tercera del acorde queda en el bajo. Se cifra seis o seis tres. Es un acorde libre y fluido; se duplican la fundamental o la quinta, y nunca la sensible. En tónica y subdominante puede duplicarse a veces la tercera.",
+        html: `<div class="cap-kicker">Primera inversión</div>
+          <h2 class="cap-h2">El acorde de sexta</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>6 o 6/3</h3><p>La <strong>tercera</strong> está en el bajo. Entre el bajo y la nota superior más cercana hay una sexta. Se usa con libertad y da fluidez al bajo.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Duplicación</h3><p>Se duplican la <strong>fundamental</strong> o la <strong>quinta</strong>. Nunca la tercera de la dominante (la sensible). En T y S, a veces se duplica la tercera.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l5-03",
+        caption: "2.ª inversión (6/4): 5.ª en el bajo. Inestable; se duplica la quinta; usos precisos.",
+        narrate: "En la segunda inversión, la quinta del acorde está en el bajo. Se cifra seis cuatro. Es un acorde inestable, con usos restringidos, y se duplica la quinta: la nota del bajo.",
+        html: `<div class="cap-kicker">Segunda inversión</div>
+          <h2 class="cap-h2">El acorde de cuarta y sexta</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>6/4</h3><p>La <strong>quinta</strong> está en el bajo. Es un acorde <strong>inestable</strong>, más restringido que la primera inversión.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Duplicación</h3><p>Se duplica la <strong>quinta</strong>: la nota que está en el bajo. No es un acorde para usar en cualquier lugar.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l5-04",
+        caption: "Do mayor: fundamental (Do), 1.ª inversión (Mi), 2.ª inversión (Sol).",
+        narrate: "Escucha el mismo Do mayor en sus tres estados. El estado fundamental reposa; la primera inversión, con Mi en el bajo, es ligera; la segunda, con Sol en el bajo, suena suspendida y pide seguir moviéndose.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Do mayor: tres estados</h2>
+          <div style="margin-top:10px">${staffBox(0, "Do mayor: fundamental, 1.ª y 2.ª inversión")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("T · Do en el bajo", "gold")}${pill("T6 · Mi en el bajo", "green")}${pill("T 6/4 · Sol en el bajo", "red")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C4", "E4", "G4"], l: "T", s: "Do en el bajo" },
+          { n: ["E4", "G4", "C5"], l: "T6", s: "Mi en el bajo" },
+          { n: ["G4", "C5", "E5"], l: "T 6/4", s: "Sol en el bajo" }
+        ] }],
+        cues: [{ at: 1.8, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.45 }]
+      },
+      {
+        id: "m1l5-05",
+        caption: "El 6/4 se usa arpegiado, de paso, sobre pedal y como cadencial.",
+        narrate: "El seis cuatro solo se emplea en situaciones muy concretas: arpegiado, cuando la misma función aparece antes o después; de paso, cuando el bajo se mueve por grado conjunto; sobre pedal, con el bajo inmóvil; y cadencial, en la tónica sobre el quinto grado antes de la dominante.",
+        html: `<div class="cap-kicker">Usos del 6/4</div>
+          <h2 class="cap-h2">Cuatro situaciones</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Arpegiado", "La misma función aparece antes o después: Do–Mi–Sol–Do.", "gold", 0)}
+            ${card("De paso", "El bajo se mueve por grado conjunto: Do–Mi–Fa… o Do–Si–La.", "gold", 1)}
+            ${card("Pedal", "El bajo se mantiene mientras la armonía cambia por encima.", "gold", 2)}
+            ${card("Cadencial", "Tónica sobre el V grado antes de la dominante: T6/4 → D.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m1l5-06",
+        caption: "T – S – T6/4 – D7 – T. El 6/4 cadencial ya es dominante con doble retardo 4–3 y 6–5.",
+        narrate: "En la gran cadencia perfecta aparece el seis cuatro cadencial: la tónica sobre el quinto grado. En realidad es la dominante con doble retardo: la cuarta y la sexta retrasan la tercera y la quinta. Después llega la dominante séptima y la tónica.",
+        html: `<div class="cap-kicker">El 6/4 cadencial</div>
+          <h2 class="cap-h2">La gran cadencia perfecta</h2>
+          <div class="cap-row center" style="margin-top:12px">
+            ${pill("T", "gold")}${pill("→", "")}${pill("S", "green")}${pill("→", "")}${pill("T6/4", "red")}${pill("→", "")}${pill("D7", "red")}${pill("→", "")}${pill("T", "gold")}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Apariencia de tónica</h3><p><strong>Do–Mi–Sol con Sol en el bajo:</strong> segunda inversión de la tónica.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Función de dominante</h3><p>Su cuarta (Do) y su sexta (Mi) resuelven a la tercera (Si) y la quinta (Re): <strong>4–3 y 6–5</strong>.</p></div>
+          </div>`,
+        cues: [{ at: 6.2, kind: "progress", chords: [["C4", "E4", "G4"], ["F4", "A4", "C5"], ["G3", "C4", "E4"], ["G3", "B3", "D4", "F4"], ["C3", "E3", "G3", "C4"]], each: 1.05, dur: 0.95, vel: 0.42 }]
+      },
+      {
+        id: "m1l5-07",
+        caption: "D6 → T6 no es posible: la sensible del bajo debe resolver en la fundamental de la tónica.",
+        narrate: "Y un límite importante: la dominante en primera inversión no puede enlazar con la tónica en primera inversión. La sensible está en el bajo y debe resolver subiendo a la fundamental de la tónica; por eso el bajo no puede quedar en la tercera de la tónica.",
+        html: `<div class="cap-kicker">Límite importante</div>
+          <h2 class="cap-h2">D6 → T6 no es posible</h2>
+          <div class="cap-row center" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0;text-align:center;flex:0 1 190px"><div class="cap-big" style="font-size:1.8rem">D6</div><p style="margin-top:4px">Si en el bajo (la sensible)</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.8rem">✕</div>
+            <div class="cap-card cap-anim" style="--i:2;text-align:center;flex:0 1 190px"><div class="cap-big" style="font-size:1.8rem">T6</div><p style="margin-top:4px">Mi en el bajo</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:12px">La sensible debe subir a la <strong>fundamental de la tónica</strong>: D6 resuelve en <strong>T</strong> (fundamental), no en T6.</p>`,
+        cues: [{ at: 5.0, kind: "progress", chords: [["B3", "D4", "G4"], ["C4", "E4", "G4"]], each: 1.4, dur: 1.25, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L6 · Notas extrañas a la armonía I: retardos, paso y bordaduras     */
+  /* ---------------------------------------------------------------------- */
+  C.m1l6 = {
+    id: "m1l6",
+    kicker: "Módulo 01",
+    title: "Notas extrañas a la armonía I: retardos, paso y bordaduras",
+    subtitle: "Retardo, apoyatura, doble retardo de la dominante, paso, bordadura, anticipación y escapadas.",
+    scenes: [
+      {
+        id: "m1l6-01",
+        caption: "Las notas extrañas adornan la melodía sin cambiar la función del acorde.",
+        narrate: "Las notas extrañas dan vida a la melodía sin cambiar la función del acorde. Se dividen en dos grupos: las que aparecen al cambiar el acorde, como el retardo y la apoyatura, y las que adornan un acorde ya establecido, como la nota de paso, la bordadura, la anticipación y la escapada.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 06</div>
+          <h1 class="cap-h1">Notas extrañas<br><em>a la armonía</em></h1>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Al cambiar el acorde</h3><p><strong>Retardo</strong> y <strong>apoyatura</strong>: suenan en tiempo fuerte con el nuevo acorde y luego resuelven.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Dentro del acorde</h3><p><strong>Paso, bordadura, anticipación y escapadas</strong>: adornan un acorde que ya está sonando.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l6-02",
+        caption: "Retardo: disonancia preparada que resuelve por grado conjunto. Apoyatura: igual, pero sin preparar.",
+        narrate: "El retardo es un sonido que se queda del acorde anterior: está preparado como nota común y, al cambiar el acorde, se convierte en disonancia. Después resuelve por grado conjunto, normalmente descendente. La apoyatura funciona igual, pero no está preparada: se alcanza por salto o grado conjunto.",
+        html: `<div class="cap-kicker">Retardo y apoyatura</div>
+          <h2 class="cap-h2">Resistirse al cambio</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Retardo (ret.)</h3><p><strong>Preparado:</strong> se mantiene del acorde anterior como nota común. Al cambiar el acorde se vuelve disonancia y resuelve por grado conjunto, normalmente bajando.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Apoyatura</h3><p><strong>No preparada:</strong> se alcanza por salto o grado conjunto en parte fuerte y resuelve por grado conjunto.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l6-03",
+        caption: "Doble retardo de la dominante: 4–3 y 6–5 (Sol–Do–Mi → Sol–Si–Re → Do).",
+        narrate: "El doble retardo de la dominante sustituye la tercera y la quinta por la cuarta y la sexta. En Do mayor, sobre Sol: Sol, Do, Mi. Luego Do baja a Si y Mi baja a Re: cuatro a tres, seis a cinco. La dominante resuelve finalmente en la tónica completa.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">El más característico</div>
+          <h2 class="cap-h2">Doble retardo de la dominante</h2>
+          <div style="margin-top:10px">${staffBox(0, "Doble retardo de la dominante en Do mayor")}</div>
+          <p class="cap-text" style="margin-top:8px">Sobre Sol: <strong>Sol–Do–Mi</strong> (4.ª y 6.ª) → <strong>Sol–Si–Re</strong> (3.ª y 5.ª) → <strong>Do–Mi–Sol</strong>.</p>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G2", "C3", "E3", "G3"], l: "D (ret.)", s: "4.ª y 6.ª" },
+          { n: ["G2", "B2", "D3", "G3"], l: "D", s: "4–3 y 6–5" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "tónica completa" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.45 }]
+      },
+      {
+        id: "m1l6-04",
+        caption: "Paso: grado conjunto → grado conjunto. Bordadura: sale y vuelve. Anticipación: se adelanta al acorde siguiente.",
+        narrate: "Dentro de un acorde ya establecido, la nota de paso enlaza por grado conjunto dos sonidos diferentes. La bordadura sale de una nota por grado conjunto y vuelve a ella en sentido contrario. La anticipación adelanta un sonido del acorde siguiente y lo mantiene cuando llega el cambio.",
+        html: `<div class="cap-kicker">Dentro del acorde</div>
+          <h2 class="cap-h2">Paso, bordadura y anticipación</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Nota de paso (p)", "Enlaza por <strong>grado conjunto</strong> dos sonidos diferentes. Suele ir en parte o tiempo débil.", "green", 0)}
+            ${card("Bordadura (b)", "Parte de una nota acordal, se mueve por <strong>segunda</strong> y regresa a ella.", "green", 1)}
+            ${card("Anticipación (ant)", "Nota del <strong>acorde siguiente</strong> que suena antes de tiempo; al cambiar el acorde ya está en su sitio.", "gold", 2)}
+          </div>`
+      },
+      {
+        id: "m1l6-05",
+        caption: "Mi–Re–Do–Re–Do: Re es paso entre Mi y Do, y bordadura inferior de Do.",
+        narrate: "Escucha este ejemplo sobre Do: Mi, Re, Do, Re, Do. Primero Re es una nota de paso entre Mi y Do; después Re funciona como bordadura inferior de Do: sale de Do, se aleja un tono y vuelve a Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Nota de paso y bordadura</h2>
+          <div style="margin-top:10px">${staffBox(0, "Sobre un Do grave: Mi–Re–Do–Re–Do")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Mi → Re → Do: Re es paso", "green")}${pill("Do → Re → Do: Re es bordadura", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E4"], l: "E", s: "3.ª real" },
+          { n: ["C3", "D4"], l: "D (p)", s: "nota de paso" },
+          { n: ["C3", "C4"], l: "C", s: "8.ª real" },
+          { n: ["C3", "D4"], l: "D (b)", s: "bordadura inferior" },
+          { n: ["C3", "C4"], l: "C", s: "regreso" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.45 }]
+      },
+      {
+        id: "m1l6-06",
+        caption: "Escapada A: salto → grado conjunto. Escapada B: grado conjunto → salto.",
+        narrate: "Las escapadas son notas extrañas que se alcanzan o abandonan por salto: la A entra por salto y sale por grado conjunto; la B entra por grado conjunto y sale por salto. Para analizar, mira los tiempos fuertes: suelen ser notas reales o retardos; las notas débiles que se mueven por grados suelen ser paso, bordadura o escapada.",
+        html: `<div class="cap-kicker">Escapadas y método de análisis</div>
+          <h2 class="cap-h2">Salir de la nota acordal</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Escapada tipo A</h3><p>Se alcanza por <strong>salto</strong> y resuelve por <strong>grado conjunto</strong> al sonido acordal.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Escapada tipo B</h3><p>Se alcanza por <strong>grado conjunto</strong> y resuelve por <strong>salto</strong> al sonido acordal.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px"><strong>Truco:</strong> tiempos fuertes al cambiar el acorde → notas reales o retardos. Tiempos débiles que se mueven por grados → paso, bordadura o escapada.</p>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.7, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M1L7 · Ritmo armónico, textura y bajo cifrado                          */
+  /* ---------------------------------------------------------------------- */
+  C.m1l7 = {
+    id: "m1l7",
+    kicker: "Módulo 01",
+    title: "Ritmo armónico, textura y bajo cifrado",
+    subtitle: "Frecuencia del cambio armónico, texturas y realización del bajo cifrado.",
+    scenes: [
+      {
+        id: "m1l7-01",
+        caption: "Ritmo armónico: frecuencia con la que cambia la armonía. Cada negra = agitado; cada compás = amplio.",
+        narrate: "El ritmo armónico es la frecuencia con la que cambia la armonía. Si los acordes cambian cada negra, el efecto es agitado; si cambian cada compás o cada dos compases, la música se vuelve más amplia y estable.",
+        html: `<div class="cap-kicker">Armonía diatónica · Cápsula 07</div>
+          <h1 class="cap-h1">Ritmo armónico, textura<br><em>y bajo cifrado</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">¿Cada cuánto cambia la armonía? ¿Cómo se combinan las líneas? ¿Cómo se realiza un bajo cifrado?</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Cambio rápido</h3><p>Un acorde por negra: efecto <strong>agitado</strong>, más movimiento.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3"><h3>Cambio lento</h3><p>Un acorde por compás o cada dos compases: música más <strong>amplia y estable</strong>.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l7-02",
+        caption: "La cadencia frena el ritmo armónico: más tiempo para la dominante y para la tónica final.",
+        narrate: "Mira esta cadencia: los dos primeros acordes se reparten en mitades de compás; la dominante séptima ocupa un compás y la tónica cierra. Esa ampliación del último acorde hace que la cadencia llegue al oyente.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Ritmo armónico en una cadencia</h2>
+          <div style="margin-top:10px">${staffBox(0, "Cadencia: T – S – D7 – T")}</div>
+          <p class="cap-text" style="margin-top:8px">En las cadencias el ritmo armónico suele <strong>frenar</strong>: la dominante y la tónica reciben más tiempo.</p>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "compás 1, tiempos 1–2" },
+          { n: ["F3", "A3", "C4", "F4"], l: "S", s: "compás 1, tiempos 3–4" },
+          { n: ["G3", "B3", "D4", "F4"], l: "D7", s: "compás 2" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "cierre" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.5, dur: 1.3, vel: 0.45 }]
+      },
+      {
+        id: "m1l7-03",
+        caption: "Monofónica: una línea. Homofónica: melodía + acordes. Polifónica: líneas independientes.",
+        narrate: "La textura describe cómo se combinan las líneas. Monofónica: una sola melodía, sin acompañamiento. Homofónica: una melodía con acordes o acompañamiento en bloque. Polifónica: varias líneas melódicas independientes que suenan a la vez.",
+        html: `<div class="cap-kicker">Textura musical</div>
+          <h2 class="cap-h2">Tres maneras de combinar las líneas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Monofónica</h3><p>Una sola melodía, sin acompañamiento (o con octavas). Canto gregoriano, una escala sola.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Homofónica</h3><p>Una melodía con acordes o acompañamiento en bloque: melodía y armonía avanzan juntas.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Polifónica</h3><p>Varias líneas melódicas independientes que suenan a la vez: contrapunto.</p></div>
+          </div>`
+      },
+      {
+        id: "m1l7-04",
+        caption: "Cifras sobre el bajo: 5/3, 6, 6/4 (tríadas); 7, 6/5, 4/3, 2 (séptimas).",
+        narrate: "En el bajo cifrado se escribe solo el bajo con cifras encima que indican los intervalos de las voces superiores. Cinco tres es una tríada fundamental; seis, primera inversión; seis cuatro, segunda. Con séptima: siete, seis cinco, cuatro tres y dos indican las inversiones del acorde de séptima.",
+        html: `<div class="cap-kicker">El bajo cifrado</div>
+          <h2 class="cap-h2">Las cifras describen intervalos sobre el bajo</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Tríadas</h3><div class="cap-row" style="margin-top:6px">${pill("5/3 · T", "gold")}${pill("6 · T6", "gold")}${pill("6/4 · T6/4", "gold")}</div><p style="margin-top:7px">Fundamental, 1.ª y 2.ª inversión.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Séptimas</h3><div class="cap-row" style="margin-top:6px">${pill("7", "green")}${pill("6/5", "green")}${pill("4/3", "green")}${pill("2", "green")}</div><p style="margin-top:7px">Fundamental, 1.ª, 2.ª y 3.ª inversión del acorde de séptima.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Las cifras no dicen solo qué acorde es: dicen <strong>cómo se dispone</strong>.</p>`
+      },
+      {
+        id: "m1l7-05",
+        caption: "Realizar bajo cifrado: leer cifra → disponer voces → conducir sin paralelas → revisar sensibles.",
+        narrate: "Realizar un bajo cifrado es traducir las cifras a un acorde y disponerlo a cuatro voces. Primero lee la cifra y deduce la función; después coloca las voces; conduce cada una evitando quintas y octavas paralelas; y por último revisa la sensible y las disonancias.",
+        html: `<div class="cap-kicker">Método</div>
+          <h2 class="cap-h2">Realizar un bajo cifrado</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Leer", "Cifra y función: 6/5 = D7 en 1.ª inversión.", "gold", 0)}
+            ${card("2 · Disponer", "Coloca bajo, soprano, contralto y tenor.", "gold", 1)}
+            ${card("3 · Conducir", "Sin 5.ª/8.ª paralelas ni directas.", "gold", 2)}
+            ${card("4 · Revisar", "Sensible, disonancias y resolución.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m1l7-06",
+        caption: "Estudia al piano: bajo → bajo y soprano → cuatro voces.",
+        narrate: "Un buen método de estudio: toca siempre al piano lo que escribes. Primero el bajo solo, luego el bajo con el soprano y, por último, las cuatro voces juntas. Oír las quintas paralelas es la mejor forma de no volver a escribirlas.",
+        html: `<div class="cap-kicker">Consejo de estudio</div>
+          <h2 class="cap-h2">Toca antes de dar por buena la armonía</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · Bajo solo", "Escucha la línea fundamental y su dirección.", "gold", 0)}
+            ${card("2 · Bajo y soprano", "Comprueba el marco exterior y la melodía.", "gold", 1)}
+            ${card("3 · Cuatro voces", "Revisa el equilibrio y las paralelas.", "green", 2)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
       }
     ]
   };
