@@ -28,7 +28,7 @@ Aplicación web interactiva de nivel universitario para estudiar **armonía, con
 
 > **Nota:** la versión publicada en línea no incluye los PDF originales (obras de terceros); la aplicación funciona completa sin ellos.
 
-Es un curso completo y autocontenido: ruta de aprendizaje en **4 periodos, 26 módulos y 187 lecciones** (≈ 87 h de estudio), **cápsulas animadas nativas con narración en los Módulos 00–10 y 23–25**, **certificados simbólicos de culminación por periodo y del curso completo**, **perfil de egreso**, teoría esencial, **221 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa, y ejemplos específicos de guitarra en clave de sol), **34 laboratorios dentro de las lecciones**, **16 herramientas independientes**, **561 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **561 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
+Es un curso completo y autocontenido: ruta de aprendizaje en **4 periodos, 26 módulos y 187 lecciones** (≈ 87 h de estudio), **cápsulas animadas nativas con narración en todos los Módulos 00–25**, **certificados simbólicos de culminación por periodo y del curso completo**, **perfil de egreso**, teoría esencial, **221 ejemplos musicales** dibujados y con sonido (la mayoría en gran pentagrama: clave de sol + clave de fa, y ejemplos específicos de guitarra en clave de sol), **34 laboratorios dentro de las lecciones**, **16 herramientas independientes**, **561 ejercicios prácticos** con pistas y soluciones comentadas (con pentagramas dados y de solución modelo), **561 preguntas de repaso**, **glosario de 342 términos**, cuaderno de apuntes y examen final aleatorio.
 
 Los cuatro periodos son: **I. Fundamentos y armonía tonal**, **II. Armonía práctica y contrapunto**, **III. Fuga, formas musicales y siglo XX** y **IV. Orquestación, repertorios, jazz y creación**. Cada periodo tiene su certificado simbólico (no oficial) y, al completar toda la ruta, se habilita el certificado del curso completo y el perfil de egreso.
 
@@ -126,13 +126,13 @@ Quien completa las 187 lecciones no solo conoce reglas: ha construido una **form
 
 **Competencias transversales:** análisis auditivo y visual con partitura; escritura musical en el pentagrama; composición y desarrollo temático; arreglo y orquestación; investigación y contextualización; comunicación con vocabulario técnico; aprendizaje autónomo; pensamiento crítico.
 
-**Evidencias del recorrido:** 26 módulos, 187 lecciones, 561 ejercicios prácticos, 561 preguntas de repaso, 221 ejemplos musicales, 34 laboratorios dentro de las lecciones, 16 herramientas independientes (incluido el mástil de guitarra), 342 términos de glosario, 26 proyectos de módulo, ≈ 87 h de estudio estimado, 4 certificados simbólicos de periodo, certificado simbólico del curso completo, 91 cápsulas animadas con narración (Módulos 00–10 y 23–25) y examen final de 20 preguntas.
+**Evidencias del recorrido:** 26 módulos, 187 lecciones, 561 ejercicios prácticos, 561 preguntas de repaso, 221 ejemplos musicales, 34 laboratorios dentro de las lecciones, 16 herramientas independientes (incluido el mástil de guitarra), 342 términos de glosario, 26 proyectos de módulo, ≈ 87 h de estudio estimado, 4 certificados simbólicos de periodo, certificado simbólico del curso completo, 187 cápsulas animadas con narración (una por lección, Módulos 00–25) y examen final de 20 preguntas.
 
 **Alcance y límites:** es un perfil formativo de fundamentos avanzados y práctica guiada, adecuado como base para primeros ciclos de estudios formales o para el trabajo autodidacta. La aplicación no emite títulos universitarios ni certificaciones profesionales y el recorrido no sustituye la práctica instrumental ni la dirección de ensambles. Como continuidad se sugieren composición, arreglo, producción musical, educación musical, interpretación, musicología o dirección, según el interés de cada persona.
 
-### Cápsulas animadas nativas (Módulos 00–10 y 23–25)
+### Cápsulas animadas nativas (Módulos 00–25)
 
-Los Módulos 00–10 y el itinerario de guitarra clásica (Módulos 23–25) incluyen una **cápsula animada nativa por lección** (91 cápsulas, 557 escenas, 12240,5 s ≈ 3:24:01 de recorrido; entre 1:25 y 3:44 min cada una): Fundamentos del lenguaje musical, Armonía diatónica, Frase, cadencia y melodía, Expansión del modo y séptima de dominante, Tríadas secundarias y tonalidad ensanchada, Acordes extendidos (Rimsky-Korsakov), Armonía práctica (Rimsky-Korsakov), Armonía tardorromántica y análisis en Chopin, Contrapunto modal: el arte de la línea, Taller de contrapunto severo: las cinco especies, Del contrapunto florido al motete, y los tres módulos de guitarra clásica (instrumento y armonía en el mástil, repertorio y análisis, y composición por estilos). Cada cápsula resume la lección con escenas HTML/SVG animadas, subtítulos sincronizados, música sintetizada, partituras —armónicas o rítmicas— y narración de voz neuronal. El identificador de cada cápsula coincide con el de su lección: `m11` → Módulo 06, `m15` → Módulo 07, `m6` → Módulo 08, `m10` → Módulo 09, `m7` → Módulo 10, `m23`–`m25` → Módulos 23–25 (`m0`–`m5` coinciden con los Módulos 00–05).
+Los 26 módulos (00–25) incluyen una **cápsula animada nativa por lección**: las 187 lecciones del curso tienen su cápsula (187 cápsulas, 1133 escenas, 24479,3 s ≈ 407:59 de recorrido; entre 1:25 y 3:44 min cada una). Las cápsulas resumen cada lección con escenas HTML/SVG animadas, subtítulos sincronizados, música sintetizada, partituras —armónicas o rítmicas— y narración de voz neuronal. El identificador de cada cápsula coincide con el de su lección; los archivos de datos no siempre coinciden con el número de módulo (`m11` → Módulo 06, `m15` → Módulo 07, `m6` → Módulo 08, `m10` → Módulo 09, `m7` → Módulo 10, `m8` → Módulo 11, `m17` → Módulo 12, `m9` → Módulo 13, `m16` → Módulo 14, `m12` → Módulo 15, `m13` → Módulo 16, `m19` → Módulo 17, `m14` → Módulo 18, `m18` → Módulo 19, `m20` → 20, `m21` → 21, `m22` → 22 y `m23`–`m25` → Módulos 23–25; `m0`–`m5` coinciden con los Módulos 00–05).
 
 | Lección | Cápsula | Escenas | Duración |
 |---|---|---|---|
@@ -172,23 +172,6 @@ Los Módulos 00–10 y el itinerario de guitarra clásica (Módulos 23–25) inc
 | m5l3 | Tr├¡adas con sexta a├▒adida | 6 | Ôëê 2:03 |
 | m5l4 | S├®ptimas y novenas en todos los grados. Extensiones | 6 | Ôëê 2:15 |
 | m5l5 | El acorde chopiniano y las resoluciones irregulares | 6 | Ôëê 2:12 |
-| m6l1 | La polifon├¡a del siglo XVI: modos, finalis y m├║sica ficta | 6 | Ôëê 2:06 |
-| m6l2 | Reglas de construcci├│n mel├│dica | 6 | Ôëê 1:58 |
-| m6l3 | Modelo 1:1: consonancias a dos voces | 6 | Ôëê 2:11 |
-| m6l4 | Disonancias mel├│dicas: el modelo 2:1 | 6 | Ôëê 2:12 |
-| m6l5 | El retardo: disonancias arm├│nicas (la ┬½cuarta especie┬╗) | 6 | Ôëê 2:30 |
-| m6l6 | El modelo 4:1: cambiata y anticipaci├│n | 6 | Ôëê 2:10 |
-| m7l1 | Mezcla de disonancias y estilo polif├│nico | 6 | Ôëê 2:24 |
-| m7l2 | Contrapunto libre: cadencias y tr├ínsitos modales | 6 | Ôëê 2:28 |
-| m7l3 | Contrapunto imitado, canon y composici├│n de motete | 6 | Ôëê 2:32 |
-| m10l1 | El sistema de especies y el estilo de Palestrina | 6 | Ôëê 3:06 |
-| m10l2 | Reglas comunes a las cinco especies | 6 | Ôëê 3:10 |
-| m10l3 | La l├¡nea mel├│dica: saltos, compensaci├│n, varietas, modos y ficta | 6 | Ôëê 3:12 |
-| m10l4 | Primera especie: nota contra nota en redondas | 6 | Ôëê 3:12 |
-| m10l5 | Segunda especie: las blancas y la nota de paso | 6 | Ôëê 3:02 |
-| m10l6 | Tercera especie: negras, floreo y cambiata | 6 | Ôëê 3:09 |
-| m10l7 | Cuarta especie: s├¡ncopas, retardos y series | 6 | Ôëê 3:25 |
-| m10l8 | Quinta especie: el contrapunto florido | 6 | Ôëê 3:44 |
 | m11l1 | Disposici├│n y movimiento de las voces | 6 | Ôëê 2:46 |
 | m11l2 | Enlazar acordes principales y armonizar corales | 6 | Ôëê 2:52 |
 | m11l3 | S├®ptimas y novenas: construcci├│n y resoluci├│n | 6 | Ôëê 2:51 |
@@ -203,6 +186,119 @@ Los Módulos 00–10 y el itinerario de guitarra clásica (Módulos 23–25) inc
 | m15l5 | Chopin: obras maestras y s├¡ntesis del m├®todo | 6 | Ôëê 3:07 |
 | m15l6 | Schoenberg: tonalidad suspendida, acordes por cuartas y melod├¡a de timbres | 6 | Ôëê 3:01 |
 | m15l7 | Taller de an├ílisis chopiniano: una mazurca paso a paso | 6 | Ôëê 3:13 |
+| m6l1 | La polifon├¡a del siglo XVI: modos, finalis y m├║sica ficta | 6 | Ôëê 2:06 |
+| m6l2 | Reglas de construcci├│n mel├│dica | 6 | Ôëê 1:58 |
+| m6l3 | Modelo 1:1: consonancias a dos voces | 6 | Ôëê 2:11 |
+| m6l4 | Disonancias mel├│dicas: el modelo 2:1 | 6 | Ôëê 2:12 |
+| m6l5 | El retardo: disonancias arm├│nicas (la ┬½cuarta especie┬╗) | 6 | Ôëê 2:30 |
+| m6l6 | El modelo 4:1: cambiata y anticipaci├│n | 6 | Ôëê 2:10 |
+| m10l1 | El sistema de especies y el estilo de Palestrina | 6 | Ôëê 3:06 |
+| m10l2 | Reglas comunes a las cinco especies | 6 | Ôëê 3:10 |
+| m10l3 | La l├¡nea mel├│dica: saltos, compensaci├│n, varietas, modos y ficta | 6 | Ôëê 3:12 |
+| m10l4 | Primera especie: nota contra nota en redondas | 6 | Ôëê 3:12 |
+| m10l5 | Segunda especie: las blancas y la nota de paso | 6 | Ôëê 3:02 |
+| m10l6 | Tercera especie: negras, floreo y cambiata | 6 | Ôëê 3:09 |
+| m10l7 | Cuarta especie: s├¡ncopas, retardos y series | 6 | Ôëê 3:25 |
+| m10l8 | Quinta especie: el contrapunto florido | 6 | Ôëê 3:44 |
+| m7l1 | Mezcla de disonancias y estilo polif├│nico | 6 | Ôëê 2:24 |
+| m7l2 | Contrapunto libre: cadencias y tr├ínsitos modales | 6 | Ôëê 2:28 |
+| m7l3 | Contrapunto imitado, canon y composici├│n de motete | 6 | Ôëê 2:32 |
+| m8l1 | El coral a cuatro voces: funcionalidad tonal | 6 | Ôëê 2:19 |
+| m8l2 | Armonizar un coral: m├®todo y criterio | 6 | Ôëê 2:23 |
+| m8l3 | G├®nero instrumental: el minueto y la forma | 6 | Ôëê 2:08 |
+| m8l4 | Imitaci├│n a dos voces y contrapunto invertible | 6 | Ôëê 2:14 |
+| m8l5 | Contrapunto libre instrumental | 6 | Ôëê 2:22 |
+| m8l6 | Estilo fugado: la invenci├│n a dos voces | 6 | Ôëê 2:08 |
+| m17l1 | El sujeto, la respuesta y el contrasujeto | 6 | Ôëê 2:31 |
+| m17l2 | Exposici├│n, contraexposici├│n y divertimentos | 6 | Ôëê 2:06 |
+| m17l3 | Estrechos, pedal y modulaciones | 6 | Ôëê 2:07 |
+| m17l4 | La composici├│n musical de la fuga y el orden del trabajo | 6 | Ôëê 2:02 |
+| m17l5 | El sujeto y la respuesta: taller de construcci├│n | 6 | Ôëê 2:11 |
+| m17l6 | El contrasujeto y el arte del divertimento | 6 | Ôëê 1:54 |
+| m17l7 | Del plan a la fuga completa: taller de composici├│n | 6 | Ôëê 2:13 |
+| m9l1 | Despu├®s de la pr├íctica com├║n: ampliaciones y nuevos materiales | 6 | Ôëê 2:23 |
+| m9l2 | Stravinski y Shostak├│vich: diatonismo libre y pandiatonismo | 6 | Ôëê 2:19 |
+| m9l3 | Atonalismo y teor├¡a de conjuntos | 6 | Ôëê 2:14 |
+| m9l4 | Dodecafonismo: la serie y sus transformaciones | 6 | Ôëê 2:28 |
+| m9l5 | Bart├│k: ejes, polimodalidad y el estilo imposible | 6 | Ôëê 2:14 |
+| m9l6 | Hindemith y Messiaen: dos sistemas personales | 6 | Ôëê 2:39 |
+| m9l7 | Schoenberg: tonalidad suspendida, acordes por cuartas y emancipaci├│n de la disonancia | 6 | Ôëê 2:10 |
+| m16l1 | Conformaci├│n y coherencia: repetici├│n, variante y contraste | 6 | Ôëê 2:07 |
+| m16l2 | Movimiento y equilibrio: del gregoriano al per├¡odo y la forma Lied | 6 | Ôëê 2:06 |
+| m16l3 | L├│gica y desarrollo: elaboraci├│n mot├¡vica y variaci├│n progresiva | 6 | Ôëê 2:08 |
+| m16l4 | Reexposici├│n, formas c├¡clicas y libertad de la forma | 6 | Ôëê 2:05 |
+| m16l5 | El m├®todo de an├ílisis de Pla Llacer: delimitar, identificar, comparar y describir | 6 | Ôëê 2:03 |
+| m16l6 | Formas heredadas de lo vocal y de la danza: ricercar, canzona, tocata, suite y sonata | 6 | Ôëê 2:02 |
+| m16l7 | Forma y libertad en el siglo XX: Lutos┼éawski, Boulez, Ligeti y la forma abierta | 6 | Ôëê 1:59 |
+| m12l1 | La forma musical: principios y elementos | 6 | Ôëê 2:05 |
+| m12l2 | La frase y el per├¡odo: simetr├¡a, procesos y reexposiciones | 6 | Ôëê 2:20 |
+| m12l3 | La fuga I: sujeto, respuesta y contrasujeto | 6 | Ôëê 2:20 |
+| m12l4 | La fuga II: exposici├│n, secciones, episodios y estrechos | 6 | Ôëê 2:18 |
+| m12l5 | La fuga III: composici├│n de la fuga escol├ística y formas afines | 6 | Ôëê 2:22 |
+| m13l1 | La sonata cl├ísica: el tiempo vivo inicial | 6 | Ôëê 2:11 |
+| m13l2 | Los otros tiempos de la sonata: lento, minu├®, scherzo y rond├│ | 6 | Ôëê 2:16 |
+| m13l3 | Sinfon├¡a, cuarteto y concierto | 6 | Ôëê 1:54 |
+| m13l4 | Obertura, preludio, poema sinf├│nico y ballet | 6 | Ôëê 1:58 |
+| m13l5 | La m├║sica vocal y dram├ítica: cantata, oratorio y ├│pera | 6 | Ôëê 2:21 |
+| m13l6 | La variaci├│n y sus procedimientos | 6 | Ôëê 2:06 |
+| m13l7 | La suite y las formas c├¡clicas | 6 | Ôëê 1:54 |
+| m19l1 | La forma como funci├│n: una nueva Formenlehre | 6 | Ôëê 2:19 |
+| m19l2 | Los cimientos arm├│nicos de la funci├│n formal | 6 | Ôëê 2:08 |
+| m19l3 | La frase sentencial (sentence) | 6 | Ôëê 1:57 |
+| m19l4 | El per├¡odo y sus cadencias | 6 | Ôëê 1:51 |
+| m19l5 | Temas h├¡bridos y temas compuestos | 6 | Ôëê 2:05 |
+| m19l6 | Peque├▒o ternario y peque├▒o binario | 6 | Ôëê 1:54 |
+| m19l7 | Regiones m├ís sueltas: tema subordinado, transici├│n y cierre | 6 | Ôëê 2:05 |
+| m19l8 | Desarrollo, recapitulaci├│n y coda | 6 | Ôëê 1:52 |
+| m19l9 | Las formas de movimiento completo | 6 | Ôëê 2:00 |
+| m14l1 | La orquesta y el arte de orquestar | 6 | Ôëê 2:13 |
+| m14l2 | Las cuerdas: viol├¡n, viola, violonchelo y contrabajo | 6 | Ôëê 2:10 |
+| m14l3 | Las maderas: flauta, oboe, clarinete y fagot | 6 | Ôëê 2:13 |
+| m14l4 | Los metales: trompa, trompeta, tromb├│n y tuba | 6 | Ôëê 1:58 |
+| m14l5 | Percusi├│n, arpa y teclados | 6 | Ôëê 2:16 |
+| m14l6 | Los tipos de textura de la orquesta (I) | 6 | Ôëê 2:19 |
+| m14l7 | Los tipos de textura (II) y los problemas de orquestaci├│n | 6 | Ôëê 2:02 |
+| m18l1 | La m├║sica tradicional venezolana: funciones y enfoques | 6 | Ôëê 2:19 |
+| m18l2 | Cantos utilitarios, rituales y devocionales | 6 | Ôëê 2:08 |
+| m18l3 | Joropo, merengue y fiestas: la m├║sica placentera bailada | 6 | Ôëê 2:07 |
+| m18l4 | Instrumentos, g├®neros y creadores de la m├║sica venezolana | 6 | Ôëê 2:22 |
+| m18l5 | M├║sicas de M├®xico, Centroam├®rica y el Caribe | 6 | Ôëê 2:20 |
+| m18l6 | M├║sicas de Sudam├®rica: Andes, Brasil, R├¡o de la Plata y Caribe continental | 6 | Ôëê 2:17 |
+| m18l7 | Joropo centro-occidental, andino y cordillerano: el golpe y sus variantes | 6 | Ôëê 1:53 |
+| m18l8 | Gaitas, tambores y carnaval: de San Benito al calipso de El Callao | 6 | Ôëê 1:54 |
+| m18l9 | M├║sica no bailada y paisajes sonoros: malague├▒a, galer├│n, polo, d├®cima y ful├¡a | 6 | Ôëê 2:02 |
+| m18l10 | M├®xico y Centroam├®rica en profundidad: regiones, especies y autores | 6 | Ôëê 2:03 |
+| m18l11 | Am├®rica del Sur en profundidad: Andes, Brasil y R├¡o de la Plata | 6 | Ôëê 1:55 |
+| m20l1 | La armon├¡a mayor del jazz: funciones, s├®ptimas y ciclos de fundamentales | 6 | Ôëê 2:19 |
+| m20l2 | Tensiones, escalas de acorde y notas a evitar | 6 | Ôëê 2:10 |
+| m20l3 | Dominantes secundarias, dominantes extendidas y la progresi├│n IIÔÇôV | 6 | Ôëê 2:04 |
+| m20l4 | Dominantes sustitutas (SubV) | 6 | Ôëê 1:57 |
+| m20l5 | Armon├¡a menor: un mar de opciones | 6 | Ôëê 2:17 |
+| m20l6 | Intercambio modal | 6 | Ôëê 2:09 |
+| m20l7 | Blues y ┬½rhythm changes┬╗ | 6 | Ôëê 2:08 |
+| m20l8 | S├®ptima disminuida, modulaci├│n y armon├¡a modal | 6 | Ôëê 2:32 |
+| m20l9 | Estructuras constantes y voicings: del a-par dos al policordio | 6 | Ôëê 2:01 |
+| m20l10 | Resoluciones ampliadas y s├¡ntesis: enga├▒os arm├│nicos, dominantes sin funci├│n y pr├íctica | 6 | Ôëê 2:20 |
+| m21l1 | El proceso creativo: de la idea al plan | 6 | Ôëê 1:53 |
+| m21l2 | El motivo y sus transformaciones | 6 | Ôëê 2:16 |
+| m21l3 | Temas: frase sentencial, per├¡odo e h├¡bridos | 6 | Ôëê 1:56 |
+| m21l4 | La arquitectura de la forma: del tema al movimiento | 6 | Ôëê 1:54 |
+| m21l5 | Armon├¡a aplicada: progresiones, conducci├│n de voces y rearmonizaci├│n | 6 | Ôëê 2:04 |
+| m21l6 | Melod├¡a, contrapunto y textura | 6 | Ôëê 1:55 |
+| m21l7 | Instrumentaci├│n y orquestaci├│n pr├íctica | 6 | Ôëê 2:00 |
+| m21l8 | Arreglo: del lead sheet a la partitura | 6 | Ôëê 2:01 |
+| m21l9 | Arreglo vocal, coral y texto musical | 6 | Ôëê 1:57 |
+| m21l10 | Revisi├│n, escucha y estreno: del borrador a la versi├│n final | 6 | Ôëê 1:54 |
+| m22l1 | El m├®todo de Alchourr├│n: m├║sica popular, oficio y mapa del curso | 6 | Ôëê 2:07 |
+| m22l2 | Armon├¡a para la m├║sica popular: centros tonales, funciones y tipos de acordes | 6 | Ôëê 2:12 |
+| m22l3 | Escalas, escalas-acordes y an├ílisis mel├│dico | 6 | Ôëê 2:04 |
+| m22l4 | Movimiento mel├│dico, desarrollo mot├¡vico y elaboraci├│n mel├│dica | 6 | Ôëê 2:00 |
+| m22l5 | Composici├│n de canciones: forma, letra y m├║sica | 6 | Ôëê 1:47 |
+| m22l6 | Escritura a dos, tres y cuatro partes en bloque | 6 | Ôëê 1:50 |
+| m22l7 | Escritura a cinco partes y posici├│n abierta: bloque, semiabierta, abierta y armon├¡a tradicional | 6 | Ôëê 1:59 |
+| m22l8 | Instrumentaci├│n del arreglo: saxos, metales, maderas, cuerdas y secci├│n r├¡tmica | 6 | Ôëê 1:57 |
+| m22l9 | Orquestaci├│n del arreglo: formaciones, doblajes, fusi├│n de timbres y voces | 6 | Ôëê 1:57 |
+| m22l10 | El arreglo completo: procedimiento, arreglo m├║ltiple, ensayo, copias y grabaci├│n | 6 | Ôëê 2:01 |
 | m23l1 | El instrumento y su lectura | 6 | Ôëê 1:57 |
 | m23l2 | La textura guitarr├¡stica: melod├¡a, bajo y voces internas | 6 | Ôëê 1:55 |
 | m23l3 | Tr├¡adas, inversiones y voicings en el m├ístil | 6 | Ôëê 2:05 |
@@ -230,13 +326,13 @@ Los Módulos 00–10 y el itinerario de guitarra clásica (Módulos 23–25) inc
 
 **Animación especial · la sexta aumentada que se abre (`m4l6`):** además de las entradas y dibujos habituales, la cápsula de las sextas aumentadas incluye una escena con **animación por pasos sincronizada con la narración** (escena 2, «La sexta aumentada se abre en octava»). El motor admite en cada escena una lista `steps` con instantes y clases CSS que se añaden a la escena; al pausar, los pasos se congelan, y al buscar en la barra de progreso se reconstruye el estado que corresponde al segundo exacto. La escena muestra La♭ y Fa♯ como dos notas doradas, las tiñe de rojo al nombrar el tritono, las separa hasta dos Sol verdes (la octava) y sustituye la etiqueta «6.ª aumentada · 3 tonos» por «Octava · Sol–Sol». La cápsula se distingue con el chip «Animación especial» y un marco dorado; el estado reducido de movimiento conserva los cambios de estado sin transición.
 
-**Aula de guitarra · Módulos 23–25:** las cápsulas de guitarra incorporan un motivo animado propio: una **profesora** (personaje SVG con gesto y brazo animado) da clase ante una **pizarra** en la que se suceden paneles de contenido (título, ideas clave, listas, chips y recordatorios). La pizarra cambia de panel mediante clases de paso sincronizadas con la narración: al pausar se congela el estado, al buscar en la barra de progreso se reconstruye el panel que corresponde al segundo exacto y con `prefers-reduced-motion` se conservan los cambios sin animación. Hay 55 escenas de aula repartidas entre las 24 cápsulas; el widget **Mástil de guitarra** acompaña además a las lecciones de voicings, cadencias y repertorio venezolano.
+**Aula con profesora y pizarra (Módulos 11–25, 120 cápsulas):** las 96 cápsulas de los Módulos 11–22 y las 24 de guitarra (Módulos 23–25) están ambientadas en un aula: una **profesora** (personaje SVG con gesto y brazo animados) da clase ante una **pizarra** que cambia de panel (título, ideas clave, listas, chips y recordatorios). El cambio de panel se hace con clases de paso sincronizadas con la narración: al pausar se congela el estado, al buscar en la barra de progreso se reconstruye el panel que corresponde al segundo exacto y con `prefers-reduced-motion` se conservan los cambios sin animación. Hay **247 escenas de aula** (55 de guitarra y 192 de los Módulos 11–22). Las 67 cápsulas de los Módulos 00–10 conservan sus escenas propias (ondas, escalas, pentagramas, armonía visual y la animación especial de la sexta aumentada). El widget **Mástil de guitarra** acompaña las lecciones de voicings, cadencias y repertorio venezolano.
 
 **Cómo funcionan:**
 
-- Las cápsulas aparecen dentro de cada lección de los Módulos 00–10 y 23–25 (chip «Cápsula animada» en la cabecera y bloque reproducible antes del cuerpo de la lección). En la Ruta de aprendizaje las lecciones con cápsula se señalan en su línea de duración.
+- Las cápsulas aparecen dentro de cada lección de todos los Módulos 00–25 (chip «Cápsula animada» en la cabecera y bloque reproducible antes del cuerpo de la lección). En la Ruta de aprendizaje las lecciones con cápsula se señalan en su línea de duración.
 - Controles: **Reproducir / Pausar**, **Reiniciar**, barra de progreso con salto a cualquier escena, tiempo transcurrido/total, botón **Narración** (activada por defecto; el estado se guarda en `localStorage` con la clave `ruta-capsula-voz`) y, en escritorio, botón de **pantalla completa** para proyectar la cápsula. El audio de narración solo se descarga al reproducir; si se desactiva la voz, quedan los subtítulos y la música.
-- El motor `js/capsulas.js` no tiene dependencias externas ni conexión con servicios de IA en tiempo de ejecución: las cápsulas son datos estáticos (`js/data/capsulas.js`) que la IA redactó y el motor interpreta con HTML/SVG, `js/staff.js` para las partituras y `js/core.js` (`Sound`) para la música. La narración es voz pregrabada offline en `audio/capsulas/*.mp3` (557 clips, ~67,3 MB), generada con la voz neuronal **es-VE-PaolaNeural** (español de Venezuela) mediante `edge-tts` a velocidad +12 % y codificada en MP3; las duraciones y rutas están en `js/data/capsulas_audio.js`. La generación de voz solo se hace en autoría: la app publicada no usa servicios externos.
+- El motor `js/capsulas.js` no tiene dependencias externas ni conexión con servicios de IA en tiempo de ejecución: las cápsulas son datos estáticos (`js/data/capsulas.js`) que la IA redactó y el motor interpreta con HTML/SVG, `js/staff.js` para las partituras y `js/core.js` (`Sound`) para la música. La narración es voz pregrabada offline en `audio/capsulas/*.mp3` (1133 clips, ~134,6 MB), generada con la voz neuronal **es-VE-PaolaNeural** (español de Venezuela) mediante `edge-tts` a velocidad +12 % y codificada en MP3; las duraciones y rutas están en `js/data/capsulas_audio.js`. La generación de voz solo se hace en autoría: la app publicada no usa servicios externos.
 - Al salir de la lección el motor detiene audio, voz y temporizadores. Respeta `prefers-reduced-motion` (desactiva las animaciones de entrada) y se adapta a móvil (probado a 320, 360 y 390 px sin desbordes).
 - Los subtítulos están visibles siempre y cada escena tiene su texto de narración; no hay voces clonadas ni video MP4. Las cápsulas no se imprimen con la lección.
 
@@ -338,9 +434,9 @@ js/core.js                 Teoría musical (notas, intervalos, escalas, acordes)
 js/staff.js                Renderizador SVG de partituras (gran pentagrama armónico, pentagrama simple y modo rítmico)
 js/widgets.js              Laboratorios interactivos (incluidos contrapunto, fuga, géneros, jazz y mástil de guitarra)
 js/capsulas.js             Motor de cápsulas animadas nativas (escenas, audio, narración y controles)
-js/data/capsulas.js        Guiones y escenas de las cápsulas de los Módulos 00–10 y 23–25
+js/data/capsulas.js        Guiones y escenas de las cápsulas de los Módulos 00–25
 js/data/capsulas_audio.js  Duraciones y rutas de la narración de cada escena
-audio/capsulas/            557 clips MP3 de narración neuronal (voz es-VE, ~67,3 MB)
+audio/capsulas/            1133 clips MP3 de narración neuronal (voz es-VE, ~134,6 MB)
 js/app.js                  Router, vistas (periodos, certificados y perfil), progreso, buscador, repaso y examen
 js/data/glosario.js        342 términos de glosario
 js/data/modulo0.js … modulo25.js   Contenido completo de los 26 módulos
@@ -401,7 +497,7 @@ Tras editar, recarga la página.
 - El PDF local de *Curso de formas musicales* de Zamacois es parcial (capítulos I–II y V–VIII) y el nuevo escaneo de la carpeta `nuevo/` está dañado (páginas en blanco). La edición completa en línea de Scribd (145 páginas de imágenes; enlace aportado por el usuario) permitió revisar el índice y los capítulos III (La variación), IV (La suite y la casación, serenata o divertimento), IX (Música dramática profana) y X (Música religiosa), que se resumen en los Módulos 15, 16 y 12.
 - El PDF local de la carpeta `nuevo/` atribuido a Rodolfo Alchourrón está corrupto/truncado; su contenido se trabajó a partir de la edición de 106 páginas publicada en Scribd (enlace aportado por el usuario), por lo que la paginación puede no coincidir con el PDF local.
 - Las extensiones de los instrumentos que muestra el explorador de la orquesta son aproximadas y pueden variar según el modelo del instrumento y la escuela de orquestación.
-- Las cápsulas animadas son por ahora de los Módulos 00–10 y 23–25. Las de guitarra están pensadas como refuerzo didáctico y no sustituyen la lectura de la partitura ni la práctica instrumental guiada. La narración usa una única voz neuronal en español de Venezuela (es-VE) y las animaciones son escenas nativas (no video MP4); si el navegador bloquea el audio o el archivo MP3 falta, la cápsula sigue funcionando con subtítulos y música.
+- Las cápsulas animadas cubren todos los módulos (00–25). Las de guitarra están pensadas como refuerzo didáctico y no sustituyen la lectura de la partitura ni la práctica instrumental guiada; las de los Módulos 11–22 son síntesis guiadas de cada lección y no sustituyen la lectura completa del texto. La narración usa una única voz neuronal en español de Venezuela (es-VE) y las animaciones son escenas nativas (no video MP4); si el navegador bloquea el audio o el archivo MP3 falta, la cápsula sigue funcionando con subtítulos y música.
 - El mástil de guitarra muestra doce trastes y notas por clase de altura; no es un editor de tablaturas ni un generador automático de digitaciones. Las posiciones y digitaciones propuestas en las lecciones son orientativas y deben adaptarse a la mano de cada intérprete.
 - El progreso, los apuntes, el nombre y los certificados simbólicos emitidos son locales a cada navegador; no se sincronizan entre dispositivos.
 - El examen final elige 20 preguntas al azar entre las 561 del curso; cada intento es distinto.
