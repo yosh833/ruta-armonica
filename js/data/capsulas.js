@@ -1,6 +1,6 @@
 /* ==========================================================================
    Ruta Armónica · Cápsulas animadas nativas
-   Módulos 00–04 · Fundamentos, Armonía diatónica, Frase y melodía, Expansión del modo y Tonalidad ensanchada
+   Módulos 00–05, 08 y 10 · Fundamentos, Armonía, Frase, Expansión, Tonalidad ensanchada, Acordes extendidos y Contrapunto modal
    Cada escena tiene: id (para el audio de narración), caption, narrate,
    html, staff opcional, cues de audio opcionales y steps opcionales
    (clases CSS que el motor añade a la escena en un segundo indicado).
@@ -3070,6 +3070,1364 @@
           </div>
           <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La pregunta clave: <strong>¿qué función cumple este acorde en esta frase?</strong></p>`,
         cues: [{ at: 4.8, kind: "chord", notes: ["C3", "G3", "E4", "C5"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M5L1 · La novena de dominante (D9)                                      */
+  /* ---------------------------------------------------------------------- */
+  C.m5l1 = {
+    id: "m5l1", kicker: "Módulo 05",
+    title: "La novena de dominante (D9)",
+    subtitle: "Una péntada sobre el V grado: reglas de disposición, inversiones y resolución de la novena.",
+    scenes: [
+      {
+        id: "m5l1-01",
+        caption: "D7 + una tercera = péntada D9: Sol–Si–Re–Fa–La en Do. La novena añade una disonancia más.",
+        narrate: "Si a la séptima de dominante le añades otra tercera obtienes una péntada: el acorde de novena de dominante. Sobre Sol, en Do mayor, suena Sol, Si, Re, Fa, La. Es el color de la música clásica y romántica por excelencia.",
+        html: `<div class="cap-kicker">Acordes extendidos · Cápsula 01</div>
+          <h1 class="cap-h1">La novena<br><em>de dominante</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">D7 + una tercera superpuesta = péntada sobre el V grado.</p>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("Sol · 1", "gold")}${pill("Si · 3", "gold")}${pill("Re · 5", "green")}${pill("Fa · 7", "red")}${pill("La · 9", "gold")}
+          </div>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("D7", "Sol–Si–Re–Fa: tétrada de dominante.", "gold", 2)}
+            ${card("+ 3.ª", "Se añade otra tercera: la novena.", "green", 3)}
+            ${card("D9", "Sol–Si–Re–Fa–La. Cifra 9/7.", "red", 4)}
+          </div>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["G3", "B3", "F4", "A4"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m5l1-02",
+        caption: "Novena mayor en mayor natural (Sol–La) y novena menor en menor armónica (Sol–La♭). A cuatro voces se omite la quinta.",
+        narrate: "En la escala mayor natural la novena es mayor: Sol a La, y el acorde se cifra D9. En la menor armónica y en la mayor armónica la novena es menor: Sol a La bemol. A cuatro voces se suprime la quinta, Re, y quedan fundamental, tercera, séptima y novena.",
+        html: `<div class="cap-kicker">Dos sabores de novena</div>
+          <h2 class="cap-h2">Novena mayor o novena menor</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("D9", "Sol–Si–Re–Fa–La.<br><strong>Novena mayor</strong> en mayor natural.", "gold", 0)}
+            ${card("D9 con 9ª menor", "Sol–Si–Re–Fa–La♭.<br><strong>Novena menor</strong> en menor armónica.", "red", 1)}
+            ${card("A cuatro voces", "Se omite la 5.ª (Re):<br><strong>Sol–Si–Fa–La</strong>.", "green", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La quinta es el elemento que no crea ninguna disonancia: suprimirla deja aire para la novena.</p>`,
+        cues: [{ at: 3.2, kind: "progress", chords: [["G3", "B3", "F4", "A4"], ["G3", "B3", "F4", "Ab4"]], each: 1.5, dur: 1.35, vel: 0.42 }]
+      },
+      {
+        id: "m5l1-03",
+        caption: "La novena va por encima de la fundamental, a distancia mínima de novena y nunca en el bajo; resuelve bajando a la 5.ª de la tónica.",
+        narrate: "Tres reglas de disposición: la novena debe ir por encima de la fundamental, nunca en el bajo; debe sonar a distancia mínima de novena, no pegada como una segunda; y resuelve descendiendo por grado conjunto hasta la quinta de la tónica.",
+        html: `<div class="cap-kicker">Reglas de disposición</div>
+          <h2 class="cap-h2">La novena, arriba y a distancia</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · Arriba", "La novena va por encima de la fundamental: <strong>nunca en el bajo</strong>.", "gold", 0)}
+            ${card("2 · A distancia", "Mínimo una novena respecto de la fundamental: nada de segundas pegadas.", "green", 1)}
+            ${card("3 · Resuelve abajo", "La novena baja a la <strong>5.ª de la tónica</strong>; los demás elementos siguen las reglas de la D7.", "red", 2)}
+          </div>
+          <div class="cap-row center" style="margin-top:12px">${pill("Cifra 9/7 en estado fundamental", "gold")}${pill("En menor: signo de la sensible", "green")}</div>`
+      },
+      {
+        id: "m5l1-04",
+        caption: "D9 → T en Do: Sol–Si–Fa–La → Do–Do–Mi–Sol. Si↑Do, Fa↓Mi, La↓Sol; la fundamental salta a Do.",
+        narrate: "Escucha la resolución natural. La sensible Si sube a Do; la séptima Fa baja a Mi; la novena La baja a Sol, quinta de la tónica; y la fundamental Sol salta a Do. El resultado es una tónica completa.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">D9 → T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "D9 sin quinta → tónica en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("La ↓ Sol (5.ª)", "green")}${pill("Sol → Do", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G2", "B3", "F4", "A4"], l: "D9", s: "Sol–Si–Fa–La (sin 5ª)" },
+          { n: ["C3", "C4", "E4", "G4"], l: "T", s: "Do–Do–Mi–Sol" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.85, dur: 1.6, vel: 0.44 }]
+      },
+      {
+        id: "m5l1-05",
+        caption: "Inversiones: 1.ª (3.ª en el bajo, 7/6/5) y 3.ª (7.ª en el bajo, 4/2 con 10). La fundamental al tenor, la novena al soprano.",
+        narrate: "La D9 tiene tres posiciones según la nota del soprano: de tercera, de séptima o de novena. En las inversiones, la primera lleva la tercera en el bajo y se cifra siete seis cinco; la tercera lleva la séptima en el bajo y se cifra cuatro dos con diez. La fundamental queda en el tenor y la novena en el soprano.",
+        html: `<div class="cap-kicker">Inversiones</div>
+          <h2 class="cap-h2">Cambia el bajo, no la tensión</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>1.ª inversión · 7/6/5</h3><p><strong>Tercera en el bajo</strong> (Si en Do). Resuelve en tónica fundamental o en primera inversión, con la fundamental o la quinta duplicada.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>3.ª inversión · 4/2 (+10)</h3><p><strong>Séptima en el bajo</strong> (Fa en Do). Resuelve en la <strong>primera inversión</strong> de la tónica.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Fundamental al tenor", "gold")}${pill("Novena al soprano", "green")}${pill("Novena en el bajo: rarísima (retardo 9–8)", "red")}</div>`
+      },
+      {
+        id: "m5l1-06",
+        caption: "Usos melódicos: la novena como retardo 9–8 (D9–8) o desplegada en arpegio; la D9 puede convertirse en D7.",
+        narrate: "La novena también se usa melódicamente: como retardo de la fundamental, cuando el La baja a Sol dentro de la misma dominante, o formando parte de un arpegio. Es muy frecuente que la D9 se convierta en D7 al bajar la novena a la fundamental, o que desaparezca al resolver en una dominante incompleta.",
+        html: `<div class="cap-kicker">La novena en la melodía</div>
+          <h2 class="cap-h2">Retardo 9–8 y arpegios</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Retardo 9–8 · D9–8</h3><p>La novena (<strong>La</strong>) suena arriba y baja a la fundamental (<strong>Sol</strong>) del mismo acorde: <strong>D9–8</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Arpegio y D7</h3><p>La novena se despliega en la melodía; a menudo la D9 se vuelve <strong>D7</strong> o pierde la novena al resolver.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Si escribieras la novena pegada a la fundamental, sería una tensión mal dispuesta: <strong>arriba y a distancia de novena</strong>.</p>`,
+        cues: [{ at: 4.4, kind: "progress", chords: [["G2", "B3", "F4", "A4"], ["G2", "B3", "F4", "G4"]], each: 1.35, dur: 1.2, vel: 0.42 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M5L2 · La dominante novena sin fundamental (D/9)                        */
+  /* ---------------------------------------------------------------------- */
+  C.m5l2 = {
+    id: "m5l2", kicker: "Módulo 05",
+    title: "La dominante novena sin fundamental (D/9)",
+    subtitle: "De Si–Re–Fa a la tétrada completa: D/9 (semidisminuida) y D/9♭ (séptima disminuida).",
+    scenes: [
+      {
+        id: "m5l2-01",
+        caption: "D9 sin fundamental = tétrada sobre la sensible: D/9 (Si–Re–Fa–La, semidisminuida) o D/9♭ (Si–Re–Fa–La♭, séptima disminuida).",
+        narrate: "Si a la dominante novena le quitas la fundamental, Sol, queda una tétrada sobre la sensible: Si, Re, Fa, La, o Si, Re, Fa, La bemol. Son la séptima semidisminuida y la séptima disminuida, dos acordes riquísimos y muy versátiles.",
+        html: `<div class="cap-kicker">Acordes extendidos · Cápsula 02</div>
+          <h1 class="cap-h1">Dominante novena<br><em>sin fundamental</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Quitar el Sol de la D9 deja una tétrada sobre la sensible: el VII grado.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("D/9 · Si–Re–Fa–La", "Tríada disminuida + 7.ª menor: <strong>semidisminuida</strong> (dm). Solo en modo mayor.", "gold", 2)}
+            ${card("D/9♭ · Si–Re–Fa–La♭", "Tríada disminuida + 7.ª disminuida: <strong>séptima disminuida</strong> (dd). En mayor y en menor.", "red", 3)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["B2", "F3", "A3", "D4"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m5l2-02",
+        caption: "D/9 → T en Do mayor: Si–Fa–La–Re → Do–Mi–Sol–Do. Si↑Do, Fa↓Mi, La↓Sol, Re→Do; tónica completa.",
+        narrate: "Escucha el D/9 en Do mayor: Si, Fa, La, Re, sin el Sol. La sensible Si sube a Do; la séptima Fa baja a Mi; la novena La baja a Sol; y el Re, que está por encima de la novena, resuelve a Do. El resultado es una tónica completa.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">D/9 → T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "D/9 (semidisminuida) → T completa")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("La ↓ Sol", "green")}${pill("Re → Do", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["B2", "F3", "A3", "D4"], l: "D/9", s: "Si–Fa–La–Re (sin Sol)" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do–Mi–Sol–Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.85, dur: 1.6, vel: 0.44 }]
+      },
+      {
+        id: "m5l2-03",
+        caption: "D/9♭ → t en Do menor: Si–Fa–La♭–Re → Do–Mi♭–Sol–Do. Dos tritonos (Si–Fa y Re–La♭) y séptima disminuida.",
+        narrate: "En Do menor, la novena baja a La bemol: Si, Re, Fa, La bemol. El acorde tiene dos tritonos, Si con Fa y Re con La bemol, y una séptima disminuida, lo que lo vuelve más tenso. Resuelve en tónica menor: Si sube a Do, Fa baja a Mi bemol, La bemol baja a Sol y Re resuelve a Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">El color más oscuro</div>
+          <h2 class="cap-h2">D/9♭ → t en Do menor</h2>
+          <div style="margin-top:10px">${staffBox(0, "D/9♭ (séptima disminuida) → t menor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("2 tritonos: Si–Fa · Re–La♭", "red")}${pill("La♭ ↓ Sol", "gold")}${pill("Fa ↓ Mi♭", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: -3, events: [
+          { n: ["B2", "F3", "Ab3", "D4"], l: "D/9♭", s: "Si–Fa–La♭–Re (sin Sol)" },
+          { n: ["C3", "Eb3", "G3", "C4"], l: "t", s: "Do–Mi♭–Sol–Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.85, dur: 1.6, vel: 0.44 }]
+      },
+      {
+        id: "m5l2-04",
+        caption: "Resolución: sensible ↑ tónica, 7.ª ↓ 3.ª, 9.ª ↓ 5.ª. La quinta (Re) sube a la 3.ª si está bajo la novena, para evitar quintas paralelas.",
+        narrate: "Las tres tendencias son las mismas: la sensible sube a la tónica, la séptima baja a la tercera y la novena baja a la quinta. La quinta del acorde, Re, merece atención: si va por encima de la novena baja a la fundamental o salta a la quinta; si va por debajo, sube a la tercera para evitar quintas paralelas con la novena.",
+        html: `<div class="cap-kicker">Reglas de resolución</div>
+          <h2 class="cap-h2">Qué hace cada nota</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Sensible · Si", "Sube a la <strong>fundamental</strong> de la tónica.", "gold", 0)}
+            ${card("Séptima · Fa", "Baja a la <strong>tercera</strong> de la tónica.", "red", 1)}
+            ${card("Novena · La", "Baja a la <strong>quinta</strong> de la tónica.", "green", 2)}
+          </div>
+          <div class="cap-grid two" style="margin-top:10px">
+            <div class="cap-card gold cap-anim" style="--i:3"><h3>Quinta por encima de la 9.ª</h3><p>Resuelve a la fundamental o salta a la 5.ª de la tónica.</p></div>
+            <div class="cap-card green cap-anim" style="--i:4"><h3>Quinta por debajo de la 9.ª</h3><p>Sube a la <strong>3.ª</strong> de la tónica: la tónica queda con la tercera duplicada.</p></div>
+          </div>`
+      },
+      {
+        id: "m5l2-05",
+        caption: "Inversiones del D/9: Si (7) → T · Re (6/5) → T6 · Fa (4/3) → T6 · La (4/2) → T6; la 4.ª suele ser retardo 9–8.",
+        narrate: "Lárez numera las inversiones por la nota que queda en el bajo. Con la sensible Si en el bajo, se cifra como un acorde de séptima fundamental y resuelve en tónica fundamental. Con Re en el bajo, seis cinco, resuelve en tónica en primera inversión. Con Fa, cuatro tres, también en primera inversión. Y con La, cuatro dos, en segunda inversión, aunque casi siempre es un retardo nueve ocho.",
+        html: `<div class="cap-kicker">Inversiones</div>
+          <h2 class="cap-h2">Del bajo de séptima al de novena</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Si · 7", "Sensible en el bajo.<br>→ <strong>T fundamental</strong>.", "gold", 0)}
+            ${card("Re · 6/5", "Quinta en el bajo.<br>→ <strong>T6</strong>, 3.ª duplicada.", "green", 1)}
+            ${card("Fa · 4/3", "Séptima en el bajo.<br>→ <strong>T6</strong>.", "gold", 2)}
+            ${card("La · 4/2", "Novena en el bajo.<br>→ <strong>T6</strong>; rara: retardo 9–8.", "red", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">La forma más frecuente: <strong>Si en el bajo</strong>, cifrada como séptima.</p>`
+      },
+      {
+        id: "m5l2-06",
+        caption: "D/9 = séptima semidisminuida (también SII7 de La menor y VII de Do mayor). D/9♭ = séptima disminuida simétrica, que resuelve a cuatro tonalidades.",
+        narrate: "Recuerda los dos nombres. El D/9 es la séptima semidisminuida, que también aparece como segundo grado séptima de La menor o como séptimo grado de Do mayor. El D/9 bemol es la séptima disminuida, simétrica y ambigua: según cómo la escribas puede resolver a cuatro tonalidades distintas.",
+        html: `<div class="cap-kicker">Dos tétradas, dos personalidades</div>
+          <h2 class="cap-h2">Semidisminuida o disminuida</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>D/9 · semidisminuida</h3><p><strong>Si–Re–Fa–La.</strong> Tríada disminuida + 7.ª menor. También es <strong>SII7</strong> de La menor y <strong>VII7</strong> de Do mayor.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>D/9♭ · séptima disminuida</h3><p><strong>Si–Re–Fa–La♭.</strong> Simétrica y ambigua: puede resolver a <strong>cuatro tonalidades</strong> según su escritura. No se omite ningún elemento.</p></div>
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["B2", "D3", "F3", "Ab3"], dur: 1.9, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M5L3 · Tríadas con sexta añadida                                       */
+  /* ---------------------------------------------------------------------- */
+  C.m5l3 = {
+    id: "m5l3", kicker: "Módulo 05",
+    title: "Tríadas con sexta añadida",
+    subtitle: "T6, S6, s6 y d6: la sexta como disonancia que asciende a la tercera del acorde siguiente.",
+    scenes: [
+      {
+        id: "m5l3-01",
+        caption: "Tríada con sexta añadida = fundamental + 3.ª + 5.ª + 6.ª: T6 (Do–Mi–Sol–La), S6 (Fa–La–Do–Re), s6, d6.",
+        narrate: "A partir del siglo dieciocho se usa otro acorde de cuatro sonidos: la tríada con una sexta añadida sobre la fundamental. En Do mayor son Do, Mi, Sol, La, la tónica con sexta, y Fa, La, Do, Re, la subdominante con sexta. La sexta es la nota disonante y expresiva.",
+        html: `<div class="cap-kicker">Acordes extendidos · Cápsula 03</div>
+          <h1 class="cap-h1">Tríadas con<br><em>sexta añadida</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">A la tríada se le suma una sexta: dulce, disonante y con ganas de subir.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("T6 · Do–Mi–Sol–La", "Tónica con sexta añadida. La sexta La sube a <strong>Si</strong>, 3.ª de D.", "gold", 2)}
+            ${card("S6 · Fa–La–Do–Re", "Subdominante con sexta. La sexta Re sube a <strong>Mi</strong>, 3.ª de T.", "green", 3)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C3", "E3", "G3", "A3"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m5l3-02",
+        caption: "T6 → D: Do–Mi–Sol–La → Sol–Re–Sol–Si. La sexta La sube a Si y el acorde resuelve a una 5.ª ascendente.",
+        narrate: "Escucha la tónica con sexta resolviendo en la dominante. La sexta La sube por grado conjunto a Si, tercera de Sol; el Do baja a Sol en el bajo, Mi baja a Re y Sol se mantiene. La disonancia La contra Sol se convierte en la consonancia Si contra Sol.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">T6 → D en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "T6 → D: la sexta La asciende a Si")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("La ↑ Si (3.ª de D)", "gold")}${pill("Do → Sol (bajo)", "green")}${pill("Mi ↓ Re", "red")}${pill("Sol se mantiene", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "bass", key: 0, events: [
+          { n: ["C3", "E3", "G3", "A3"], l: "T6", s: "Do–Mi–Sol–La" },
+          { n: ["G2", "D3", "G3", "B3"], l: "D", s: "Sol–Re–Sol–Si" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.85, dur: 1.6, vel: 0.44 }]
+      },
+      {
+        id: "m5l3-03",
+        caption: "S6 → T: cadencia plagal con sexta añadida. Fa–La–Do–Re → Do–Sol–Do–Mi; Re↑Mi y La↓Sol.",
+        narrate: "La subdominante con sexta resuelve en la tónica: es la cadencia plagal con sexta añadida, de sonido inconfundiblemente eclesiástico y romántico. La sexta Re, en el soprano, sube a Mi, tercera de la tónica; el La baja a Sol, el Do se mantiene y el bajo Fa desciende a Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La cadencia plagal con 6.ª</div>
+          <h2 class="cap-h2">S6 → T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "S6 → T: cadencia plagal con sexta añadida")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Re ↑ Mi (3.ª de T)", "gold")}${pill("La ↓ Sol", "green")}${pill("Fa → Do (bajo)", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["F3", "A3", "C4", "D4"], l: "S6", s: "Fa–La–Do–Re" },
+          { n: ["C3", "G3", "C4", "E4"], l: "T", s: "Do–Sol–Do–Mi" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.85, dur: 1.6, vel: 0.44 }]
+      },
+      {
+        id: "m5l3-04",
+        caption: "Cifrado: la 6.ª sobre la fundamental se cifra 6/5 (como una 7.ª en 1.ª inv.); 1.ª inv. → 4/3, 2.ª → 2, 3.ª → 7. La 6.ª suele ir al soprano.",
+        narrate: "El cifrado coincide con el de una séptima en otra inversión, porque el bajo cifrado solo indica intervalos sobre el bajo. La sexta sobre la fundamental se cifra seis cinco; con la tercera en el bajo, cuatro tres; con la quinta, dos; y con la sexta en el bajo, siete. La sexta suele colocarse en el soprano para que se oiga su resolución.",
+        html: `<div class="cap-kicker">Cifrado y disposición</div>
+          <h2 class="cap-h2">Suena a tríada, se cifra como séptima</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("6.ª sobre la 1.ª", "Se cifra <strong>6/5</strong>.<br>Como una 7.ª en 1.ª inv.", "gold", 0)}
+            ${card("3.ª en el bajo", "Se cifra <strong>4/3</strong>.", "green", 1)}
+            ${card("5.ª en el bajo", "Se cifra <strong>2</strong>.", "gold", 2)}
+            ${card("6.ª en el bajo", "Se cifra <strong>7</strong>.", "red", 3)}
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("La 6.ª, preferentemente al soprano", "gold")}${pill("Resolución libre: la 6.ª puede saltar a la 5.ª", "green")}</div>`
+      },
+      {
+        id: "m5l3-05",
+        caption: "En menor: t6 con 6.ª dórica (Fa♯↑Sol♯) o con 6.ª menor (Fa♮→Mi); s6 → t y d6 → II. La D6 solo se usa en secuencias.",
+        narrate: "En modo menor, la tónica con sexta puede llevar sexta dórica, Fa sostenido en La menor, que sube directamente a la sensible Sol sostenido; o sexta menor, Fa natural, que resuelve en Mi y evita la segunda aumentada mediante un retardo o una escapada. La subdominante con sexta resuelve en tónica menor y la dominante menor con sexta en el segundo grado.",
+        html: `<div class="cap-kicker">El modo menor</div>
+          <h2 class="cap-h2">La sexta y la sensible</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("t6 con 6.ª dórica", "La–Do–Mi–<strong>Fa♯</strong> → D.<br>Fa♯ sube a Sol♯, sensible.", "gold", 0)}
+            ${card("t6 con 6.ª menor", "La–Do–Mi–<strong>Fa♮</strong> → D.<br>Fa resuelve en Mi; Sol♯ llega por retardo o escapada.", "green", 1)}
+            ${card("s6 y d6", "s6 (Re–Fa–La–Si) → t.<br><strong>d6</strong> → II grado.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">En mayor, <strong>D6 no se usa</strong> fuera de secuencias: resolvería en el II grado, un enlace no funcional.</p>`
+      },
+      {
+        id: "m5l3-06",
+        caption: "La 6.ª asciende por grado conjunto a la 3.ª del acorde siguiente: T6 → D, S6 → T, t6 → D. La disonancia se resuelve subiendo.",
+        narrate: "Para reconocer una sexta añadida, escucha una tríada con un color dulce y una nota que pide subir por grado conjunto. Esa nota está a una sexta de la fundamental, o a una tercera por debajo si suena en el soprano. Tónica con sexta va a la dominante; subdominante con sexta, a la tónica.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Una sexta que pide subir</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("T6 → D", "gold")}${pill("→", "")}${pill("S6 → T", "green")}${pill("→", "")}${pill("t6 → D", "gold")}${pill("→", "")}${pill("d6 → II", "red")}
+          </div>
+          <p class="cap-text cap-anim" style="--i:1;margin-top:12px">La sexta es la disonancia: <strong>sube por grado conjunto a la tercera</strong> del acorde siguiente. El acorde resuelve a una quinta ascendente.</p>`,
+        cues: [{ at: 4.4, kind: "progress", chords: [["F3", "A3", "C4", "D4"], ["C3", "G3", "C4", "E4"]], each: 1.45, dur: 1.3, vel: 0.42 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M5L4 · Séptimas y novenas en todos los grados. Extensiones              */
+  /* ---------------------------------------------------------------------- */
+  C.m5l4 = {
+    id: "m5l4", kicker: "Módulo 05",
+    title: "Séptimas y novenas en todos los grados. Extensiones",
+    subtitle: "T7, SII7, DIII7… calidades y resoluciones; novenas sobre cualquier grado; undécima y decimotercera.",
+    scenes: [
+      {
+        id: "m5l4-01",
+        caption: "Sobre cada grado se apila una tercera más: T7 (MM), SII7 (mm), D7 (Mm), DVII7 (dm/dd)… misma ley, distintas calidades.",
+        narrate: "La dominante séptima no es el único acorde de séptima. Sobre cada grado de la escala se superponen tres terceras y se obtiene una tétrada con su propia calidad. Las condiciones de disposición, cifra y resolución son las mismas que en la D7: solo cambian las dimensiones de los intervalos.",
+        html: `<div class="cap-kicker">Acordes extendidos · Cápsula 04</div>
+          <h1 class="cap-h1">Séptimas y novenas<br><em>en todos los grados</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cada grado de la escala tiene su séptima: cambia la calidad, no la lógica.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("T7 · MM", "Do–Mi–Sol–Si.<br>Mayor + 7.ª mayor.", "gold", 2)}
+            ${card("SII7 · mm", "Re–Fa–La–Do.<br>Menor + 7.ª menor.", "green", 3)}
+            ${card("D7 · Mm", "Sol–Si–Re–Fa.<br>Mayor + 7.ª menor.", "red", 4)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C3", "E3", "G3", "B3"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m5l4-02",
+        caption: "Séptimas diatónicas en Do: I T7 (MM) · II SII7 (mm) · III DIII7 (mm) · IV S7 (MM) · V D7 (Mm) · VI TVI7 (mm) · VII DVII7 (dm).",
+        narrate: "Mira las séptimas diatónicas en Do mayor. Sobre el primero, Do, Mi, Sol, Si, es mayor con séptima mayor. Sobre el segundo, Re, Fa, La, Do, es menor con séptima menor. El cuarto es mayor con séptima mayor; el quinto es la dominante; el sexto es menor con séptima menor; y el séptimo, Si, Re, Fa, La, es semidisminuido.",
+        html: `<div class="cap-kicker">El mapa diatónico</div>
+          <h2 class="cap-h2">Siete grados, cuatro calidades</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("I · T7", "Do–Mi–Sol–Si<br><strong>MM</strong> · maj7", "gold", 0)}
+            ${card("II · SII7", "Re–Fa–La–Do<br><strong>mm</strong> · m7", "green", 1)}
+            ${card("III · DIII7", "Mi–Sol–Si–Re<br><strong>mm</strong> · m7", "gold", 2)}
+            ${card("IV · S7", "Fa–La–Do–Mi<br><strong>MM</strong> · maj7", "green", 3)}
+            ${card("V · D7", "Sol–Si–Re–Fa<br><strong>Mm</strong> · 7", "red", 4)}
+            ${card("VI · TVI7", "La–Do–Mi–Sol<br><strong>mm</strong> · m7", "gold", 5)}
+            ${card("VII · DVII7", "Si–Re–Fa–La<br><strong>dm</strong> · ø7 = D/9", "red", 6)}
+          </div>`
+      },
+      {
+        id: "m5l4-03",
+        caption: "Toda séptima resuelve por grado conjunto: a una 5.ª ascendente (natural), a una 2.ª ascendente o a una 3.ª descendente. La 7.ª baja a la 3.ª del siguiente.",
+        narrate: "Lárez resume tres resoluciones para cualquier acorde de séptima. La natural: el acorde va a otro situado una quinta por debajo y la séptima desciende por grado conjunto a la tercera del siguiente. La segunda: el acorde se mueve una segunda ascendente y la séptima puede bajar o subir. La tercera: el acorde se mueve una tercera descendente y la séptima resuelve igualmente por grado conjunto.",
+        html: `<div class="cap-kicker">Tres caminos de resolución</div>
+          <h2 class="cap-h2">La séptima siempre baja por grado</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("A una 5.ª ascendente", "Resolución <strong>natural</strong>: la 7.ª baja a la 3.ª del siguiente acorde.", "gold", 0)}
+            ${card("A una 2.ª ascendente", "La 7.ª resuelve bajando o subiendo por grado conjunto.", "green", 1)}
+            ${card("A una 3.ª descendente", "La 7.ª resuelve igualmente por grado conjunto.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Así funcionan las <strong>dominantes aparentes</strong>: T7→S, SII7→D… y las secuencias por quintas.</p>`,
+        cues: [{ at: 5.0, kind: "progress", chords: [["D3", "F3", "A3", "C4"], ["G2", "D3", "F3", "B3"], ["C3", "E3", "G3", "C4"]], each: 1.35, dur: 1.2, vel: 0.42 }]
+      },
+      {
+        id: "m5l4-04",
+        caption: "Secuencias con séptimas: T7 – TVI7 – SII7 – D7 – T. Cada séptima se convierte en la tercera del acorde siguiente.",
+        narrate: "Escucha una cadena de séptimas: Do séptima, La menor séptima, Re menor séptima, Sol séptima y Do. En cada paso la séptima baja por grado conjunto y se convierte en la tercera del acorde siguiente. La fundamental va bajando por quintas hasta cerrar en la tónica.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">T7 – TVI7 – SII7 – D7 – T</h2>
+          <div style="margin-top:10px">${staffBox(0, "Séptimas diatónicas en Do: cadena por quintas")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("T7", "gold")}${pill("TVI7", "gold")}${pill("SII7", "green")}${pill("D7", "red")}${pill("T", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "B3"], l: "T7", s: "Do maj7" },
+          { n: ["A2", "E3", "G3", "C4"], l: "TVI7", s: "La m7" },
+          { n: ["D3", "A3", "C4", "F4"], l: "SII7", s: "Re m7" },
+          { n: ["G2", "D3", "F3", "B3"], l: "D7", s: "Sol 7" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.25, dur: 1.1, vel: 0.43 }]
+      },
+      {
+        id: "m5l4-05",
+        caption: "Novenas sobre otros grados: resolución natural a una 4.ª ascendente; péntadas naturales D9 (mayor), S9 (dórica) y dVI9 (eólica).",
+        narrate: "También se forman novenas sobre los demás grados añadiendo una tercera a cualquier séptima. La resolución natural es la misma: a un acorde situado una cuarta ascendente; la novena baja a la quinta, la séptima a la tercera y la tercera sube o se mantiene. Son péntadas naturales la D9 en mayor, la S9 en menor dórica y la dVI9 en menor eólica.",
+        html: `<div class="cap-kicker">Novenas en todos los grados</div>
+          <h2 class="cap-h2">La misma ley, otra altura</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("D9", "En Do mayor natural.<br>Péntada natural.", "gold", 0)}
+            ${card("S9", "En La menor dórica.<br>Domina el VII grado.", "green", 1)}
+            ${card("dVI9", "En La menor eólica.<br>Domina el III grado.", "red", 2)}
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Resuelve a una 4.ª ascendente", "gold")}${pill("9.ª ↓ 5.ª", "green")}${pill("7.ª ↓ 3.ª", "red")}${pill("A 4 voces, sin quinta", "gold")}</div>`
+      },
+      {
+        id: "m5l4-06",
+        caption: "Extensiones: la 11.ª (4.ª) choca con la 3.ª: va sobre menores o como sus4. La 13.ª (6.ª) es el color de la dominante: G13 omite la 11.ª.",
+        narrate: "Siguiendo la serie de terceras aparecen la undécima y la decimotercera. La undécima choca con la tercera del acorde mayor, por eso se usa sobre acordes menores o como suspensión. La decimotercera es el color de la dominante: un Sol trece contiene todas las notas, pero en la práctica se omite la undécima y a menudo la novena o la quinta.",
+        html: `<div class="cap-kicker">Undécima y decimotercera</div>
+          <h2 class="cap-h2">Más allá de la novena</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>11.ª · la 4.ª</h3><p>Choca con la 3.ª del acorde mayor (<strong>Do–Fa</strong>). Por eso va sobre acordes menores o como <strong>sus4</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>13.ª · la 6.ª</h3><p>Color de la dominante: <strong>Sol13</strong> = Sol–Si–Re–Fa–La–Do–Mi. Se omite la 11.ª y, a menudo, la 9.ª o la 5.ª.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("G13", "gold")}${pill("G9", "green")}${pill("G7♭9", "red")}${pill("G7♯11", "gold")}${pill("Cada 3.ª añadida = color", "green")}</div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["G3", "B3", "F4", "E5"], dur: 1.9, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M5L5 · El acorde chopiniano y las resoluciones irregulares              */
+  /* ---------------------------------------------------------------------- */
+  C.m5l5 = {
+    id: "m5l5", kicker: "Módulo 05",
+    title: "El acorde chopiniano y las resoluciones irregulares",
+    subtitle: "D7 con sexta en lugar de quinta; resoluciones irregulares de la dominante según Piston.",
+    scenes: [
+      {
+        id: "m5l5-01",
+        caption: "Acorde chopiniano = D7 sin 5.ª + 6.ª: Sol–Si–Fa–Mi en Do. La 6.ª Mi salta una 3.ª descendente a Do.",
+        narrate: "Cerramos el módulo con un acorde muy querido por Chopin y los románticos: la dominante séptima a la que se le quita la quinta y se le pone una sexta. En Do mayor, Sol, Si, Fa, Mi. Suena a la vez dulce y tensa, y la sexta Mi salta una tercera descendente hasta Do.",
+        html: `<div class="cap-kicker">Acordes extendidos · Cápsula 05</div>
+          <h1 class="cap-h1">El acorde<br><em>chopiniano</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">D7 sin quinta + sexta: Sol–Si–Fa–Mi. Una dominante «con luz» antes de la tónica.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("Sol · 1", "gold")}${pill("Si · 3", "gold")}${pill("Fa · 7", "red")}${pill("Mi · 6 (13)", "green")}</div>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("Sin quinta", "Se suprime Re y entra Mi: la sexta sustituye a la quinta.", "gold", 2)}
+            ${card("Resolución", "La 6.ª Mi salta una <strong>3.ª descendente</strong> a Do (T o TVI).", "red", 3)}
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["G3", "B3", "F4", "E5"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m5l5-02",
+        caption: "D7(6.ª) → T en Do: Sol–Si–Fa–Mi → Do–Mi–Sol–Do. Si↑Do, Fa↓Mi, Sol→Do y la sexta Mi salta ↓ a Do.",
+        narrate: "Escucha la resolución. La sensible Si sube a Do; la séptima Fa baja a Mi, tercera de la tónica; el Sol salta a Do en el bajo; y la sexta Mi salta una tercera descendente hasta Do. La disonancia se resuelve con un gesto melódico inconfundible.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Sol–Si–Fa–Mi → Do</h2>
+          <div style="margin-top:10px">${staffBox(0, "Acorde chopiniano en Do mayor: la 6.ª Mi salta a Do")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("Mi ↓ Do (3.ª)", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G3", "B3", "F4", "E5"], l: "D7 (6.ª)", s: "Sol–Si–Fa–Mi" },
+          { n: ["C4", "E4", "G4", "C5"], l: "T", s: "la 6.ª Mi salta a Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.9, dur: 1.65, vel: 0.44 }]
+      },
+      {
+        id: "m5l5-03",
+        caption: "La 6.ª es mayor en mayor y menor en menor; se analiza como apoyatura no resuelta o escapada; se escribe como 13.ª respecto al bajo, casi siempre en el soprano.",
+        narrate: "La sexta del acorde chopiniano es mayor en modo mayor y menor en modo menor. Puede analizarse como una apoyatura que no resuelve o como una escapada. En el bajo cifrado aparece como treceava respecto al bajo, es decir una sexta octavada, y generalmente en el soprano. Resuelve saltando una tercera descendente a la fundamental de la tónica o a la tercera del sexto grado.",
+        html: `<div class="cap-kicker">Cómo se escribe y se entiende</div>
+          <h2 class="cap-h2">Una sexta con nombre de treceava</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("6.ª mayor o menor", "Mayor en modo mayor; menor en modo menor.", "gold", 0)}
+            ${card("Apoyatura o escapada", "Una apoyatura no resuelta de la 5.ª, o una escapada.", "green", 1)}
+            ${card("13.ª en el bajo cifrado", "Sexta octavada respecto al bajo, casi siempre en el <strong>soprano</strong>.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Salta una <strong>3.ª descendente</strong> a Do: fundamental de T o tercera de TVI (La menor).</p>`
+      },
+      {
+        id: "m5l5-04",
+        caption: "Resoluciones irregulares (Piston, cap. 17): deceptiva o rota, elidida, retardada, por cambio de función e irregular de la sensible.",
+        narrate: "Piston llama resoluciones irregulares a las formas en que la dominante evita su resolución natural sin dejar de ser tonal. La deceptiva o rota va a un acorde distinto de la tónica, como el sexto grado. La elidida salta a otro acorde sin que aparezca la tónica. La retardada prolonga la dominante con interpolaciones. También están el cambio de función y la sensible interna que desciende o salta en lugar de subir.",
+        html: `<div class="cap-kicker">Piston · capítulo 17</div>
+          <h2 class="cap-h2">Cinco modos de no resolver (del todo)</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Deceptiva o rota", "Sol7 → La menor (TVI). La sensible sube y la 7.ª baja.", "gold", 0)}
+            ${card("Elidida", "La dominante salta a otro acorde que inicia nueva frase: Sol7 → Re7 → Sol.", "green", 1)}
+            ${card("Retardada", "Se prolonga con acordes de paso o retardos y resuelve después.", "gold", 2)}
+            ${card("Cambio de función", "La dominante se reinterpreta como otro acorde: séptima secundaria.", "red", 3)}
+            ${card("Sensible irregular", "En voz interna, la sensible desciende o salta en vez de subir a la tónica.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m5l5-05",
+        caption: "Cadencia rota en Do: Sol7 → La menor (TVI). Si↑Do y Fa↓Mi; la disonancia se resuelve, pero la tónica no llega.",
+        narrate: "Escucha una resolución deceptiva en Do mayor. La dominante séptima, Sol, Si, Re, Fa, resuelve en La menor: la sensible Si sube a Do y la séptima Fa baja a Mi, exactamente como manda la regla. La disonancia se resuelve, pero la tónica no aparece: la llegada queda suspendida.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Resolución deceptiva</div>
+          <h2 class="cap-h2">Sol7 → La menor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Cadencia rota: D7 → TVI")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("La menor: TVI", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G2", "D3", "F3", "B3"], l: "D7", s: "Sol–Re–Fa–Si" },
+          { n: ["A2", "C3", "E3", "A3"], l: "TVI", s: "La–Do–Mi–La" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.9, dur: 1.65, vel: 0.44 }]
+      },
+      {
+        id: "m5l5-06",
+        caption: "Mapa del cromatismo: subdominantes alteradas, dominantes secundarias, dominantes extendidas y préstamos modales.",
+        narrate: "Con los acordes extendidos queda completo el vocabulario de la tonalidad expandida. Ordenado por función: subdominantes alteradas, como el napolitano o las sextas aumentadas; dominantes secundarias y dominantes sin fundamental; dominantes extendidas, como la novena, el acorde chopiniano o la decimotercera; y préstamos modales.",
+        html: `<div class="cap-kicker">Síntesis del cromatismo armónico</div>
+          <h2 class="cap-h2">El mapa completo, ordenado por función</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Subdominantes alteradas", "sII, sII♭, s, sextas aumentadas, SII7…", "gold", 0)}
+            ${card("Dominantes secundarias", "(D7)D, (D7)S, (D7)SII… y D/9, D/9♭.", "red", 1)}
+            ${card("Dominantes extendidas", "D9, D7(6.ª), D13, D7 con 5.ª alterada.", "green", 2)}
+            ${card("Préstamos modales", "tVI♭, tIII♭, s, S, SII… según el modo.", "gold", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">El compositor del siglo XX hereda este vocabulario y lo lleva más allá: <strong>disuelve la tonalidad</strong>.</p>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C3", "E3", "G3", "C4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L1 · La polifonía del siglo XVI: modos, finalis y música ficta        */
+  /* ---------------------------------------------------------------------- */
+  C.m6l1 = {
+    id: "m6l1", kicker: "Módulo 08",
+    title: "La polifonía del siglo XVI: modos, finalis y música ficta",
+    subtitle: "Qué es el contrapunto; los modos eclesiásticos en la práctica polifónica; alteraciones no escritas.",
+    scenes: [
+      {
+        id: "m6l1-01",
+        caption: "Contrapunto = melodías independientes que suenan a la vez. Astor lo estudia en tres bloques: severo, libre e imitado.",
+        narrate: "El contrapunto es el arte de combinar dos o más melodías independientes que suenan simultáneamente. A diferencia de la armonía de acordes, cada voz conserva un perfil melódico propio. Astor lo estudia en tres bloques: contrapunto severo, libre e imitado.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 01</div>
+          <h1 class="cap-h1">Contrapunto modal:<br><em>el arte de la línea</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Varias melodías independientes suenan a la vez; la consonancia está al servicio de la línea.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Severo", "Consonancia y disonancia sobre un cantus firmus: 1:1, 2:1, 4:1, retardos.", "gold", 2)}
+            ${card("Libre", "Sin cantus firmus: cadencias, forma y tránsitos modales.", "green", 3)}
+            ${card("Imitado", "Una voz propone una idea y las demás la retoman: prepara el motete.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m6l1-02",
+        caption: "Cinco modos en uso: dórico (Re), frigio (Mi), mixolidio (Sol), eólico (La) y jónico (Do); se transportan a la cuarta con un bemol.",
+        narrate: "En el siglo dieciséis se usaban cinco modos principalmente: dórico sobre Re, frigio sobre Mi, mixolidio sobre Sol, eólico sobre La y jónico sobre Do. Cada uno se define por su finalis, la nota de reposo, y por su escala; y podía transportarse a la cuarta superior con un bemol en la armadura.",
+        html: `<div class="cap-kicker">Los cinco modos</div>
+          <h2 class="cap-h2">Finalis y color</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Dórico · Re", "3ª menor, 6ª mayor.", "gold", 0)}
+            ${card("Frigio · Mi", "2ª menor; su sensible es Fa.", "red", 1)}
+            ${card("Mixolidio · Sol", "3ª mayor, 7ª menor.", "green", 2)}
+            ${card("Eólico · La", "6ª y 7ª menores.", "gold", 3)}
+            ${card("Jónico · Do", "3ª y 7ª mayores: germen del modo mayor.", "green", 4)}
+          </div>`
+      },
+      {
+        id: "m6l1-03",
+        caption: "Modo dórico en Re: Re–Mi–Fa–Sol–La–Si–Do–Re. Finalis Re; dominante (recitación) La; en cadencias, Do♯ por música ficta.",
+        narrate: "Escucha el modo dórico en Re: Re, Mi, Fa, Sol, La, Si, Do, Re. La finalis es Re y la dominante, la nota de recitación de la salmodia, es La. Es un modo menor por su tercera Fa, pero tiene sexta mayor, Si. En las cadencias se introduce Do sostenido como sensible mediante música ficta.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Dórico en Re: finalis y dominante</h2>
+          <div style="margin-top:10px">${staffBox(0, "Modo dórico en Re (1.ª mitad)")}${staffBox(1, "Modo dórico en Re (2.ª mitad)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Finalis: Re", "gold")}${pill("Dominante: La", "green")}${pill("Sensible ficta: Do♯", "red")}</div>
+        </div>`,
+        staff: [
+          { clef: "treble", key: 0, events: [
+            { n: ["D4"], l: "Finalis", s: "Re" }, { n: ["E4"], s: "II" }, { n: ["F4"], s: "III" }, { n: ["G4"], s: "IV" }
+          ] },
+          { clef: "treble", key: 0, events: [
+            { n: ["A4"], l: "Dominante", s: "La" }, { n: ["B4"], s: "VI" }, { n: ["C5"], s: "VII" }, { n: ["D5"], l: "Finalis", s: "VIII" }
+          ] }
+        ],
+        cues: [
+          { at: 1.8, kind: "staff", slot: 0, each: 0.42, dur: 0.46, vel: 0.42 },
+          { at: 4.4, kind: "staff", slot: 1, each: 0.42, dur: 0.46, vel: 0.42 }
+        ]
+      },
+      {
+        id: "m6l1-04",
+        caption: "Música ficta: alteraciones no escritas que se aplican al cantar. Si♭ evita el tritono; Do♯, Sol♯ o Fa♯ forman la sensible en las cadencias.",
+        narrate: "Los compositores del siglo dieciséis no escribían todas las alteraciones que se cantaban. La música ficta, o semitonía subintelecta, reúne esas alteraciones aplicadas en la ejecución: rebajar el Si a Si bemol para evitar el tritono, o subir Fa a Fa sostenido, Do a Do sostenido o Sol a Sol sostenido para formar la sensible en las cadencias.",
+        html: `<div class="cap-kicker">Música ficta</div>
+          <h2 class="cap-h2">Lo que suena y no se escribe</h2>
+          <p class="cap-text" style="margin-bottom:10px"><em>Semitonía subintelecta</em>: alteraciones que el intérprete aplica sin verlas escritas.</p>
+          <div class="cap-grid three" style="margin-top:10px">
+            ${card("Evitar el tritono", "Se rebaja <strong>Si → Si♭</strong>, sobre todo en el modo de Re.", "gold", 0)}
+            ${card("Formar la sensible", "<strong>Do♯</strong> en Re, <strong>Sol♯</strong> en La, <strong>Fa♯</strong> en Sol.", "green", 1)}
+            ${card("Corregir relaciones", "Evita falsas relaciones e intervalos melódicos incómodos.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "progress", chords: [["B3", "F4"], ["Bb3", "F4"]], each: 1.35, dur: 1.2, vel: 0.42 }]
+      },
+      {
+        id: "m6l1-05",
+        caption: "Modalidad = sistema abierto: se cadencia en Re, Sol o La sin cambiar de centro («total modal»). La tonalidad es un sistema cerrado.",
+        narrate: "La tonalidad es un sistema cerrado: se está en Do o en La, pero no en ambas a la vez. La modalidad es un sistema abierto: se puede cadencia en Re, después en Sol y en La, y seguir discurriendo como si nada hubiera pasado. Astor habla de un total modal, por analogía con el total cromático. Una cadencia modal no implica modulación.",
+        html: `<div class="cap-kicker">Sistema abierto, sistema cerrado</div>
+          <h2 class="cap-h2">Cadencia no es modulación</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Modalidad · abierta</h3><p>Se cadencia en <strong>Re</strong>, luego en <strong>Sol</strong> o <strong>La</strong>, y se sigue en el mismo material modal. Un <strong>total modal</strong>.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Tonalidad · cerrada</h3><p>Se está en Do o en La, <strong>no en ambas</strong> a la vez: un centro único y jerárquico.</p></div>
+          </div>
+          <div class="cap-row center" style="margin-top:12px">${pill("Cadencia en Re", "gold")}${pill("→", "")}${pill("Cadencia en Sol", "green")}${pill("→", "")}${pill("Cadencia en La", "gold")}${pill("mismo modo", "green")}</div>`
+      },
+      {
+        id: "m6l1-06",
+        caption: "Voces: soprano, contralto, tenor y bajo; claves modernas de sol y fa. Cláusula modal: una voz desciende por grado y otra sube por semitono.",
+        narrate: "Las melodías se mueven en el ámbito de la voz humana: soprano, contralto, tenor y bajo. Astor permite escribir con las claves modernas de sol y fa. La cláusula o cadencia modal es el gesto con el que las voces llegan a la finalis: una voz desciende por grado conjunto y otra asciende por semitono.",
+        html: `<div class="cap-kicker">Voces y cláusula</div>
+          <h2 class="cap-h2">Cómo llega la polifonía a su reposo</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Cuatro voces</h3><p><strong>Soprano, contralto, tenor y bajo</strong>, en <strong>claves modernas</strong> de sol y fa. Notación mensural blanca pasada a notación moderna.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Cláusula modal</h3><p>Una voz <strong>desciende por grado conjunto</strong> hacia la finalis; otra <strong>sube por semitono</strong> (sensible, a menudo ficta).</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Una voz baja por grado", "gold")}${pill("Otra sube por semitono", "green")}${pill("Movimiento convergente", "red")}</div>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L2 · Reglas de construcción melódica                                   */
+  /* ---------------------------------------------------------------------- */
+  C.m6l2 = {
+    id: "m6l2", kicker: "Módulo 08",
+    title: "Reglas de construcción melódica",
+    subtitle: "Intervalos permitidos, orden de los saltos, equilibrio, clímax, comienzo y final.",
+    scenes: [
+      {
+        id: "m6l2-01",
+        caption: "La melodía modal es un arco: empieza por 1.º o 5.º grado, alcanza un clímax único, desciende y termina en la finalis con sensible.",
+        narrate: "Antes de combinar melodías hay que saber escribir una sola. La melodía del siglo dieciséis no es una sucesión arbitraria de notas: es un arco cuidado que comienza por el primero o el quinto grado, alcanza un clímax único y desciende hacia la finalis precedida por la sensible.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 02</div>
+          <h1 class="cap-h1">Construir<br><em>una melodía modal</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">La línea es un arco: comienzo, clímax único y reposo en la finalis.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Comienzo", "Por el <strong>1.º o 5.º grado</strong> del modo.", "gold", 2)}
+            ${card("Clímax", "Se alcanza <strong>una sola vez</strong>, hacia el centro o los dos tercios.", "green", 3)}
+            ${card("Final", "En la <strong>finalis</strong>, precedida por la sensible.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m6l2-02",
+        caption: "Intervalos válidos: 2.ª M/m, 3.ª M/m, 4.ª J, 5.ª J, 6.ª menor ascendente y 8.ª J. Prohibidos: tritono, 2.ª aumentada, 6.ª mayor, 7.ª, 9.ª.",
+        narrate: "En los ejercicios en redondas se admiten la segunda mayor o menor, la tercera mayor o menor, la cuarta justa, la quinta justa, la sexta menor ascendente y la octava justa. Quedan fuera el tritono, la segunda aumentada, la sexta mayor, la séptima y la novena, y tampoco dos saltos pueden sumar séptima o novena.",
+        html: `<div class="cap-kicker">Intervalos melódicos</div>
+          <h2 class="cap-h2">Lo que canta la línea</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Permitidos</h3><p><strong>2ª M/m · 3ª M/m · 4ª J · 5ª J · 6ª menor ascendente · 8ª J.</strong> El cromatismo queda excluido en los ejercicios.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Prohibidos</h3><p><strong>Tritono, 2ª aumentada, 5ª disminuida</strong>; 6ª mayor, 7.ª y 9.ª. Dos saltos no pueden sumar 7.ª o 9.ª.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:12px">${pill("Grado conjunto: textura básica", "gold")}${pill("Salto: recurso a equilibrar", "green")}</div>`
+      },
+      {
+        id: "m6l2-03",
+        caption: "Orden interválico: al subir, los saltos grandes van antes que los pequeños; al bajar, los pequeños antes que los grandes. Máximo dos saltos seguidos.",
+        narrate: "Astor resume el orden y el equilibrio. En las líneas ascendentes, los intervalos grandes preceden a los pequeños; en las descendentes, los pequeños preceden a los grandes. No más de dos saltos consecutivos en la misma dirección, sin formar séptimas ni novenas, y todo salto se compensa después con grado conjunto en sentido contrario.",
+        html: `<div class="cap-kicker">Orden y equilibrio</div>
+          <h2 class="cap-h2">Saltar para luego caminar</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Si sube", "Primero los intervalos <strong>grandes</strong>; después los pequeños.", "gold", 0)}
+            ${card("Si baja", "Primero los <strong>pequeños</strong>; al final, los grandes.", "green", 1)}
+            ${card("Máximo dos saltos", "En la misma dirección. Prohibido que sumen <strong>7ª o 9ª</strong>.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Todo salto se compensa con <strong>grado conjunto en dirección contraria</strong>: después de subir, se baja por grados.</p>`,
+        cues: [{ at: 4.8, kind: "seq", notes: ["D4", "F4", "E4", "D4", "G4", "A4"], step: 0.36, dur: 0.42, vel: 0.42 }]
+      },
+      {
+        id: "m6l2-04",
+        caption: "Melodía modelo en Re dórico: Re–Fa–Mi–Re–Sol–La (clímax)–Sol–Fa–Do♯–Re. Arco equilibrado y cláusula final.",
+        narrate: "Escucha un extracto de la melodía modelo en Re dórico. Comienza en la finalis, salta al principio y compensa con grados conjuntos, alcanza el clímax La una sola vez y desciende hasta la cláusula final: Do sostenido, sensible ficta, que sube a Re.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Un arco en Re dórico</h2>
+          <div style="margin-top:10px">${staffBox(0, "Melodía modal en Re dórico (1.ª parte)")}${staffBox(1, "Melodía modal en Re dórico (2.ª parte)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Comienzo: finalis", "gold")}${pill("Clímax único: La", "green")}${pill("Cláusula: Do♯ → Re", "red")}</div>
+        </div>`,
+        staff: [
+          { clef: "treble", key: 0, events: [
+            { n: ["D4"], l: "Finalis", s: "inicio" }, { n: ["F4"] }, { n: ["E4"] }, { n: ["D4"] }, { n: ["G4"] }
+          ] },
+          { clef: "treble", key: 0, events: [
+            { n: ["A4"], l: "Clímax", s: "único" }, { n: ["G4"] }, { n: ["F4"] },
+            { n: ["C#4"], l: "Sensible", s: "ficta" }, { n: ["D4"], l: "Finalis", s: "final" }
+          ] }
+        ],
+        cues: [
+          { at: 1.8, kind: "staff", slot: 0, each: 0.38, dur: 0.42, vel: 0.44 },
+          { at: 4.9, kind: "staff", slot: 1, each: 0.38, dur: 0.42, vel: 0.44 }
+        ]
+      },
+      {
+        id: "m6l2-05",
+        caption: "Frigio: la sensible está en el II grado (Fa→Mi). El clímax va una sola vez; el perfil más equilibrado es el arco.",
+        narrate: "El comienzo es siempre el primero o el quinto grado. El final termina en la tónica precedida por la sensible; en el modo frigio, la sensible está en el segundo grado: Fa que baja a Mi. El punto culminante se alcanza una sola vez por ejercicio, y el perfil más equilibrado es el arco: ascenso gradual, clímax y descenso.",
+        html: `<div class="cap-kicker">Detalles que deciden</div>
+          <h2 class="cap-h2">Comienzo, clímax y final</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Comienzo", "Por el <strong>1.º o 5.º grado</strong> del modo.", "gold", 0)}
+            ${card("Clímax", "Una sola vez; en el centro o en los dos tercios.", "green", 1)}
+            ${card("Final", "En la finalis con sensible. En <strong>frigio: Fa → Mi</strong>.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">El perfil ideal: registro medio-grave, <strong>ascenso gradual</strong>, clímax, descenso y reposo.</p>`
+      },
+      {
+        id: "m6l2-06",
+        caption: "La prueba definitiva es cantarla: si un salto incomoda, el clímax se repite o el final no reposa, la regla escrita no basta.",
+        narrate: "La prueba definitiva de una melodía modal es cantarla. Si al cantarla un salto te resulta incómodo, si el clímax llega dos veces o si el final no reposa, la regla escrita no basta. Victoria y Palestrina escribían para voces humanas: la melodía debe respirar como una frase hablada.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Una melodía que se canta</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("2.ª, 3.ª, 4.ª, 5.ª y 6.ª menor ascendente", "gold")}${pill("Sin tritonos", "red")}${pill("Dos saltos como máximo", "green")}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Arco</h3><p>Subir, culminar una vez, bajar y reposar en la finalis.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Cantabilidad</h3><p>La línea debe respirar como una frase hablada.</p></div>
+          </div>`,
+        cues: [{ at: 4.8, kind: "seq", notes: ["C#4", "D4"], step: 0.55, dur: 0.6, vel: 0.42 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L3 · Modelo 1:1: consonancias a dos voces                              */
+  /* ---------------------------------------------------------------------- */
+  C.m6l3 = {
+    id: "m6l3", kicker: "Módulo 08",
+    title: "Modelo 1:1: consonancias a dos voces",
+    subtitle: "Nota contra nota sobre un cantus firmus: consonancias, intervalos prohibidos, movimiento de las voces y cláusula.",
+    scenes: [
+      {
+        id: "m6l3-01",
+        caption: "Modelo 1:1: redonda contra redonda. Solo consonancias: 3.ª, 6.ª, 5.ª J, 8.ª J y unísono. La 2.ª, la 7.ª, el tritono y la 4.ª sobre el bajo no.",
+        narrate: "El primer ejercicio de contrapunto severo es una nota contra una nota, redondas contra redondas. Se usan solo intervalos consonantes: tercera y sexta mayores o menores, quinta justa, octava justa y unísono. Quedan fuera la segunda, la séptima, el tritono y la cuarta justa sobre el bajo, que a dos voces no es consonancia.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 03</div>
+          <h1 class="cap-h1">Modelo 1:1:<br><em>nota contra nota</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Solo consonancias, pero cada elección condiciona la siguiente. Piensa dos melodías a la vez.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("3ª", "gold")}${pill("6ª", "gold")}${pill("5ª J", "green")}${pill("8ª J", "green")}${pill("Unísono", "green")}</div>
+          <div class="cap-row center" style="margin-top:8px">${pill("Prohibidas: 2ª · 7ª · tritono · 4ª sobre el bajo", "red")}</div>`
+      },
+      {
+        id: "m6l3-02",
+        caption: "Contrapunto 1:1 sobre cantus firmus dórico (extracto): 5ª, 8ª, 3ª, 5ª, 3ª, 3ª. La voz superior es también una melodía.",
+        narrate: "Escucha las primeras notas del modelo sobre el cantus firmus dórico. La voz inferior canta Re, Fa, Mi, Re, Sol, Fa. La superior responde La, Fa, Sol, La, Si, La. Los intervalos verticales son quinta, octava, tercera, quinta, tercera y tercera: todas consonancias, y la voz superior tiene vida propia.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">1:1 sobre cantus firmus dórico</h2>
+          <div style="margin-top:10px">${staffBox(0, "Modelo 1:1 sobre CF dórico (compases 1–6)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("5ª · 8ª · 3ª", "gold")}${pill("5ª · 3ª · 3ª", "green")}${pill("Sin paralelas", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["D3", "A4"], l: "1", s: "5ª" }, { n: ["F3", "F4"], l: "2", s: "8ª" }, { n: ["E3", "G4"], l: "3", s: "3ª" },
+          { n: ["D3", "A4"], l: "4", s: "5ª" }, { n: ["G3", "B4"], l: "5", s: "3ª" }, { n: ["F3", "A4"], l: "6", s: "3ª" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 0.95, dur: 0.85, vel: 0.44 }]
+      },
+      {
+        id: "m6l3-03",
+        caption: "Cláusula final: la voz superior sube por semitono (Do→Re) y el cantus firmus baja por grado conjunto (Mi→Re): movimiento contrario hacia la octava.",
+        narrate: "Mira el final del modelo: la voz superior canta Re, Do, Re mientras el cantus firmus hace Fa, Mi, Re. Las verticales son sexta, sexta y octava. En la cláusula, la voz superior sube por semitono, Do a Re, y el cantus firmus baja por grado conjunto, Mi a Re: movimiento contrario hacia la octava.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La cláusula</div>
+          <h2 class="cap-h2">Dos voces convergen en la octava</h2>
+          <div style="margin-top:10px">${staffBox(0, "Cláusula final sobre Re: 6ª–6ª–8ª")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Do ↑ Re", "gold")}${pill("Mi ↓ Re", "green")}${pill("Movimiento contrario", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["F3", "D4"], l: "9", s: "6ª" }, { n: ["E3", "C4"], l: "10", s: "6ª" }, { n: ["D3", "D4"], l: "11", s: "8ª · cláusula" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.44 }]
+      },
+      {
+        id: "m6l3-04",
+        caption: "Prohibiciones: 5.ª y 8.ª consecutivas (también por movimiento contrario), directas por salto, unísono directo y falsas relaciones de tritono o cromáticas.",
+        narrate: "Las prohibiciones son claras: nada de quintas u octavas consecutivas, ni siquiera por movimiento contrario; nada de llegar por salto a una quinta u octava por movimiento directo; el unísono se alcanza por movimiento contrario u oblicuo; y se evitan las falsas relaciones de tritono o cromáticas entre voces distintas.",
+        html: `<div class="cap-kicker">Lo que delata al principiante</div>
+          <h2 class="cap-h2">Paralelas, directas y falsas relaciones</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>5.ª y 8.ª consecutivas</h3><p>Prohibidas aunque las voces vayan en <strong>direcciones opuestas</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Directas por salto</h3><p>Evita llegar por salto a una 5.ª u 8.ª. La 8.ª directa entre extremos solo si la voz superior va por grado conjunto.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Unísono</h3><p>No se entra ni se sale por movimiento directo: contrario u oblicuo.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:3"><h3>Falsa relación</h3><p>Tritono o cromatismo entre voces distintas: se corrige con ficta o grado conjunto.</p></div>
+          </div>`
+      },
+      {
+        id: "m6l3-05",
+        caption: "Error típico: elegir cada intervalo aislado y olvidar la melodía. Antes de las consonancias, tararea la voz superior: ¿clímax único? ¿cláusula final?",
+        narrate: "El error típico del principiante es elegir cada intervalo de forma aislada y olvidar que la voz superior debe ser una melodía con sentido. Antes de comprobar las consonancias, tararea la voz superior sola: debe cumplir las reglas melódicas, tener un clímax único y terminar en la finalis precedida por la sensible.",
+        html: `<div class="cap-kicker">Pensar en dos melodías</div>
+          <h2 class="cap-h2">La prueba de tararear</h2>
+          <div class="cap-row center" style="margin-top:14px">${pill("¿Canta sola la voz superior?", "gold")}${pill("¿Clímax único?", "green")}${pill("¿Termina con cláusula?", "red")}</div>
+          <p class="cap-text cap-anim" style="--i:1;margin-top:12px">Cada voz, por separado, debe ser una buena melodía. La consonancia vertical es la consecuencia, no la excusa.</p>
+          <div class="cap-grid two" style="margin-top:12px">
+            ${card("Cruce de voces", "Se admite el cruce; la nota común no se mantiene más de un compás.", "gold", 2)}
+            ${card("Música ficta", "Corrige tritonos y forma sensibles de cadencia.", "green", 3)}
+          </div>`,
+        cues: [{ at: 4.6, kind: "chord", notes: ["D3", "A4"], dur: 1.8, vel: 0.4 }]
+      },
+      {
+        id: "m6l3-06",
+        caption: "En resumen: consonancias 3.ª, 6.ª, 5.ª J, 8.ª J y unísono; sin paralelas ni directas por salto; cláusula por movimiento contrario.",
+        narrate: "En resumen: en el modelo uno a uno solo suenan terceras, sextas, quintas justas, octavas justas y unísonos. Evita las sucesiones de quintas y octavas, también por movimiento contrario, y las directas por salto. Y cuida la cláusula final, preferentemente por movimiento contrario y grado conjunto hacia la octava.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">1:1 en tres ideas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Consonancias", "3.ª, 6.ª, 5.ª J, 8.ª J y unísono. Nada más.", "gold", 0)}
+            ${card("Sin paralelas", "Ni 5.ª/8.ª consecutivas, ni directas por salto.", "red", 1)}
+            ${card("Cláusula", "Octava final por movimiento contrario y grado conjunto.", "green", 2)}
+          </div>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L4 · Disonancias melódicas: el modelo 2:1                              */
+  /* ---------------------------------------------------------------------- */
+  C.m6l4 = {
+    id: "m6l4", kicker: "Módulo 08",
+    title: "Disonancias melódicas: el modelo 2:1",
+    subtitle: "Dos notas contra una: notas de paso y bordaduras inferiores en la parte débil.",
+    scenes: [
+      {
+        id: "m6l4-01",
+        caption: "Modelo 2:1: dos valores contra una redonda. En los puntos fuertes hay consonancia; en la parte débil, notas de paso y bordaduras inferiores.",
+        narrate: "Con el modelo dos a uno empieza el movimiento. Frente a cada redonda del cantus firmus, la voz contrapuntante presenta dos valores, normalmente dos blancas. En los puntos fuertes sigue habiendo consonancia, pero en las partes débiles pueden aparecer disonancias melódicas: notas de paso y bordaduras inferiores.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 04</div>
+          <h1 class="cap-h1">Modelo 2:1:<br><em>el movimiento empieza</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Dos notas contra una: el tiempo fuerte es consonante; la parte débil puede ser disonante.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("Punto fuerte", "Consonancia con el cantus firmus.", "gold", 2)}
+            ${card("Parte débil", "<strong>Nota de paso</strong> o <strong>bordadura inferior</strong>: disonancia melódica.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m6l4-02",
+        caption: "Modelo 2:1 sobre CF dórico: D3–A4, D3–G4 (Sol es nota de paso), F3–F4, F3–A4… y final D3–F4–D4. Las notas de paso descienden por grado.",
+        narrate: "Escucha el modelo dos a uno sobre un cantus firmus en Re dórico. La voz superior canta La, Sol, Fa, La; el Sol es una nota de paso que desciende por grado conjunto desde La hasta Fa. Después sigue Si, Sol, Fa, Re, con todas las notas de los tiempos fuertes consonantes, y termina en la finalis Re.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">2:1 sobre cantus firmus en Re</h2>
+          <div style="margin-top:10px">${staffBox(0, "2:1 sobre CF dórico (primera mitad)")}${staffBox(1, "2:1 sobre CF dórico (final)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Sol: nota de paso", "gold")}${pill("Fuertes: consonancia", "green")}${pill("Final: Re", "red")}</div>
+        </div>`,
+        staff: [
+          { clef: "grand", key: 0, events: [
+            { n: ["D3", "A4"], l: "1", s: "cons." }, { n: ["D3", "G4"], l: "p", s: "nota de paso" },
+            { n: ["F3", "F4"], l: "2", s: "cons." }, { n: ["F3", "A4"], s: "cons." }
+          ] },
+          { clef: "grand", key: 0, events: [
+            { n: ["E3", "B4"], l: "3", s: "cons." }, { n: ["E3", "G4"], s: "cons." },
+            { n: ["D3", "F4"], l: "4", s: "cons." }, { n: ["D3", "D4"], s: "final" }
+          ] }
+        ],
+        cues: [
+          { at: 1.8, kind: "staff", slot: 0, each: 0.95, dur: 0.85, vel: 0.43 },
+          { at: 7.4, kind: "staff", slot: 1, each: 0.95, dur: 0.85, vel: 0.43 }
+        ]
+      },
+      {
+        id: "m6l4-03",
+        caption: "Bordadura inferior: Sol–Fa–Sol sobre Do. Sale de la consonancia, baja un grado en parte débil y regresa; la bordadura superior es inusual en este modelo.",
+        narrate: "La bordadura inferior sale de la consonancia, baja un grado y vuelve. Sobre un Do grave, la voz superior canta Sol, Fa, Sol: el Fa es una disonancia melódica pasajera en la parte débil y la línea regresa a Sol. La bordadura superior, Sol, La, Sol, es posible técnicamente, pero muy inusual en este modelo.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Bordadura inferior</div>
+          <h2 class="cap-h2">Salir, bajar un grado y volver</h2>
+          <div style="margin-top:10px">${staffBox(0, "Bordadura inferior: Sol–Fa–Sol sobre Do")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Sol: consonancia", "gold")}${pill("Fa: disonancia débil", "red")}${pill("Sol: regreso", "green")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C4", "G4"], l: "cons.", s: "5ª" }, { n: ["C4", "F4"], l: "b", s: "bordadura inferior" }, { n: ["C4", "G4"], l: "cons.", s: "regreso" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.45, dur: 1.25, vel: 0.44 }]
+      },
+      {
+        id: "m6l4-04",
+        caption: "Dos valores por compás: dos blancas, o blanca con puntillo consonante + negra disonante. En los puntos fuertes, siempre consonancia.",
+        narrate: "Las reglas del dos a uno: dos valores por compás, dos blancas contra la redonda, o blanca con puntillo consonante más negra disonante, ocupando la negra la parte débil. En los puntos fuertes la voz debe ser consonante con el cantus firmus. Además de las consonancias se usan la nota de paso, ascendente o descendente, y la bordadura inferior.",
+        html: `<div class="cap-kicker">Reglas del 2:1</div>
+          <h2 class="cap-h2">Blancas, negras y puntos fuertes</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Dos valores", "Dos blancas por compás; o <strong>blanca con puntillo + negra</strong>.", "gold", 0)}
+            ${card("Disonancia en débil", "La negra disonante ocupa la parte débil.", "green", 1)}
+            ${card("Fuerte consonante", "La primera mitad del compás siempre consonante.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La melodía de la voz contrapuntante sigue las reglas melódicas del capítulo anterior: <strong>intervalos y saltos equilibrados</strong>.</p>`
+      },
+      {
+        id: "m6l4-05",
+        caption: "Quintas u octavas consecutivas en 2:1: solo cuentan si no están separadas por al menos dos blancas; hay excepciones por movimiento contrario o con una tratada como disonancia.",
+        narrate: "Cuidado con los paralelismos escondidos. En el dos a uno, las sucesiones de quintas u octavas solo cuentan si no están separadas por al menos dos blancas. Astor admite excepciones si los paralelismos ocurren por movimiento contrario o si una de las dos está tratada como consonancia disonante, es decir como nota de paso o bordadura. Compara siempre las verticales de los tiempos fuertes.",
+        html: `<div class="cap-kicker">Paralelismos escondidos</div>
+          <h2 class="cap-h2">Mira los tiempos fuertes</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>Sucesión prohibida</h3><p>Dos quintas u octavas en los tiempos fuertes de compases consecutivos, sin dos blancas de separación.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Excepciones de Astor</h3><p>Si el movimiento es contrario, o si una de ellas se trata como <strong>nota de paso o bordadura</strong>.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Revisa también que las notas de paso no formen <strong>tritonos ni saltos extraños</strong> con el cantus firmus.</p>`
+      },
+      {
+        id: "m6l4-06",
+        caption: "2:1 = dos blancas (o blanca con puntillo + negra) contra redonda; paso y bordadura inferior; fuertes consonantes; la línea debe ser buena melodía.",
+        narrate: "En resumen: dos valores por compás, con el tiempo fuerte consonante y la disonancia melódica en la parte débil. Se permiten la nota de paso y la bordadura inferior. Y no lo olvides: la línea del contrapunto debe ser, por sí misma, una buena melodía.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">2:1 en tres ideas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Dos por compás", "Dos blancas; o blanca con puntillo + negra.", "gold", 0)}
+            ${card("Paso y bordadura", "Disonancias melódicas en la parte débil.", "green", 1)}
+            ${card("Fuerte consonante", "Y revisa las 5.ª/8.ª escondidas entre blancas.", "red", 2)}
+          </div>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L5 · El retardo: disonancias armónicas (la «cuarta especie»)           */
+  /* ---------------------------------------------------------------------- */
+  C.m6l5 = {
+    id: "m6l5", kicker: "Módulo 08",
+    title: "El retardo: disonancias armónicas (la «cuarta especie»)",
+    subtitle: "Preparación, suspensión y resolución: retardos 4–3, 7–6, 2–3, 9–8… y por qué se estudian antes que el 4:1.",
+    scenes: [
+      {
+        id: "m6l5-01",
+        caption: "Retardo = disonancia armónica en tiempo fuerte: preparación (consonancia en parte débil), suspensión ligada y resolución descendente por grado conjunto.",
+        narrate: "Con el retardo entran las disonancias armónicas: suenan en el tiempo fuerte contra el cantus firmus. La fórmula tiene tres momentos: preparación, cuando el sonido suena como consonancia en la parte débil anterior; disonancia, cuando se prolonga ligado y choca con la nueva nota del cantus firmus; y resolución, cuando desciende por grado conjunto hasta una consonancia.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 05</div>
+          <h1 class="cap-h1">El retardo:<br><em>preparar, suspender, resolver</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Una consonancia se prolonga ligada hasta el tiempo fuerte, allí choca y baja por grado conjunto.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("1 · Preparación", "Consonancia en la <strong>parte débil</strong> anterior.", "gold", 2)}
+            ${card("2 · Disonancia", "Se prolonga ligada y choca en el <strong>tiempo fuerte</strong>.", "red", 3)}
+            ${card("3 · Resolución", "<strong>Desciende por grado conjunto</strong> a una consonancia.", "green", 4)}
+          </div>`
+      },
+      {
+        id: "m6l5-02",
+        caption: "Retardo 4–3: Sol4 preparado como 3.ª sobre Mi3; ligado sobre Re3 forma 4.ª disonante; resuelve bajando a Fa4, 3.ª sobre Re.",
+        narrate: "Escucha el retardo estrella: la suspensión cuatro tres. Sol está preparado como consonancia, tercera sobre Mi. Se prolonga ligado y choca como cuarta disonante sobre Re. Después resuelve descendiendo por grado conjunto hasta Fa, tercera sobre Re. Es la famosa suspensión de las cadencias desde el siglo quince.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La suspensión 4–3</div>
+          <h2 class="cap-h2">Preparación · Retardo · Resolución</h2>
+          <div style="margin-top:10px">${staffBox(0, "Retardo 4–3: Sol preparado, ligado y resuelto a Fa")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Preparación: 3ª", "gold")}${pill("Retardo: 4ª ligada", "red")}${pill("Resolución: 3ª", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["E3", "G4"], l: "Prep.", s: "3ª" },
+          { n: ["D3", "G4"], l: "Retardo", s: "4ª ligada" },
+          { n: ["D3", "F4"], l: "Resol.", s: "3ª" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.75, dur: 1.55, vel: 0.44 }]
+      },
+      {
+        id: "m6l5-03",
+        caption: "Retardo 7–6: Fa4 preparado como 6.ª menor sobre La3; ligado sobre Sol3 forma 7.ª menor; resuelve bajando a Mi4, 6.ª mayor.",
+        narrate: "El siguiente retardo preferido con el cantus firmus en el bajo es el siete seis. Fa suena como sexta menor sobre La; se prolonga ligado y forma séptima menor sobre Sol; después baja por grado conjunto hasta Mi, sexta mayor. Las dos consonancias de llegada y partida son imperfectas, como Astor prefiere.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La otra suspensión preferida</div>
+          <h2 class="cap-h2">Retardo 7–6 sobre el bajo</h2>
+          <div style="margin-top:10px">${staffBox(0, "Retardo 7–6: Fa preparado sobre La, ligado sobre Sol, resuelto a Mi")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Preparación: 6.ª menor", "gold")}${pill("Retardo: 7.ª menor", "red")}${pill("Resolución: 6.ª mayor", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["A3", "F4"], l: "Prep.", s: "6ª menor" },
+          { n: ["G3", "F4"], l: "Retardo", s: "7ª menor" },
+          { n: ["G3", "E4"], l: "Resol.", s: "6ª mayor" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.75, dur: 1.55, vel: 0.44 }]
+      },
+      {
+        id: "m6l5-04",
+        caption: "Con el CF en el bajo: 4–3, 7–6, 9–8 y 6–5. Con el CF arriba: 2–3, 5–6, 4–5 y 7–8. Las resoluciones en 3.ª o 6.ª son las preferidas.",
+        narrate: "Según dónde esté el cantus firmus, cambian los retardos usuales. Con el cantus firmus en el bajo se usan sobre todo cuatro tres, siete seis, nueve ocho y seis cinco. Con el cantus firmus en la voz superior, dos tres, cinco seis, cuatro cinco y siete ocho. Astor insiste: las resoluciones en tercera o sexta son las más estilísticas; las que llegan a octava o quinta no están prohibidas, pero son menos apreciadas.",
+        html: `<div class="cap-kicker">Tipos de retardo</div>
+          <h2 class="cap-h2">Según dónde esté el cantus firmus</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>CF en el bajo</h3><p><strong>4–3</strong> (el más usado), <strong>7–6</strong>, 9–8 y 6–5.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>CF en la voz superior</h3><p><strong>2–3</strong>, 5–6, 4–5 y 7–8. La voz que retarda queda debajo.</p></div>
+          </div>
+          <div class="cap-row center" style="margin-top:12px">${pill("Preferidas: resuelven en 3.ª o 6.ª", "green")}${pill("En 5.ª u 8.ª: posibles, menos apreciadas", "red")}</div>`
+      },
+      {
+        id: "m6l5-05",
+        caption: "El retardo siempre se prepara y resuelve bajando; las preparaciones cuentan para las 5.ª/8.ª consecutivas. Encadenar retardos 9–8 produce octavas paralelas.",
+        narrate: "Dos reglas de oro: el retardo debe estar preparado como consonancia en la segunda mitad del compás anterior y debe resolver descendiendo por grado conjunto. Además, las preparaciones cuentan para las sucesiones de quintas u octavas consecutivas, mientras que la disonancia en sí es válida. Por eso no conviene encadenar retardos nueve ocho: producirían octavas consecutivas. El cuatro tres es el más utilizado, y Victoria emplea con gran drama el retardo de tercera por cuarta aumentada.",
+        html: `<div class="cap-kicker">Reglas de oro</div>
+          <h2 class="cap-h2">Cómo se encadena un retardo</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Siempre preparado", "La nota ya sonó como consonancia en la segunda mitad del compás anterior.", "gold", 0)}
+            ${card("Siempre baja", "Resuelve descendiendo por grado conjunto; la disonancia va ligada.", "green", 1)}
+            ${card("Ojo con las paralelas", "Las preparaciones cuentan para 5.ª/8.ª consecutivas: evita encadenar 9–8.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px"><strong>4–3</strong>: el más usado desde el siglo XV y en cualquier momento del discurso con Palestrina.</p>`
+      },
+      {
+        id: "m6l5-06",
+        caption: "Retardo ≠ apoyatura: el retardo se prepara y se liga; la apoyatura aparece sin preparación. En este estilo, el retardo debe estar preparado.",
+        narrate: "No confundas el retardo con una apoyatura. En el retardo, la nota disonante ya sonaba como consonancia en el compás anterior y se prolonga ligada; si la disonancia aparece directamente en el tiempo fuerte sin preparación, es una apoyatura, propia de otros estilos. En el contrapunto modal, el retardo debe estar preparado.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Retardo no es apoyatura</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Retardo</h3><p>Consonancia preparada en parte débil → <strong>síncopa ligada</strong> en tiempo fuerte → resolución descendente.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Apoyatura</h3><p>Disonancia <strong>sin preparación</strong> en el tiempo fuerte: pertenece a otros estilos.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("3 momentos: prep. → disonancia → resolución", "gold")}${pill("Resuelve en 3.ª o 6.ª", "green")}</div>`,
+        cues: [{ at: 4.6, kind: "progress", chords: [["D3", "G4"], ["D3", "F4"]], each: 1.45, dur: 1.3, vel: 0.42 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M6L6 · El modelo 4:1: cambiata y anticipación                            */
+  /* ---------------------------------------------------------------------- */
+  C.m6l6 = {
+    id: "m6l6", kicker: "Módulo 08",
+    title: "El modelo 4:1: cambiata y anticipación",
+    subtitle: "Cuatro notas contra una: disonancia en parte más débil, figura de la cambiata y anticipaciones ornamentadas.",
+    scenes: [
+      {
+        id: "m6l6-01",
+        caption: "Modelo 4:1: cuatro negras contra una redonda; el más difícil y artificial. En él nacen la cambiata y la anticipación.",
+        narrate: "El modelo cuatro a uno, la antigua tercera especie, es para Astor el más difícil y el más irreal del contrapunto severo. Cuatro negras contra cada redonda del cantus firmus llevan las disonancias a partes más débiles. De él se extraen dos figuras esenciales: la cambiata y la anticipación.",
+        html: `<div class="cap-kicker">Contrapunto modal · Cápsula 06</div>
+          <h1 class="cap-h1">Modelo 4:1:<br><em>cambiata y anticipación</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cuatro notas contra una: la disonancia se vuelve gesto melódico.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("Cambiata", "Figura de cuatro notas: consonante, disonante, salto de 3.ª y grado contrario.", "gold", 2)}
+            ${card("Anticipación", "Simple o doble, siempre ornamentada con bordadura inferior en corcheas.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m6l6-02",
+        caption: "4:1: cuatro negras (o tres negras + dos corcheas) contra la redonda. Se admiten paso, bordadura inferior, cambiata breve y anticipación simple o doble.",
+        narrate: "En el cuatro a uno la voz contrapuntante presenta cuatro negras contra la redonda del cantus firmus, o tres negras y dos corcheas en la parte débil. Además de las consonancias se usan la nota de paso, la bordadura inferior, la nota cambiata breve y la anticipación simple y doble. La escapada no es utilizada por Victoria en este estilo.",
+        html: `<div class="cap-kicker">Reglas del 4:1</div>
+          <h2 class="cap-h2">Cuatro valores, más libertad vigilada</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Ritmo</h3><p><strong>Cuatro negras</strong> contra la redonda, o <strong>tres negras + dos corcheas</strong> en la parte débil (anticipación).</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Disonancias admitidas</h3><p>Nota de paso, bordadura inferior, <strong>cambiata breve</strong>, anticipación simple y doble.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("La escapada no se usa en este estilo", "red")}${pill("Disonancia en parte más débil", "gold")}</div>`
+      },
+      {
+        id: "m6l6-03",
+        caption: "Cambiata ascendente sobre Re: Fa (cons.) – Sol (disc., sube un grado) – Si (cons., salta 3ª) – La (cons., baja un grado).",
+        narrate: "Escucha la cambiata breve ascendente sobre un cantus firmus en Re. Fa es consonante; Sol es disonante y se alcanza subiendo un grado; Si es consonante y se alcanza saltando una tercera en la misma dirección; y La, también consonante, llega bajando un grado en dirección contraria.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La cambiata breve</div>
+          <h2 class="cap-h2">Consonante, disonante, salto, grado</h2>
+          <div style="margin-top:10px">${staffBox(0, "Cambiata ascendente sobre cantus firmus en Re")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Fa: cons.", "gold")}${pill("Sol: disc.", "red")}${pill("Si: salto de 3ª", "green")}${pill("La: grado contrario", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["D3", "F4"], l: "1ª", s: "consonante" },
+          { n: ["D3", "G4"], l: "2ª", s: "disonante (sube un grado)" },
+          { n: ["D3", "B4"], l: "3ª", s: "consonante (salto de 3ª)" },
+          { n: ["D3", "A4"], l: "4ª", s: "consonante (grado contrario)" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.0, dur: 0.85, vel: 0.44 }]
+      },
+      {
+        id: "m6l6-04",
+        caption: "Cambiata: 1.ª consonante · 2.ª disonante alcanzada por grado · 3.ª consonante por salto de 3.ª en la misma dirección · 4.ª consonante por grado en dirección contraria.",
+        narrate: "Fija el patrón de la cambiata: primera nota consonante; segunda disonante, alcanzada por grado conjunto desde la primera; tercera consonante, alcanzada por salto de tercera en la misma dirección; y cuarta consonante, alcanzada por grado conjunto en dirección contraria. El movimiento contrario después de la tercera nota es obligatorio.",
+        html: `<div class="cap-kicker">El patrón que hay que oír</div>
+          <h2 class="cap-h2">Cuatro notas, una silueta</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Consonante", "Punto de partida estable.", "gold", 0)}
+            ${card("2 · Disonante", "Sube o baja por <strong>grado conjunto</strong>.", "red", 1)}
+            ${card("3 · Salto de 3ª", "Consonante, en la <strong>misma dirección</strong>.", "green", 2)}
+            ${card("4 · Grado contrario", "Consonante; el gesto gira y sigue la línea.", "gold", 3)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:4;margin-top:10px">Es una figura ágil y expresiva que evita la rigidez de cuatro notas por grado conjunto.</p>`
+      },
+      {
+        id: "m6l6-05",
+        caption: "Anticipación simple: la parte débil se subdivide en dos corcheas (bordadura inferior + nota anticipada). La doble: dos anticipaciones, la 1.ª sin ornamentar y la 2.ª con bordadura.",
+        narrate: "La anticipación adelanta en la parte débil una nota consonante que pertenece al pulso siguiente, siempre ornamentada con bordadura inferior en corcheas. En la anticipación simple la parte débil son dos corcheas: bordadura inferior y nota anticipada. En la doble hay dos anticipaciones: la primera sin ornamentar y la segunda con bordadura. Solo es posible si la primera y la tercera negra del grupo son consonantes con el cantus firmus.",
+        html: `<div class="cap-kicker">La anticipación</div>
+          <h2 class="cap-h2">Adelantar la nota, con bordadura</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Simple</h3><p>La parte débil se divide en <strong>dos corcheas</strong>: bordadura inferior y nota anticipada.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Doble</h3><p>Dos anticipaciones: la primera <strong>sin ornamentar</strong>, la segunda <strong>con bordadura</strong>.</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("1.ª y 3.ª negra consonantes con el CF", "gold")}${pill("Mismo giro melódico siempre", "green")}${pill("Solo con bordadura inferior", "red")}</div>`
+      },
+      {
+        id: "m6l6-06",
+        caption: "En el 4:1 la disonancia es ornamento: paso, bordadura, cambiata y anticipación. Es el estilo más artificial; en el repertorio predominan blancas y valores mayores.",
+        narrate: "En el cuatro a uno la disonancia deja de ser solo un paso entre consonancias: se convierte en un gesto con forma propia, la cambiata, o en una manera de adelantar la nota siguiente, la anticipación. Es el más artificial de los estilos severos: en la música real predominan las blancas y los valores largos, sobre todo a más de dos voces.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">4:1 en tres ideas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Ritmo", "Cuatro negras, o tres negras + dos corcheas para la anticipación.", "gold", 0)}
+            ${card("Cambiata", "Consonante → disonante por grado → salto de 3ª → grado contrario.", "green", 1)}
+            ${card("Estilo artificial", "En Victoria predominan blancas y valores mayores; a más voces, más aún.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "seq", notes: ["F4", "G4", "B4", "A4"], step: 0.34, dur: 0.4, vel: 0.42 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M7L1 · Mezcla de disonancias y estilo polifónico                         */
+  /* ---------------------------------------------------------------------- */
+  C.m7l1 = {
+    id: "m7l1", kicker: "Módulo 10",
+    title: "Mezcla de disonancias y estilo polifónico",
+    subtitle: "Combinar modelos a tres voces y dar ritmo a la línea: de la quinta especie de Fux al estilo polifónico de Astor.",
+    scenes: [
+      {
+        id: "m7l1-01",
+        caption: "Los modelos 1:1, 2:1, 4:1 y retardos son laboratorios: la música real los mezcla. Mezcla de disonancias y estilo polifónico.",
+        narrate: "Los modelos uno a uno, dos a uno, cuatro a uno y los retardos son laboratorios: aíslan un fenómeno cada uno. La música real de Victoria los combina. Astor llama mezcla de disonancias a los ejercicios con dos voces contrapuntantes sobre un mismo cantus firmus, y estilo polifónico a la escritura en la que la línea respira con valores rítmicos variados.",
+        html: `<div class="cap-kicker">Del florido al motete · Cápsula 01</div>
+          <h1 class="cap-h1">Mezcla de disonancias<br><em>y estilo polifónico</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Los modelos aislados se encuentran en la música real: dos voces que dialogan sobre el cantus firmus.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            ${card("Mezcla de disonancias", "Dos voces contrapuntantes con técnicas distintas frente al <strong>mismo cantus firmus</strong>.", "gold", 2)}
+            ${card("Estilo polifónico", "La antigua quinta especie: la línea con <strong>ritmo variado</strong> que respira y se mueve.", "green", 3)}
+          </div>`
+      },
+      {
+        id: "m7l1-02",
+        caption: "Combinaciones recomendadas: melódicas 2:1 + melódicas 4:1 (alta) y retardos + melódicas 4:1 (muy alta). Cuida también la consonancia entre las voces superiores.",
+        narrate: "Se pueden combinar las familias de disonancias con el cantus firmus en el bajo. Las combinaciones más recomendadas son una voz en estilo dos a uno y otra en estilo cuatro a uno, o una voz con retardos y otra con disonancias melódicas de cuatro a uno. El ejercicio consiste en escribir esas dos voces cuidando que la consonancia entre ellas, no solo con el bajo, sea correcta.",
+        html: `<div class="cap-kicker">Mezcla de disonancias</div>
+          <h2 class="cap-h2">Dos voces, dos modelos, un CF</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>2:1 + 4:1 + CF</h3><p><strong>Alta (recomendada).</strong> Una voz en dos a uno y otra en cuatro a uno: ritmos complementarios.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Retardos + 4:1 + CF</h3><p><strong>Muy alta (recomendada).</strong> Una voz con suspensiones y otra con movimiento en negras.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">No basta la consonancia con el bajo: <strong>las dos voces superiores también</strong> deben sonar correctamente entre sí.</p>`
+      },
+      {
+        id: "m7l1-03",
+        caption: "Estilo polifónico: arco rítmico largo → corto → largo (clímax) → corto → largo. Más movimiento antes y después del clímax.",
+        narrate: "La quinta especie de Fux, que Astor prefiere llamar estilo polifónico, no es una regla de figuras sino la esencia rítmica de la línea. La música empieza con valores largos, añade valores cortos al acercarse al clímax, vuelve a valores largos en el clímax, y repite el juego al descender y al cerrar: largo, corto, largo, corto, largo.",
+        html: `<div class="cap-kicker">La línea con ritmo</div>
+          <h2 class="cap-h2">Largo → corto → largo → corto → largo</h2>
+          <div class="cap-row center" style="margin-top:14px">${pill("Largo", "gold")}${pill("→", "")}${pill("Corto", "green")}${pill("→", "")}${pill("Largo · clímax", "gold")}${pill("→", "")}${pill("Corto", "green")}${pill("→", "")}${pill("Largo", "gold")}</div>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Antes del clímax</h3><p>Redondas y blancas al inicio; grupos de <strong>negras</strong> al acercarse al clímax.</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Clímax y final</h3><p>Valor largo en el clímax; después cortos al bajar y largos para cerrar.</p></div>
+          </div>`,
+        cues: [{ at: 5.0, kind: "seq", notes: ["D4", "F4", "E4", "D4", "G4", "A4", "G4", "D4"], step: 0.3, dur: 0.36, vel: 0.42 }]
+      },
+      {
+        id: "m7l1-04",
+        caption: "Reglas: no repetir grupos rítmicos; ligaduras solo de un valor a su mitad; grupos de 2 a 8 negras; bordadura superior permitida; se practica a tres y cuatro voces.",
+        narrate: "Astor da varios principios. Los grupos rítmicos no deben repetirse sucesivamente. Las ligaduras unen un valor con su mitad. Las negras van en grupos de dos a ocho, preferentemente de negra débil a negra débil y seguidos de síncopa; las corcheas sustituyen la negra débil por grado conjunto. La bordadura superior sí se admite en este estilo. Y se trabaja a tres y cuatro voces.",
+        html: `<div class="cap-kicker">Reglas del estilo polifónico</div>
+          <h2 class="cap-h2">Lo que hace respirar la línea</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Grupos y ligaduras</h3><p>No repetir grupos rítmicos; ligaduras solo de un valor a su mitad; negras: <strong>de 2 a 8</strong>, de débil a débil y seguidas de síncopa.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Corcheas y bordadura</h3><p>Las corcheas sustituyen la negra débil por grado conjunto. La <strong>bordadura superior</strong> se permite aquí.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>El predominio</h3><p>Manda la unidad de tiempo (redonda o blanca); las negras escasean <strong>a más voces</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Evita</h3><p>La negra con puntillo seguida de corchea es rarísima: Victoria no la usa.</p></div>
+          </div>`
+      },
+      {
+        id: "m7l1-05",
+        caption: "Contorno polifónico en Re dórico: inicio con valores largos, movimiento en negras cerca del clímax La, valores largos en el clímax y cierre Do♯–Re.",
+        narrate: "Escucha el contorno de una línea polifónica en Re dórico. El mismo arco de siempre, ahora imaginado con ritmo: las primeras notas serían redondas y blancas; al acercarse al clímax La aparecerían grupos de negras; el clímax volvería a un valor largo, y el descenso hacia Do sostenido y Re combinaría negras y blancas hasta cerrar con valores largos.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Contorno polifónico en Re dórico</h2>
+          <div style="margin-top:10px">${staffBox(0, "Contorno polifónico en Re dórico (1.ª parte)")}${staffBox(1, "Contorno polifónico en Re dórico (2.ª parte)")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Inicio: valor largo", "gold")}${pill("Clímax: La", "green")}${pill("Final: Do♯ → Re", "red")}</div>
+        </div>`,
+        staff: [
+          { clef: "treble", key: 0, events: [
+            { n: ["D4"], l: "inicio", s: "largo" }, { n: ["F4"] }, { n: ["E4"] }, { n: ["D4"] }, { n: ["G4"] }
+          ] },
+          { clef: "treble", key: 0, events: [
+            { n: ["A4"], l: "clímax", s: "movimiento" }, { n: ["G4"] }, { n: ["F4"] },
+            { n: ["C#4"], l: "sensible" }, { n: ["D4"], l: "final", s: "largos" }
+          ] }
+        ],
+        cues: [
+          { at: 1.8, kind: "staff", slot: 0, each: 0.38, dur: 0.42, vel: 0.44 },
+          { at: 4.9, kind: "staff", slot: 1, each: 0.38, dur: 0.42, vel: 0.44 }
+        ]
+      },
+      {
+        id: "m7l1-06",
+        caption: "El ritmo como forma: la misma economía del arco melódico aplicada al tiempo. Largo, corto, largo, corto, largo.",
+        narrate: "Fíjate en la simetría que describe Astor: largo, corto, largo en el clímax, corto, largo. Es la misma economía del arco melódico aplicada al ritmo. Una línea así respira y hace que el oyente perciba el clímax sin necesidad de que suene más fuerte. Se practica a tres y cuatro voces, con una voz florida sobre las demás o con texturas mixtas.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">El ritmo como forma</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Mezcla", "Dos modelos distintos sobre el mismo CF: 2:1 + 4:1 o retardos + 4:1.", "gold", 0)}
+            ${card("Estilo polifónico", "Largo → corto → largo (clímax) → corto → largo.", "green", 1)}
+            ${card("A tres y cuatro voces", "Una voz florida y las demás en redondas, o texturas mixtas.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["D3", "A3", "D4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M7L2 · Contrapunto libre: cadencias y tránsitos modales                  */
+  /* ---------------------------------------------------------------------- */
+  C.m7l2 = {
+    id: "m7l2", kicker: "Módulo 10",
+    title: "Contrapunto libre: cadencias y tránsitos modales",
+    subtitle: "Sin cantus firmus: cadencias como signos de puntuación, tránsitos entre modos dentro de los macromodos y recursos especiales.",
+    scenes: [
+      {
+        id: "m7l2-01",
+        caption: "Contrapunto libre: sin cantus firmus, la forma se construye con cadencias y tránsitos modales. Se relajan algunas reglas del estilo severo.",
+        narrate: "El contrapunto libre es el momento de demostrar el dominio de lo aprendido sin la red del cantus firmus. La música gana libertad y responsabilidad: ya no hay una voz que fije la consonancia, así que hay que crear la forma, las cadencias y las transiciones. Se relajan algunas reglas, como las quintas y octavas separadas por una sola consonancia, y se abren recursos expresivos nuevos.",
+        html: `<div class="cap-kicker">Del florido al motete · Cápsula 02</div>
+          <h1 class="cap-h1">Contrapunto libre:<br><em>cadencias y tránsitos</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Sin cantus firmus, la música se organiza por sí misma: frases que se abren y se cierran.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Sin red", "No hay cantus firmus que fije la consonancia.", "gold", 2)}
+            ${card("Forma", "Cadencias que puntúan frases y secciones.", "green", 3)}
+            ${card("Libertad", "Se relajan algunas reglas; se ganan recursos expresivos.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m7l2-02",
+        caption: "Dos macromodos: sin alteraciones (cadencias en Do, Fa, Re, Sol y La) y con un bemol (Fa, Si♭, Sol, Do y Re). Una cadencia no implica modulación.",
+        narrate: "Astor retoma la idea de De la Motte: la modalidad polifónica del siglo dieciséis se mueve en dos grandes ámbitos, los macromodos. El primero, sin alteraciones, permite cadenciar en Do, Fa, Re, Sol y La. El segundo, con un bemol, en Fa, Si bemol, Sol, Do y Re. Son las mismas finalis transportadas a la cuarta. Lo esencial: una cadencia no implica modulación.",
+        html: `<div class="cap-kicker">Dos macromodos</div>
+          <h2 class="cap-h2">Un solo material, varias finalis</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Sin alteraciones</h3><p>Cadencias en <strong>Do, Fa, Re, Sol y La</strong>.<br>Jónico, dórico, frigio, mixolidio y eólico.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Con un bemol (Si♭)</h3><p>Cadencias en <strong>Fa, Si♭, Sol, Do y Re</strong>.<br>Los mismos modos transportados a la 4.ª.</p></div>
+          </div>
+          <div class="cap-row center" style="margin-top:12px">${pill("Cadencia en Re → Sol → La", "gold")}${pill("mismo material modal", "green")}${pill("sin modulación", "red")}</div>`
+      },
+      {
+        id: "m7l2-03",
+        caption: "Cadencias como signos de puntuación: finales (punto y final), mediales (punto y seguido, voces concluyen a la vez) y desfasadas o suspensivas.",
+        narrate: "Astor compara las cadencias con los signos de puntuación. Las finales cierran la obra, a menudo con una cadencia plagal. Las mediales separan frases, y en ellas todas o casi todas las voces concluyen a la vez. Las desfasadas o suspensivas son más ricas: una voz comienza la sección siguiente mientras otra todavía está cerrando, y el texto parece continuar.",
+        html: `<div class="cap-kicker">Cadencias como puntuación</div>
+          <h2 class="cap-h2">Coma, punto y seguido, punto final</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Finales · punto final", "Cierran la obra. Frecuente la <strong>cadencia plagal</strong>.", "gold", 0)}
+            ${card("Mediales · punto y seguido", "Separan frases; las voces concluyen <strong>simultáneamente</strong>.", "green", 1)}
+            ${card("Desfasadas · suspensivas", "Una voz abre la sección siguiente mientras otra aún cierra.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La cláusula típica es un movimiento convergente: una voz desciende por grado conjunto hacia la finalis; otra asciende por semitono.</p>`
+      },
+      {
+        id: "m7l2-04",
+        caption: "Cláusula en Re dórico: Do♯4 ↑ Re4 (sensible ficta) y Mi5 ↓ Re5 convergen en la octava sobre la finalis. Puede aparecer en cualquier voz y centro.",
+        narrate: "Escucha la cláusula cadencial en Re dórico. El Do sostenido, sensible ficta, sube por semitono a Re; el Mi superior baja por grado conjunto a Re. Las dos voces convergen en una octava sobre la finalis. Este gesto es el ADN de la cadencia modal: puede aparecer en cualquier voz y en cualquier centro, con su sensible correspondiente.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">La cláusula modal</div>
+          <h2 class="cap-h2">Dos voces convergen en la finalis</h2>
+          <div style="margin-top:10px">${staffBox(0, "Cláusula en Re dórico: Do♯–Mi → Re–Re")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Do♯ ↑ Re (sensible)", "gold")}${pill("Mi ↓ Re (grado conjunto)", "green")}${pill("Octava sobre Re", "red")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["C#4", "E5"], l: "Preparación", s: "sensible ficta y voz superior" },
+          { n: ["D4", "D5"], l: "Cláusula", s: "octava sobre la finalis Re" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.7, dur: 1.5, vel: 0.44 }]
+      },
+      {
+        id: "m7l2-05",
+        caption: "Recursos especiales del contrapunto libre: quintas y octavas más libres, cromatismo ocasional, cambios de registro, pedales y cadencias eludidas.",
+        narrate: "El contrapunto libre permite recursos que no cabían en el marco del cantus firmus: quintas y octavas separadas por una sola consonancia o menos; cromatismo ocasional y expresivo, siempre con prudencia; cambios de registro y de tesitura para contrastar secciones; pedales y notas mantenidas; y movimientos cadenciales que no siguen el esquema estándar o que se eluden.",
+        html: `<div class="cap-kicker">Recursos especiales</div>
+          <h2 class="cap-h2">Lo que el cantus firmus no dejaba hacer</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("5.ª y 8.ª libres", "Separadas por una sola consonancia o menos, sobre todo con paso rápido o textura imitativa.", "gold", 0)}
+            ${card("Cromatismo ocasional", "Uso expresivo de las alteraciones, siempre con prudencia.", "green", 1)}
+            ${card("Cambios de registro", "Tesituras distintas para crear contraste entre secciones.", "red", 2)}
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("Pedales y notas mantenidas", "gold")}${pill("Cadencias eludidas o prolongadas", "green")}</div>`
+      },
+      {
+        id: "m7l2-06",
+        caption: "Antes de escribir, divide el texto en secciones y decide dónde cadencia cada una. El ejercicio: dos o tres voces, dos cadencias y un tránsito modal.",
+        narrate: "Antes de escribir notas, divide el texto o el espacio musical en secciones y decide en qué grado va a cadencia cada una. Si usas un texto latino, su puntuación te guía: las comas piden cadencias mediales suaves; el punto final, una cadencia conclusiva en la finalis. El ejercicio pide componer dos o tres voces breves con al menos dos cadencias y un tránsito a otro centro modal dentro del mismo macromodo.",
+        html: `<div class="cap-kicker">Pensar en secciones</div>
+          <h2 class="cap-h2">La forma empieza antes de las notas</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Lee la puntuación</h3><p><strong>Comas</strong> → cadencias mediales suaves. <strong>Punto final</strong> → cadencia conclusiva en la finalis.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>El ejercicio</h3><p>Dos o tres voces breves, <strong>dos cadencias</strong> (medial y final) y un tránsito a otro centro modal del mismo macromodo.</p></div>
+          </div>
+          <div class="cap-row center" style="margin-top:12px">${pill("Finalis: Do, Re, Mi, Sol o La", "gold")}${pill("Cadencia ≠ modulación", "red")}</div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["D4", "D5"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M7L3 · Contrapunto imitado, canon y composición de motete                */
+  /* ---------------------------------------------------------------------- */
+  C.m7l3 = {
+    id: "m7l3", kicker: "Módulo 10",
+    title: "Contrapunto imitado, canon y composición de motete",
+    subtitle: "Una idea que viaja de voz en voz: imitación, canon, puntos imitativos y plan formal de un motete al estilo de Victoria.",
+    scenes: [
+      {
+        id: "m7l3-01",
+        caption: "Imitación: una voz propone el sujeto (duce) y las demás lo retoman (comes). El canon es imitación estricta y continuada; el motete, su forma vocal.",
+        narrate: "La imitación es el gran motor de la polifonía renacentista: una voz enuncia una idea y las demás la recogen, como en un diálogo. Cuando la imitación se vuelve estricta y continuada nace el canon. Y cuando se aplica a un texto religioso en latín, con varios puntos imitativos y cadencias que siguen la puntuación, nace el motete.",
+        html: `<div class="cap-kicker">Del florido al motete · Cápsula 03</div>
+          <h1 class="cap-h1">Imitación, canon<br><em>y motete</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Una idea viaja de voz en voz: el sujeto propone y la respuesta recoge.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Imitación", "Una voz presenta el <strong>sujeto</strong>; las demás lo retoman.", "gold", 2)}
+            ${card("Canon", "Imitación estricta y continuada con un desfase fijo.", "green", 3)}
+            ${card("Motete", "Texto latino, puntos imitativos y cadencias según la puntuación.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m7l3-02",
+        caption: "Sujeto e imitación a la quinta: Re–Fa–Sol–La → La–Do–Re–Mi. El contorno (3ª menor y dos grados conjuntos) se reproduce exactamente desde La.",
+        narrate: "Escucha un sujeto en Re dórico: Re, Fa, Sol, La. Su contorno es una tercera menor ascendente y dos grados conjuntos. La imitación a la quinta superior comienza en La y reproduce exactamente el mismo contorno: La, Do, Re, Mi. En una pieza real, la respuesta entraría antes de que el sujeto termine, superponiéndose a él.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Sujeto y respuesta</div>
+          <h2 class="cap-h2">Imitación a la quinta</h2>
+          <div style="margin-top:10px">${staffBox(0, "Sujeto en Re dórico")}${staffBox(1, "Imitación a la 5.ª superior")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Sujeto: Re–Fa–Sol–La", "gold")}${pill("Respuesta: La–Do–Re–Mi", "green")}${pill("A la 5.ª superior", "red")}</div>
+        </div>`,
+        staff: [
+          { clef: "treble", key: 0, events: [
+            { n: ["D4"], l: "Sujeto", s: "Re" }, { n: ["F4"] }, { n: ["G4"] }, { n: ["A4"] }
+          ] },
+          { clef: "treble", key: 0, events: [
+            { n: ["A4"], l: "Imitación", s: "La" }, { n: ["C5"] }, { n: ["D5"] }, { n: ["E5"] }
+          ] }
+        ],
+        cues: [
+          { at: 1.8, kind: "staff", slot: 0, each: 0.95, dur: 0.85, vel: 0.44 },
+          { at: 7.0, kind: "staff", slot: 1, each: 0.95, dur: 0.85, vel: 0.44 }
+        ]
+      },
+      {
+        id: "m7l3-03",
+        caption: "Tipos de imitación: por intervalo (unísono, octava, quinta), por tiempo (después o en estrecho), por fidelidad (estricta o libre) y por dirección (normal, invertida, retrógrada).",
+        narrate: "La imitación se clasifica por el intervalo: al unísono, a la octava, a la quinta; por el tiempo: la respuesta entra después de que el sujeto termina o antes, en estrecho; por la fidelidad: estricta o libre, con ajustes de música ficta; y por la dirección: normal, invertida, retrógrada o con aumento y disminución rítmica.",
+        html: `<div class="cap-kicker">Cómo se clasifica</div>
+          <h2 class="cap-h2">Cuatro preguntas sobre la respuesta</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Por el intervalo</h3><p>Al unísono, a la octava, a la quinta o cuarta. Las más habituales: unísono, octava y quinta.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Por el tiempo</h3><p>Después de que el sujeto termina, o <strong>antes</strong>: imitación en estrecho.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Por la fidelidad</h3><p><strong>Estricta</strong> (mismos intervalos, con ajustes de ficta) o <strong>libre</strong> (mismo contorno, otros intervalos).</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Por la dirección</h3><p>Normal, <strong>invertida</strong>, retrógrada, aumentada o disminuida.</p></div>
+          </div>`
+      },
+      {
+        id: "m7l3-04",
+        caption: "Canon: una voz persigue a otra con un desfase fijo, de forma continuada. Infinito o finito; exige contrapunto invertible (una 5.ª se vuelve 4.ª).",
+        narrate: "El canon es la forma más estricta de imitación: una voz persigue a otra reproduciendo la misma melodía con un desfase temporal fijo, y de manera continuada. Si puede repetirse indefinidamente es infinito o cíclico; si tiene final, finito. Exige contrapunto invertible, porque cuando la voz que imita pasa a ser superior o inferior, una quinta se convierte en cuarta y una tercera en sexta.",
+        html: `<div class="cap-kicker">El canon</div>
+          <h2 class="cap-h2">Perseguirse sin fin</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Regla del canon</h3><p>Misma melodía con un <strong>desfase fijo</strong> y de forma continuada. <strong>Infinito</strong> (cíclico) o <strong>finito</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Contrapunto invertible</h3><p>Al intercambiar las voces, una <strong>5.ª se vuelve 4.ª</strong> y una 3.ª, 6.ª. Hay que elegir consonancias seguras.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">Cánones célebres en misas y motetes renacentistas; en el Barroco, los de la <strong>Ofrenda Musical</strong> de Bach.</p>`
+      },
+      {
+        id: "m7l3-05",
+        caption: "El motete: texto latino religioso en miembros, cada uno con su punto imitativo; contrapunto libre y cadencias entre puntos; textura flexible; la música expresa el texto.",
+        narrate: "El motete es una composición vocal polifónica sobre un texto latino, casi siempre religioso. El texto se divide en miembros y cada uno suele tener su propio punto imitativo: un sujeto breve que las voces presentan por turno. Entre puntos, las voces continúan con contrapunto libre y cadencias que marcan la puntuación. La textura es flexible, con dúos, tercetos o todas las voces, y la música expresa el sentido del texto. Victoria es uno de sus grandes maestros.",
+        html: `<div class="cap-kicker">El motete del siglo XVI</div>
+          <h2 class="cap-h2">La forma nace del texto</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Miembros y puntos</h3><p>Cada frase del texto tiene su <strong>punto imitativo</strong>: sujeto breve presentado por turno, a menudo por pares.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Contrapunto y cadencias</h3><p>Entre puntos, contrapunto libre; cadencias mediales (a menudo desfasadas) y final en la finalis.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Textura flexible</h3><p>Dúos, tercetos, todas las voces: el contraste de texturas da forma al conjunto.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Música que significa</h3><p>Ascensos, descensos, cromatismos y cadencias enfáticas <strong>sirven a las palabras</strong>.</p></div>
+          </div>`
+      },
+      {
+        id: "m7l3-06",
+        caption: "Plan de un motete: modo y texto → voces y tesitura → sujeto breve por miembro → entradas imitativas → cadencias y contrapunto → expresividad y cierre.",
+        narrate: "Para componer un motete a dos o tres voces, Astor propone un plan: elige el modo y el texto y divídelo en miembros; decide la plantilla de voces; inventa un sujeto breve de dos a cuatro compases para cada miembro; planifica quién presenta el sujeto, quién responde y a qué intervalo; marca las cadencias; escribe el contrapunto y revisa la expresividad, los acentos del texto, el clímax y el final. Después, canta el resultado.",
+        html: `<div class="cap-kicker">Plan de composición</div>
+          <h2 class="cap-h2">Seis pasos para un motete</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · Modo y texto", "Finalis, macromodo y miembros según la puntuación.", "gold", 0)}
+            ${card("2 · Voces", "Plantilla de dos o tres voces y su tesitura.", "gold", 1)}
+            ${card("3 · Sujeto breve", "De 2 a 4 compases por miembro, con carácter y reglas melódicas.", "green", 2)}
+            ${card("4 · Entradas", "Quién presenta, quién responde, a qué intervalo y distancia.", "green", 3)}
+            ${card("5 · Cadencias y contrapunto", "Medial o desfasada; final en la finalis. Cuida consonancias y disonancias.", "red", 4)}
+            ${card("6 · Expresividad y cierre", "Acentos, clímax, variedad de texturas, final claro. Cántalo.", "red", 5)}
+          </div>`,
+        cues: [{ at: 4.6, kind: "seq", notes: ["D4", "F4", "G4", "A4"], step: 0.4, dur: 0.46, vel: 0.42 }]
       }
     ]
   };
