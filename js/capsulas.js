@@ -56,7 +56,7 @@
 
   function mount(host, cap) {
     const total = cap.duration;
-    host.innerHTML = `<section class="capsule" data-capsule="${esc(cap.id)}" aria-label="Cápsula animada: ${esc(cap.title)}">
+    host.innerHTML = `<section class="capsule ${cap.destacada ? "capsule-featured" : ""}" data-capsule="${esc(cap.id)}" aria-label="Cápsula animada: ${esc(cap.title)}">
       <div class="capsule-head">
         <div class="capsule-title">
           <div class="capsule-eyebrow">Cápsula animada · ${esc(cap.kicker || "Módulo 00")}</div>
@@ -66,6 +66,7 @@
         <div class="capsule-meta">
           <span class="chip">${cap.scenes.length} escenas</span>
           <span class="chip">≈ ${fmtTime(total)}</span>
+          ${cap.destacada ? `<span class="chip gold">Animación especial</span>` : ""}
           <span class="chip">Voz + música</span>
         </div>
       </div>
@@ -110,6 +111,7 @@
     let raf = null;
     let lastTick = 0;
     let cueTimers = [];
+    let stepTimers = [];
     let scrubActive = false;
     let resumeAfterScrub = false;
     let destroyed = false;
@@ -130,6 +132,28 @@
     function clearCueTimers() {
       cueTimers.forEach(id => clearTimeout(id));
       cueTimers = [];
+    }
+
+    function clearStepTimers() {
+      stepTimers.forEach(id => clearTimeout(id));
+      stepTimers = [];
+    }
+
+    function applySteps(scene, offset, schedule) {
+      clearStepTimers();
+      const sceneEl = stage.querySelector(".capsule-scene");
+      if (!sceneEl) return;
+      const steps = (scene.steps || []).slice().sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0));
+      steps.forEach(st => {
+        const at = Number(st.at) || 0;
+        const run = () => {
+          if (!sceneEl) return;
+          if (st.add) String(st.add).split(/\s+/).filter(Boolean).forEach(c => sceneEl.classList.add(c));
+          if (st.remove) String(st.remove).split(/\s+/).filter(Boolean).forEach(c => sceneEl.classList.remove(c));
+        };
+        if (at <= offset + 0.03) run();
+        else if (schedule) stepTimers.push(setTimeout(() => { if (playing && !destroyed) run(); }, (at - offset) * 1000));
+      });
     }
 
     function stopNarration() {
@@ -234,6 +258,7 @@
       const scene = cap.scenes[index];
       stage.innerHTML = `<div class="capsule-scene" data-cap-scene="${index}">${scene.html || ""}</div>`;
       fillStaff(scene);
+      applySteps(scene, offset, !!opts.startCues);
       captionEl.textContent = scene.caption || stripTags(scene.html || "");
       countEl.textContent = pad2(index + 1) + " / " + pad2(cap.scenes.length);
       if (opts.startAudio) startNarration(scene, offset);
@@ -287,6 +312,7 @@
       currentTime = total;
       if (raf) cancelAnimationFrame(raf); raf = null;
       stopAudioAll();
+      clearStepTimers();
       updateTransport();
       updatePlayButton();
     }
@@ -304,6 +330,7 @@
       } else {
         startNarration(cap.scenes[loc.index], loc.offset);
         startCues(cap.scenes[loc.index], loc.index, loc.offset);
+        applySteps(cap.scenes[loc.index], loc.offset, true);
       }
       lastTick = performance.now();
       updatePlayButton();
@@ -315,6 +342,7 @@
       playing = false;
       if (raf) cancelAnimationFrame(raf); raf = null;
       clearCueTimers();
+      clearStepTimers();
       stopNarration();
       if (Sound && Sound.stop) { try { Sound.stop(); } catch (e) {} }
       updateTransport();
@@ -341,6 +369,7 @@
     function restart(autoplay) {
       if (playing) pause();
       clearCueTimers();
+      clearStepTimers();
       stopNarration();
       if (Sound && Sound.stop) { try { Sound.stop(); } catch (e) {} }
       if (raf) cancelAnimationFrame(raf); raf = null;
@@ -425,6 +454,7 @@
         playing = false;
         if (raf) cancelAnimationFrame(raf); raf = null;
         clearCueTimers();
+        clearStepTimers();
         stopNarration();
         if (Sound && Sound.stop) { try { Sound.stop(); } catch (e) {} }
         if (fsHandler) document.removeEventListener("fullscreenchange", fsHandler);

@@ -1,8 +1,10 @@
 /* ==========================================================================
    Ruta Armónica · Cápsulas animadas nativas
-   Módulos 00–02 · Fundamentos, Armonía diatónica y Frase, cadencia y melodía
+   Módulos 00–04 · Fundamentos, Armonía diatónica, Frase y melodía, Expansión del modo y Tonalidad ensanchada
    Cada escena tiene: id (para el audio de narración), caption, narrate,
-   html, staff opcional y cues de audio opcionales.
+   html, staff opcional, cues de audio opcionales y steps opcionales
+   (clases CSS que el motor añade a la escena en un segundo indicado).
+   Una cápsula puede llevar destacada: true para señalar una animación especial.
    El motor (js/capsulas.js) añade duración y narración desde capsulas_audio.js.
    ========================================================================== */
 (function () {
@@ -1954,6 +1956,1120 @@
             ${card("Cadencia evitada", "Aplaza el final. «Otra vez».", "red", 3)}
           </div>`,
         cues: [{ at: 4.8, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M3L1 · Escalas variantes: mayor armónica, menor dórica y eólica         */
+  /* ---------------------------------------------------------------------- */
+  C.m3l1 = {
+    id: "m3l1", kicker: "Módulo 03",
+    title: "Escalas variantes: mayor armónica, menor dórica y eólica",
+    subtitle: "Tres escalas, tres colores; tríadas homónimas y cadencias modales.",
+    scenes: [
+      {
+        id: "m3l1-01",
+        caption: "Tres escalas variantes: mayor armónica (VI♭), menor dórica (VI♯–VII♯) y eólica (natural).",
+        narrate: "Cambiar un solo grado de la escala transforma el color de la tonalidad y hace aparecer nuevos acordes. Lárez estudia tres escalas variantes: la mayor armónica, con el sexto grado rebajado; la menor dórica, con sexto y séptimo elevados; y la menor eólica, natural y sin sensible.",
+        html: `<div class="cap-kicker">Expansión del modo · Cápsula 01</div>
+          <h1 class="cap-h1">Escalas variantes:<br><em>tres colores</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cambiar un grado cambia el color de la tonalidad y hace aparecer nuevas tríadas.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Mayor armónica", "<strong>VI♭.</strong> La subdominante se vuelve menor: s.", "gold", 2)}
+            ${card("Menor dórica", "<strong>VI♯ y VII♯.</strong> Escala menor melódica: S y D mayores.", "green", 3)}
+            ${card("Menor eólica", "La menor natural, <strong>sin sensible</strong>: d menor.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m3l1-02",
+        caption: "Do mayor armónica: Do–Re–Mi–Fa–Sol–La♭–Si–Do. Aparece s (Fa–La♭–Do) y la 2.ª aumentada La♭–Si.",
+        narrate: "En la mayor armónica, el sexto grado baja: Do, Re, Mi, Fa, Sol, La bemol, Si, Do. La subdominante se vuelve menor: Fa, La bemol, Do. Y entre La bemol y Si aparece una segunda aumentada que hay que tratar con cuidado.",
+        html: `<div class="cap-kicker">Escala mayor armónica</div>
+          <h2 class="cap-h2">Do mayor con el VI rebajado</h2>
+          <div style="margin-top:12px">
+            ${scale([{ deg: "I", note: "Do", sub: "T" }, { deg: "II", note: "Re", sub: "SII" }, { deg: "III", note: "Mi", sub: "DIII" }, { deg: "IV", note: "Fa", sub: "s" }, { deg: "V", note: "Sol", sub: "D" }, { deg: "VI", note: "La♭", sub: "VI♭", cls: "warn" }, { deg: "VII", note: "Si", sub: "sensible" }, { deg: "I", note: "Do", sub: "T" }])}
+          </div>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:8"><h3>Subdominante menor</h3><p><strong>Fa–La♭–Do</strong> (s): la tercera baja de La a La♭ y el color se vuelve más grave.</p></div>
+            <div class="cap-card red cap-anim" style="--i:9"><h3>2.ª aumentada</h3><p>Entre <strong>La♭ y Si</strong> hay tres semitonos: una distancia a tratar con cuidado.</p></div>
+          </div>`,
+        cues: [{ at: 8.4, kind: "seq", notes: ["C4", "D4", "E4", "F4", "G4", "Ab4", "B4", "C5"], step: 0.28, dur: 0.42, vel: 0.42 }]
+      },
+      {
+        id: "m3l1-03",
+        caption: "Tríadas homónimas: S→s (La→La♭) y D→d (Si→Si♭), cambiando la 3.ª en la misma voz.",
+        narrate: "Llamamos tríadas homónimas a las que se construyen sobre el mismo grado pero en modos distintos. Fa mayor y Fa menor comparten bajo y quinta: la tercera baja de La a La bemol en la misma voz. Sol mayor y Sol menor: el Si baja a Si bemol. Si el semitono cambiara de voz, sería una falsa relación cromática.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Acordes homónimos</div>
+          <h2 class="cap-h2">Mismo grado, distinto modo</h2>
+          <div style="margin-top:10px">${staffBox(0, "Tríadas homónimas en Do: S→s y D→d")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("S → s: La → La♭", "gold")}${pill("D → d: Si → Si♭", "red")}${pill("Siempre en la misma voz", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["F3", "A3", "C4"], l: "S", s: "Fa–La–Do" },
+          { n: ["F3", "Ab3", "C4"], l: "s", s: "La→La♭" },
+          { n: ["G3", "B3", "D4"], l: "D", s: "Sol–Si–Re" },
+          { n: ["G3", "Bb3", "D4"], l: "d", s: "Si→Si♭" }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.43 }]
+      },
+      {
+        id: "m3l1-04",
+        caption: "Dórica de Lárez: VI♯–VII♯ → S y D mayores (S–t). Eólica: natural, d menor, sin función dominante.",
+        narrate: "En la menor dórica de Lárez, sexto y séptimo grados suben: aparecen subdominante y dominante mayores y permite la cadencia dórica, subdominante mayor a tónica menor. La eólica es la natural, sin sensible: su dominante es menor y el séptimo grado natural no cumple función dominante. No confundas esta dórica con el modo dórico medieval.",
+        html: `<div class="cap-kicker">Menor dórica y eólica</div>
+          <h2 class="cap-h2">La escala menor tiene variantes</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Dórica (Lárez) · menor melódica</h3><p><strong>VI♯ y VII♯.</strong> Da S y D mayores; permite la cadencia dórica <strong>S–t</strong>.<br><em>Ojo: no es el modo dórico medieval.</em></p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Eólica · menor natural</h3><p><strong>Sin sensible.</strong> Su dominante es menor (d) y el VII natural no tiene función dominante. Cadencia eólica <strong>d–t</strong>.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">El II grado es el protagonista: <strong>Fa–La♭–Do</strong> en la armónica, <strong>Fa–La–Do</strong> en la eólica, <strong>Fa♯–La–Do</strong> en la dórica.</p>`
+      },
+      {
+        id: "m3l1-05",
+        caption: "Cadencias modales: frigia s–D · dórica S–t · eólica d–t.",
+        narrate: "De estas escalas nacen tres cadencias modales: la frigia, subdominante menor a dominante mayor, como Re menor a Mi mayor en La menor; la dórica, subdominante mayor a tónica menor; y la eólica, dominante menor a tónica menor.",
+        html: `<div class="cap-kicker">Cadencias modales</div>
+          <h2 class="cap-h2">Tres giros característicos</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Frigia · s–D</h3><p>Subdominante menor → dominante mayor.<br><strong>La menor: Re m → Mi M.</strong></p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Dórica · S–t</h3><p>Subdominante mayor → tónica menor, gracias a la sexta y séptima elevadas.</p></div>
+            <div class="cap-card red cap-anim" style="--i:2"><h3>Eólica · d–t</h3><p>Dominante menor → tónica menor; el VII natural tiende a bajar al VI.</p></div>
+          </div>`,
+        cues: [{ at: 5.6, kind: "progress", chords: [["D3", "F3", "A3"], ["E3", "G#3", "B3"]], each: 1.3, dur: 1.15, vel: 0.42 }]
+      },
+      {
+        id: "m3l1-06",
+        caption: "Escalas variantes: más color, mismo centro. El cromatismo cambia en la misma voz.",
+        narrate: "La regla de oro: cuando cambias un grado, hazlo en la misma voz para evitar falsas relaciones cromáticas. Las escalas variantes amplían el color de la tonalidad sin abandonar su centro.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Más color, mismo centro</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Mayor armónica", "s: subdominante menor y 2.ª aumentada La♭–Si.", "gold", 0)}
+            ${card("Menor dórica", "S y D mayores; cadencia S–t.", "green", 1)}
+            ${card("Enlace", "Cambia la nota alterada en la misma voz.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Evita la <strong>falsa relación cromática</strong>: un semitono entre dos voces distintas suena como un salto brusco de color.</p>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["F3", "Ab3", "C4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M3L2 · La séptima de dominante: estructura y resolución natural         */
+  /* ---------------------------------------------------------------------- */
+  C.m3l2 = {
+    id: "m3l2", kicker: "Módulo 03",
+    title: "La séptima de dominante: estructura y resolución natural",
+    subtitle: "D7 = tríada mayor + 7.ª menor; tritono sensible–séptima y resolución natural.",
+    scenes: [
+      {
+        id: "m3l2-01",
+        caption: "D7 = tríada mayor + 7.ª menor (Mm) sobre el V grado. Sol–Si–Re–Fa en Do mayor y en Do menor.",
+        narrate: "La séptima de dominante se forma superponiendo una séptima menor a la tríada mayor del quinto grado. Su estructura es siempre la misma, mayor con séptima menor, en modo mayor y en modo menor: sobre Sol, Sol, Si, Re, Fa.",
+        html: `<div class="cap-kicker">Expansión del modo · Cápsula 02</div>
+          <h1 class="cap-h1">La séptima<br><em>de dominante</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Tríada mayor + séptima menor: la misma estructura en modo mayor y menor.</p>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("Sol", "gold")}${pill("Si", "gold")}${pill("Re", "green")}${pill("Fa", "red")}
+          </div>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Tríada dominante</h3><p>Sol–Si–Re. Mayor: Sol a Si, dos tonos.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Séptima menor</h3><p>Sol–Fa. Diez semitonos: la nota que pide bajar.</p></div>
+          </div>`,
+        cues: [{ at: 5.4, kind: "chord", notes: ["G3", "B3", "D4", "F4"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m3l2-02",
+        caption: "Tritono interior: sensible (Si) y séptima (Fa). Es la tensión que pide resolver.",
+        narrate: "La tensión de la séptima de dominante está en el tritono que forman la sensible, Si, y la séptima, Fa. Esa distancia de tres tonos pide resolver: la sensible sube y la séptima baja.",
+        html: `<div class="cap-kicker">El tritono</div>
+          <h2 class="cap-h2">Si y Fa: el motor de la tensión</h2>
+          <div class="cap-row center" style="margin-top:16px">
+            <div class="cap-card red cap-anim" style="--i:0;text-align:center;flex:0 1 180px"><div class="cap-big" style="font-size:2rem">Si</div><p style="margin-top:4px">3.ª · sensible: sube</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.7rem">⇄</div>
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center;flex:0 1 180px"><div class="cap-big" style="font-size:2rem">Fa</div><p style="margin-top:4px">7.ª: baja</p></div>
+          </div>
+          <div class="cap-row center" style="margin-top:14px">${pill("6 semitonos", "red")}${pill("3 tonos", "gold")}${pill("Tritono", "red")}</div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["B3", "F4"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m3l2-03",
+        caption: "Resolución natural: Si↑Do (sensible) y Fa↓Mi (7.ª); Sol→Do, Re→Sol.",
+        narrate: "Escucha la resolución natural en Do mayor: el Si sube un semitono a Do; el Fa baja un semitono a Mi; el Sol del bajo salta a Do y el Re salta a Sol. El tritono se abre hacia la tónica completa.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">D7 → T en Do mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "D7 completa → tónica completa")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("Re → Sol", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G2", "D3", "F3", "B3"], l: "D7", s: "Sol–Re–Fa–Si" },
+          { n: ["C3", "G3", "E3", "C4"], l: "T", s: "Do–Sol–Mi–Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.8, dur: 1.55, vel: 0.44 }]
+      },
+      {
+        id: "m3l2-04",
+        caption: "Sol→Do o se queda · Si↑Do · Re→Do o Sol · Fa↓Mi.",
+        narrate: "Cada elemento de la séptima de dominante tiene su tendencia: la fundamental Sol salta a Do o permanece; la sensible Si sube por semitono a Do; la quinta Re baja a Do o salta a Sol; y la séptima Fa baja por grado conjunto a Mi.",
+        html: `<div class="cap-kicker">Tendencias de cada nota</div>
+          <h2 class="cap-h2">Qué hace cada elemento</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Sol · fundamental", "Salta a Do o permanece.", "gold", 0)}
+            ${card("Si · 3.ª", "Sensible: sube por semitono a Do.", "red", 1)}
+            ${card("Re · 5.ª", "Baja a Do o salta a Sol.", "green", 2)}
+            ${card("Fa · 7.ª", "Baja por grado conjunto a Mi.", "gold", 3)}
+          </div>`
+      },
+      {
+        id: "m3l2-05",
+        caption: "D7 completa → T incompleta (sin 5.ª, fundamental triplicada). D7 incompleta → T completa.",
+        narrate: "En la práctica clásica, una dominante séptima completa resuelve con frecuencia en una tónica incompleta: se omite la quinta y se triplica la fundamental. Si se prefiere una tónica completa, se parte de una dominante incompleta, sin su quinta.",
+        html: `<div class="cap-kicker">Completo e incompleto</div>
+          <h2 class="cap-h2">Dos caminos para llegar a la tónica</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>D7 completa → T incompleta</h3><p>La D7 lleva su quinta; la tónica omite la quinta y <strong>triplica la fundamental</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>D7 incompleta → T completa</h3><p>La D7 omite su quinta y duplica la fundamental; la tónica aparece <strong>completa</strong>.</p></div>
+          </div>`
+      },
+      {
+        id: "m3l2-06",
+        caption: "Quintas consecutivas: permitidas si una es disminuida y la otra justa; nunca entre bajo y soprano.",
+        narrate: "Cuidado con los paralelismos aparentes: las quintas consecutivas se permiten cuando una es disminuida y la otra justa, siempre que no estén entre bajo y soprano. La resolución natural es la norma y la más segura.",
+        html: `<div class="cap-kicker">Cuidado con las paralelas</div>
+          <h2 class="cap-h2">Quintas consecutivas</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>Prohibidas</h3><p>Quintas y octavas paralelas; y las quintas consecutivas <strong>entre bajo y soprano</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Permitidas</h3><p>Quintas consecutivas cuando una es <strong>disminuida</strong> y la otra <strong>justa</strong>, fuera de los extremos.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">La sensible sube y la séptima baja: <strong>la resolución natural es la norma</strong>.</p>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C3", "G3", "E4", "C5"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M3L3 · Inversiones de la D7 y resoluciones libres                       */
+  /* ---------------------------------------------------------------------- */
+  C.m3l3 = {
+    id: "m3l3", kicker: "Módulo 03",
+    title: "Inversiones de la D7 y resoluciones libres",
+    subtitle: "6/5, 4/3 y 2; el tritono siempre resuelve; cuatro licencias de resolución libre.",
+    scenes: [
+      {
+        id: "m3l3-01",
+        caption: "Inversiones de D7: 7 (Sol) · 6/5 (Si) · 4/3 (Re) · 2 (Fa).",
+        narrate: "La dominante séptima tiene tres inversiones. Si el bajo lleva la tercera, está en seis cinco; si lleva la quinta, cuatro tres; y si lleva la séptima, dos. En Do mayor, sobre Sol, Si, Re, Fa: Sol es fundamental, Si seis cinco, Re cuatro tres y Fa dos.",
+        html: `<div class="cap-kicker">Expansión del modo · Cápsula 03</div>
+          <h1 class="cap-h1">Inversiones de la D7<br><em>y resoluciones libres</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">La misma D7 en cuatro posiciones: cambia el bajo, no el tritono.</p>
+          <div class="cap-grid four" style="margin-top:14px">
+            ${card("7", "Sol en el bajo.<br>Fundamental.", "gold", 2)}
+            ${card("6/5", "Si en el bajo.<br>3.ª · sensible.", "red", 3)}
+            ${card("4/3", "Re en el bajo.<br>5.ª.", "green", 4)}
+            ${card("2", "Fa en el bajo.<br>7.ª.", "gold", 5)}
+          </div>`
+      },
+      {
+        id: "m3l3-02",
+        caption: "En cualquier inversión: la sensible sube a la tónica y la séptima baja a la tercera.",
+        narrate: "En cualquier inversión, el tritono se resuelve igual: la sensible sube a la tónica y la séptima baja a la tercera. Lo que cambia con la inversión es el bajo y el color del acorde, no el destino del tritono.",
+        html: `<div class="cap-kicker">La regla constante</div>
+          <h2 class="cap-h2">El tritono no cambia de destino</h2>
+          <div class="cap-row center" style="margin-top:16px">
+            <div class="cap-card red cap-anim" style="--i:0;text-align:center;flex:0 1 200px"><div class="cap-big" style="font-size:1.9rem">Sensible ↑</div><p>Si → Do</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.6rem">+</div>
+            <div class="cap-card gold cap-anim" style="--i:2;text-align:center;flex:0 1 200px"><div class="cap-big" style="font-size:1.9rem">7.ª ↓</div><p>Fa → Mi</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:12px">Da igual que la D7 esté en <strong>7, 6/5, 4/3 o 2</strong>: el tritono resuelve siempre igual.</p>`
+      },
+      {
+        id: "m3l3-03",
+        caption: "D7 6/5 → T: el bajo Si (sensible) sube a Do; Fa→Mi; Sol se mantiene; Re→Sol.",
+        narrate: "Escucha la primera inversión en Do mayor: el bajo Si, que es la sensible, sube a Do; el Fa baja a Mi; el Sol se queda como nota común; y el Re salta a Sol. La D7 en seis cinco resuelve en tónica fundamental.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">D7 en primera inversión (6/5)</h2>
+          <div style="margin-top:10px">${staffBox(0, "D7 6/5 → T en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("Sol se queda", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["B2", "D3", "F3", "G3"], l: "D7 6/5", s: "Si en el bajo (sensible)" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "resolución" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.75, dur: 1.5, vel: 0.44 }]
+      },
+      {
+        id: "m3l3-04",
+        caption: "Resolución libre: la 7.ª sube, la sensible interna salta, la 5.ª del bajo asciende, la 7.ª del bajo baja a la 3.ª.",
+        narrate: "La resolución libre no aplica la resolución natural del tritono en alguno de sus elementos. Las cuatro licencias de Lárez son: la séptima sube, en la D7 fundamental que resuelve a tónica en primera inversión; la sensible, si está en voz interna, puede saltar a la quinta de la tónica; la quinta del bajo asciende a la tercera en la D7 cuatro tres; y la séptima del bajo baja a la tercera en la D7 dos.",
+        html: `<div class="cap-kicker">Resolución libre</div>
+          <h2 class="cap-h2">Cuatro licencias de Lárez</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · La 7.ª sube", "D7 fundamental → T6: Fa sube a Sol, 5.ª de Do.", "gold", 0)}
+            ${card("2 · Sensible interna", "En voz interna puede saltar a la 5.ª de la tónica.", "green", 1)}
+            ${card("3 · 5.ª del bajo", "D7 4/3 → T6: el bajo asciende a la 3.ª.", "gold", 2)}
+            ${card("4 · 7.ª en el bajo", "D7 2 → T6: la séptima baja a la 3.ª.", "red", 3)}
+          </div>`
+      },
+      {
+        id: "m3l3-05",
+        caption: "D7 fundamental → T6: el bajo Sol→Mi; Fa↑Sol (7.ª que sube); Si↑Do.",
+        narrate: "Escucha la resolución libre número uno: la dominante fundamental en Sol resuelve en tónica en primera inversión, con Mi en el bajo. El Fa, que era séptima, no baja: sube a Sol, quinta de la tónica. La sensible Si sube a Do. El bajo Sol baja a Mi.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">La séptima sube: D7 → T6</h2>
+          <div style="margin-top:10px">${staffBox(0, "Resolución libre: D7 fundamental → T6")}</div>
+          <p class="cap-text" style="margin-top:8px">Bajo <strong>Sol → Mi</strong>; séptima <strong>Fa ↑ Sol</strong>; sensible <strong>Si ↑ Do</strong>.</p>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["G3", "D4", "F4", "B4"], l: "D7", s: "fundamental" },
+          { n: ["E3", "C4", "G4", "C5"], l: "T6", s: "la 7.ª Fa sube a Sol" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.8, dur: 1.55, vel: 0.44 }]
+      },
+      {
+        id: "m3l3-06",
+        caption: "Natural: norma segura. Libre: si la línea gana. Quintas disminuida–justa permitidas, nunca entre bajo y soprano.",
+        narrate: "La resolución natural es la norma y la más segura en los primeros ejercicios; la resolución libre se usa cuando la línea del bajo o del soprano gana con ella. Y recuerda: las quintas consecutivas se admiten si una es disminuida y la otra justa, nunca entre bajo y soprano.",
+        html: `<div class="cap-kicker">Cuándo elegir</div>
+          <h2 class="cap-h2">Natural o libre</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Resolución natural</h3><p>La norma y la más segura: sensible arriba, séptima abajo. Ideal en los primeros ejercicios.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Resolución libre</h3><p>Cuando la línea del <strong>bajo o del soprano</strong> gana con ella: una séptima que sube, una sensible interna que salta…</p></div>
+          </div>
+          <div class="cap-row" style="margin-top:10px">${pill("5.ª disminuida + 5.ª justa: permitidas", "green")}${pill("Nunca entre bajo y soprano", "red")}</div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["C4", "E4", "G4", "C5"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M3L4 · La dominante séptima sin fundamental                            */
+  /* ---------------------------------------------------------------------- */
+  C.m3l4 = {
+    id: "m3l4", kicker: "Módulo 03",
+    title: "La dominante séptima sin fundamental",
+    subtitle: "Si–Re–Fa: tríada disminuida sobre VII con función de dominante (D7 sin fundamental).",
+    scenes: [
+      {
+        id: "m3l4-01",
+        caption: "D7 sin fundamental = Si–Re–Fa (tríada disminuida sobre VII); su raíz ausente es el V grado.",
+        narrate: "La dominante séptima puede aparecer sin su fundamental. Al quitar el Sol a Sol, Si, Re, Fa queda Si, Re, Fa: una tríada disminuida sobre el séptimo grado. Su verdadera raíz sigue siendo el quinto grado, aunque no suene.",
+        html: `<div class="cap-kicker">Expansión del modo · Cápsula 04</div>
+          <h1 class="cap-h1">La dominante séptima<br><em>sin fundamental</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Quitar la raíz no quita la función: Si–Re–Fa sigue siendo dominante.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>D7 completa</h3><p><strong>Sol–Si–Re–Fa.</strong> Raíz en el V grado.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Sin fundamental</h3><p><strong>Si–Re–Fa.</strong> Tríada disminuida sobre VII; la raíz Sol se sobreentiende.</p></div>
+          </div>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["B3", "D4", "F4"], dur: 1.8, vel: 0.4 }]
+      },
+      {
+        id: "m3l4-02",
+        caption: "D7 sin fundamental (Re en el bajo) → T con 3.ª duplicada: Si→Do, Fa→Mi, Re→Do.",
+        narrate: "En Do mayor, la forma preferida lleva Re en el bajo: Re, Fa, Si, Re. La sensible Si sube a Do; el Fa baja a Mi; el Re del bajo baja a Do; y el Re superior sube a Mi. La tónica resultante duplica la tercera, algo propio de este enlace.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Si–Re–Fa resuelve en Do</h2>
+          <div style="margin-top:10px">${staffBox(0, "D7 sin fundamental → T en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do", "gold")}${pill("Fa ↓ Mi", "red")}${pill("Re ↓ Do", "green")}${pill("3.ª duplicada", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["D3", "F3", "B3", "D4"], l: "D7 sin f.", s: "Re en el bajo (6)" },
+          { n: ["C3", "E3", "C4", "E4"], l: "T", s: "Do–Mi–Do–Mi" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.75, dur: 1.5, vel: 0.44 }]
+      },
+      {
+        id: "m3l4-03",
+        caption: "Preferida: 6 (Re, 5.ª de D7, en el bajo). Duplica 5.ª o 7.ª, nunca la sensible.",
+        narrate: "La forma preferida lleva la quinta de la dominante, Re, en el bajo, y se cifra seis. Se duplica la quinta o la séptima, nunca la sensible. Su resolución es la misma que la de la dominante completa: el Si sube a Do y el Fa baja a Mi.",
+        html: `<div class="cap-kicker">Reglas de uso</div>
+          <h2 class="cap-h2">Re en el bajo, cifra 6</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Bajo preferido", "La 5.ª de D7: <strong>Re</strong>. Se cifra <strong>6</strong>.", "gold", 0)}
+            ${card("Duplicación", "Se duplica la <strong>5.ª</strong> o la <strong>7.ª</strong>. Nunca la sensible.", "green", 1)}
+            ${card("Resolución", "La misma de D7: <strong>Si→Do</strong> y <strong>Fa→Mi</strong>.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Aunque parezca un VII disminuido, su raíz ausente es el <strong>V grado</strong>.</p>`
+      },
+      {
+        id: "m3l4-04",
+        caption: "T – D7(sin f.) – T6: Do–Re–Mi en el bajo, un acorde de paso de gran fluidez.",
+        narrate: "Esta forma es ideal como acorde de paso entre la tónica y su primera inversión: Do, Re, Mi en el bajo. El acorde disminuido actúa como puente y da gran fluidez a la línea.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">El acorde de paso perfecto</div>
+          <h2 class="cap-h2">T – D7(sin f.) – T6</h2>
+          <div style="margin-top:10px">${staffBox(0, "Do–Re–Mi en el bajo: acorde de paso")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Bajo: Do → Re → Mi", "gold")}${pill("T → D7(sin f.) → T6", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" },
+          { n: ["D3", "F3", "B3", "D4"], l: "D7 sin f.", s: "Re en el bajo" },
+          { n: ["E3", "E3", "G3", "C4"], l: "T6", s: "Do/Mi" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.44 }]
+      },
+      {
+        id: "m3l4-05",
+        caption: "DVII = dominante sin fundamental. Misma función, otra teoría: contiene sensible y séptima.",
+        narrate: "Este mismo acorde lo estudiarás en Armonía II como séptimo grado disminuido, DVII. Contiene los elementos esenciales de la dominante, la sensible y la séptima, y anuncia la familia de las dominantes sin fundamental.",
+        html: `<div class="cap-kicker">DVII</div>
+          <h2 class="cap-h2">Un mismo acorde, dos nombres</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>D7 sin fundamental</h3><p>Piensa la raíz en el <strong>V</strong>: Sol no suena, pero se sobreentiende.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>DVII</h3><p>Tríada disminuida sobre el <strong>VII</strong>: Si–Re–Fa. Misma función dominante.</p></div>
+          </div>`
+      },
+      {
+        id: "m3l4-06",
+        caption: "Raíz V ausente · Re en el bajo (6) · duplica 5.ª/7.ª · Si→Do, Fa→Mi · bajo por paso.",
+        narrate: "En resumen: piensa la fundamental ausente en el quinto grado; prefiere Re en el bajo, cifra seis, duplica quinta o séptima y nunca la sensible; y conduce Si a Do, Fa a Mi y el bajo por grado conjunto.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">D7 sin fundamental</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Qué es", "Si–Re–Fa: tríada disminuida sobre VII.", "gold", 0)}
+            ${card("Cómo se usa", "Re en el bajo (6); duplica 5.ª o 7.ª.", "green", 1)}
+            ${card("Cómo resuelve", "Si↑Do, Fa↓Mi; el bajo camina por paso.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C3", "E3", "G3", "C4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M3L5 · Desviación modulativa y modulación                               */
+  /* ---------------------------------------------------------------------- */
+  C.m3l5 = {
+    id: "m3l5", kicker: "Módulo 03",
+    title: "Desviación modulativa y modulación",
+    subtitle: "Salir de la tonalidad sin abandonarla o cambiar de tonalidad de verdad.",
+    scenes: [
+      {
+        id: "m3l5-01",
+        caption: "Desviación: paso pasajero por una tonalidad vecina. Modulación: cambio confirmado por cadencia.",
+        narrate: "Salir de una tonalidad puede ser pasajero o definitivo. La desviación modulativa visita una tonalidad vecina, normalmente la dominante o la subdominante, sin abandonar el centro principal. La modulación, en cambio, cambia de tonalidad de verdad y la nueva queda confirmada por una cadencia.",
+        html: `<div class="cap-kicker">Expansión del modo · Cápsula 05</div>
+          <h1 class="cap-h1">Desviación<br><em>y modulación</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">La misma salida puede ser un viaje de ida y vuelta o una mudanza definitiva.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Desviación modulativa</h3><p>Paso pasajero por una tonalidad vecina. La tónica principal <strong>nunca se pierde</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:3"><h3>Modulación</h3><p>Cambio de tonalidad de verdad: la nueva queda <strong>confirmada por cadencia</strong>.</p></div>
+          </div>`
+      },
+      {
+        id: "m3l5-02",
+        caption: "T – (D7)S – S – D7 – T: Do7 apunta a Fa; Fa es tónica pasajera.",
+        narrate: "Mira una desviación en Do mayor: Do séptima es la dominante de Fa y apunta a la subdominante. Fa aparece como tónica pasajera; después, un Sol séptima normal devuelve la música a Do. La tónica principal nunca se pierde.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Desviación a la subdominante</div>
+          <h2 class="cap-h2">T – (D7)S – S – D7 – T</h2>
+          <div style="margin-top:10px">${staffBox(0, "Desviación modulativa en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Do7 = (D7)S", "gold")}${pill("Fa = S pasajera", "green")}${pill("Sol7 → Do", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" },
+          { n: ["C3", "E3", "G3", "Bb3"], l: "(D7)S", s: "Do7 → apunta a Fa" },
+          { n: ["F3", "A3", "C4", "F4"], l: "S", s: "Fa (tónica pasajera)" },
+          { n: ["G3", "B3", "D4", "F4"], l: "D7", s: "Sol7 de Do" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.15, dur: 1.0, vel: 0.44 }]
+      },
+      {
+        id: "m3l5-03",
+        caption: "Dominantes secundarias: (D7)D, (D7)SII, (D7)S… Cualquier acorde mayor o menor puede tonicizarse con su dominante o subdominante.",
+        narrate: "En Armonía II, cualquier acorde mayor o menor puede convertirse en tónica pasajera y ser confirmado por su propia dominante: son las dominantes secundarias, que se escriben entre paréntesis, por ejemplo dominante de la dominante o dominante de la subdominante. También la subdominante puede actuar como acorde desviativo.",
+        html: `<div class="cap-kicker">Dominantes y subdominantes secundarias</div>
+          <h2 class="cap-h2">Tonicizar un grado</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("(D7)D", "Dominante de la dominante.<br><strong>Re7 → Sol.</strong>", "gold", 0)}
+            ${card("(D7)S", "Dominante de la subdominante.<br><strong>Do7 → Fa.</strong>", "green", 1)}
+            ${card("(D7)SII", "Dominante del segundo grado.<br><strong>La7 → Re m.</strong>", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La función se escribe <strong>entre paréntesis</strong>: la dominante prestada y el grado que toniciza.</p>`
+      },
+      {
+        id: "m3l5-04",
+        caption: "Pivote: La menor = VI de Do = II de Sol; Re7 → Sol confirma la modulación.",
+        narrate: "La modulación por acorde común usa un acorde que pertenece a las dos tonalidades. Mira: Do mayor, La menor, Re séptima, Sol mayor. La menor es sexto grado de Do y segundo grado de Sol: es el acorde pivote. Re séptima es la dominante de Sol y la llegada a Sol mayor confirma la nueva tonalidad.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Modulación por acorde común</div>
+          <h2 class="cap-h2">De Do mayor a Sol mayor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Modulación por pivote: Do → La m → Re7 → Sol")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("La menor = VI de Do = II de Sol", "gold")}${pill("Re7 = (D7)D", "red")}${pill("Sol = nueva T", "green")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do (I)" },
+          { n: ["A3", "C4", "E4", "A4"], l: "TVI/SII", s: "La menor (pivote)" },
+          { n: ["D3", "F#3", "A3", "C4"], l: "(D7)D", s: "Re7 → dominante de Sol" },
+          { n: ["G3", "B3", "D4", "G4"], l: "T de Sol", s: "Sol mayor" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.44 }]
+      },
+      {
+        id: "m3l5-05",
+        caption: "¿Desviación o modulación? ¿Vuelve pronto? ¿Hay cadencia que confirme? ¿La nueva organiza una sección?",
+        narrate: "Para decidir si hay desviación o modulación, pregúntate tres cosas: si la música vuelve pronto a la tonalidad principal; si hay una cadencia que confirme la nueva; y si la nueva tonalidad organiza realmente una sección. Sin confirmación cadencial, mejor hablamos de desviación.",
+        html: `<div class="cap-kicker">Cómo decidir</div>
+          <h2 class="cap-h2">Tres preguntas</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · ¿Vuelve?", "¿Regresa pronto la tonalidad principal o nos quedamos en la nueva?", "gold", 0)}
+            ${card("2 · ¿Cadencia?", "¿Hay una cadencia que confirme la nueva tonalidad?", "green", 1)}
+            ${card("3 · ¿Sección?", "¿La nueva tonalidad organiza una sección completa?", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Sin cadencia confirmatoria, es preferible hablar de <strong>desviación</strong>.</p>`
+      },
+      {
+        id: "m3l5-06",
+        caption: "Vías de modulación: acorde común, acorde cromático, nota común, por frase o enarmónica. Confirma con cadencia.",
+        narrate: "Las vías de modulación son varias: por acorde común o pivote, por acorde cromático, por una nota común, por frase o por enarmonía. En todos los casos, la nueva tonalidad debe quedar confirmada y organizar el discurso.",
+        html: `<div class="cap-kicker">Vías de modulación</div>
+          <h2 class="cap-h2">Cambiar de centro con dirección</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("Acorde común", "Un acorde pertenece a las dos tonalidades: pivote.", "gold", 0)}
+            ${card("Acorde cromático", "La alteración abre la puerta a la nueva tonalidad.", "green", 1)}
+            ${card("Nota común", "Una nota compartida sirve de enlace.", "gold", 2)}
+            ${card("Por frase / enarmónica", "La nueva frase o la enarmonía cambian el centro.", "red", 3)}
+          </div>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["G3", "B3", "D4", "G4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L1 · Tríadas secundarias y sustitutos funcionales                     */
+  /* ---------------------------------------------------------------------- */
+  C.m4l1 = {
+    id: "m4l1", kicker: "Módulo 04",
+    title: "Tríadas secundarias y sustitutos funcionales",
+    subtitle: "II, III, VI y VII: parientes cercanos de T, S y D por notas comunes.",
+    scenes: [
+      {
+        id: "m4l1-01",
+        caption: "Tríadas secundarias: II, III, VI y VII. Sustituyen a T, S o D por notas comunes.",
+        narrate: "Las tríadas secundarias son las construidas sobre los grados segundo, tercero, sexto y séptimo. En la armonía clásica funcionan como sustitutos de las principales porque comparten dos notas con ellas.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 01</div>
+          <h1 class="cap-h1">Tríadas secundarias<br><em>y sustitutos funcionales</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Los grados II, III, VI y VII amplían la armonía sin salir de la tonalidad.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("II · SII", "green")}${pill("III · DIII", "gold")}${pill("VI · TVI", "green")}${pill("VII · DVII", "red")}</div>`
+      },
+      {
+        id: "m4l1-02",
+        caption: "TVI (La m) · SII (Re m) · DIII (Mi m) · DVII (Si dism.): sustitutos de T, S, D y D sin fundamental.",
+        narrate: "Mira los cuatro en Do mayor: La menor comparte Do y Mi con la tónica y se cifra TVI; Re menor comparte Fa y La con la subdominante y se cifra SII; Mi menor comparte Sol y Si con la dominante y se cifra DIII; y Si disminuido, Si, Re, Fa, es la dominante sin fundamental, DVII.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Los cuatro sustitutos en Do mayor</div>
+          <h2 class="cap-h2">Cuatro acordes, tres funciones</h2>
+          <div style="margin-top:10px">${staffBox(0, "Los cuatro sustitutos en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("TVI → T", "gold")}${pill("SII → S", "green")}${pill("DIII → D", "gold")}${pill("DVII → D sin f.", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["A2", "E3", "A3", "C4"], l: "TVI", s: "La m" },
+          { n: ["D3", "A3", "D4", "F4"], l: "SII", s: "Re m" },
+          { n: ["E3", "B3", "E4", "G4"], l: "DIII", s: "Mi m" },
+          { n: ["B2", "D3", "F3", "D4"], l: "DVII", s: "Si dism." }
+        ] }],
+        cues: [{ at: 2.0, kind: "staff", slot: 0, each: 1.4, dur: 1.25, vel: 0.43 }]
+      },
+      {
+        id: "m4l1-03",
+        caption: "Notas comunes: TVI↔T (Do, Mi) · SII↔S (Fa, La) · DIII↔D (Sol, Si) · DVII↔D7 (sin 5.ª).",
+        narrate: "El parentesco se explica por las notas comunes: La menor tiene dos notas de Do mayor; Re menor, dos de Fa mayor; Mi menor, dos de Sol mayor; y Si disminuido contiene la sensible y la séptima de la dominante.",
+        html: `<div class="cap-kicker">Parentesco funcional</div>
+          <h2 class="cap-h2">Dos notas comunes explican todo</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("TVI ↔ T", "La menor comparte <strong>Do y Mi</strong> con Do mayor.", "gold", 0)}
+            ${card("SII ↔ S", "Re menor comparte <strong>Fa y La</strong> con Fa mayor.", "green", 1)}
+            ${card("DIII ↔ D", "Mi menor comparte <strong>Sol y Si</strong> con Sol mayor.", "gold", 2)}
+            ${card("DVII ↔ D7", "Si–Re–Fa: la dominante <strong>sin fundamental</strong>.", "red", 3)}
+          </div>`
+      },
+      {
+        id: "m4l1-04",
+        caption: "Uso funcional (sustituto) o independiente (secuencias). La nota modal decide la función.",
+        narrate: "Lárez distingue dos usos: funcionalmente, sustituyen a las principales y suavizan el enlace; en las secuencias actúan como acordes independientes. Y la etiqueta funcional depende de la nota modal que contienen: Re menor en Do mayor es SII porque contiene Fa, la tercera de la subdominante mayor.",
+        html: `<div class="cap-kicker">Dos maneras de usarlas</div>
+          <h2 class="cap-h2">Sustituto o acorde independiente</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Uso funcional</h3><p>Actúan como <strong>suplentes</strong> de T, S o D: añaden color y suavizan el enlace.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Uso independiente</h3><p>En las <strong>secuencias</strong> se encadenan como acordes con valor propio.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">La etiqueta funcional depende de la <strong>nota modal</strong>: Re menor en Do es SII porque contiene Fa, la tercera de la subdominante mayor.</p>`
+      },
+      {
+        id: "m4l1-05",
+        caption: "T – SII – D7 – T en Do: Re menor sustituye a la subdominante y conduce a la dominante.",
+        narrate: "Escucha el segundo grado en acción: tónica, Re menor, dominante séptima y tónica. La subdominante sustituida lleva suavemente a la dominante y cierra la cadencia en Do.",
+        html: `<div class="cap-kicker">SII en acción</div>
+          <h2 class="cap-h2">T – SII – D7 – T</h2>
+          <div class="cap-row center" style="margin-top:16px">
+            ${pill("T", "gold")}${pill("→", "")}${pill("SII", "green")}${pill("→", "")}${pill("D7", "red")}${pill("→", "")}${pill("T", "gold")}
+          </div>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:1"><h3>Do mayor</h3><p>Do–Mi–Sol</p></div>
+            <div class="cap-card green cap-anim" style="--i:2"><h3>Re menor</h3><p>Re–Fa–La: sustituye a Fa mayor.</p></div>
+          </div>`,
+        cues: [{ at: 3.4, kind: "progress", chords: [["C3", "E3", "G3", "C4"], ["D3", "F3", "A3", "D4"], ["G3", "B3", "D4", "F4"], ["C3", "E3", "G3", "C4"]], each: 1.25, dur: 1.1, vel: 0.42 }]
+      },
+      {
+        id: "m4l1-06",
+        caption: "II = SII · III = DIII · VI = TVI · VII = DVII. Parientes cercanos de T, S y D.",
+        narrate: "Recuerda: segundo grado, SII; tercero, DIII; sexto, TVI; séptimo, DVII. Son parientes cercanos de tónica, subdominante y dominante.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Mapa de las secundarias</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("II · SII", "Sustituto de S. Re–Fa–La.", "green", 0)}
+            ${card("III · DIII", "Sustituto de D. Mi–Sol–Si.", "gold", 1)}
+            ${card("VI · TVI", "Sustituto de T. La–Do–Mi.", "green", 2)}
+            ${card("VII · DVII", "Dominante sin fundamental. Si–Re–Fa.", "red", 3)}
+          </div>`,
+        cues: [{ at: 4.5, kind: "chord", notes: ["C4", "E4", "G4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L2 · La secuencia                                                     */
+  /* ---------------------------------------------------------------------- */
+  C.m4l2 = {
+    id: "m4l2", kicker: "Módulo 04",
+    title: "La secuencia",
+    subtitle: "Repetición de un modelo armónico-melódico a distintos grados o alturas.",
+    scenes: [
+      {
+        id: "m4l2-01",
+        caption: "Secuencia = repetición de un modelo armónico-melódico a distintas alturas o grados.",
+        narrate: "Una secuencia es la repetición de un modelo, armónico y melódico, a diferentes alturas o grados de la escala. No es una repetición literal: cada eslabón se traslada.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 02</div>
+          <h1 class="cap-h1">La secuencia</h1>
+          <p class="cap-lead cap-anim" style="--i:1">Un modelo que se repite a otra altura: memoria + traslado = impulso.</p>
+          <div class="cap-grid three" style="margin-top:14px">
+            ${card("Modelo", "Un diseño armónico y melódico breve.", "gold", 2)}
+            ${card("Traslado", "Se imita a otro grado o altura.", "green", 3)}
+            ${card("Cierre", "Suele cerrar con cadencia en la tonalidad principal.", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m4l2-02",
+        caption: "III–VI–II–V–I: cada fundamental baja una quinta; cierre en I.",
+        narrate: "Escucha una secuencia por quintas descendentes: Mi menor, La menor, Re menor, Sol mayor y Do mayor. Cada fundamental baja una quinta: el modelo se imita en los grados tercero, sexto, segundo, quinto y primero, y se cierra con la cadencia en Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Secuencia por quintas descendentes</h2>
+          <div style="margin-top:10px">${staffBox(0, "Secuencia no modulante por quintas en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("III", "gold")}${pill("VI", "green")}${pill("II", "green")}${pill("V", "red")}${pill("I", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["E3", "B3", "E4", "G4"], l: "III", s: "Mi menor (modelo)" },
+          { n: ["A2", "E3", "A3", "C4"], l: "VI", s: "La menor" },
+          { n: ["D3", "A3", "D4", "F4"], l: "II", s: "Re menor" },
+          { n: ["G2", "D3", "G3", "B3"], l: "V", s: "Sol mayor" },
+          { n: ["C3", "E3", "G3", "C4"], l: "I", s: "Do mayor" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.12, dur: 1.0, vel: 0.43 }]
+      },
+      {
+        id: "m4l2-03",
+        caption: "No modulante: misma escala (natural/eólica), cierre en la principal. Modulante: cada eslabón confirma tonalidad.",
+        narrate: "Una secuencia no modulante permanece en la escala de la tonalidad: en mayor se usa la escala natural y en menor la eólica, con la última repetición adaptada para cerrar. La secuencia modulante, en cambio, confirma una nueva tonalidad en cada eslabón.",
+        html: `<div class="cap-kicker">No modulante o modulante</div>
+          <h2 class="cap-h2">¿Cambia el centro tonal?</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>No modulante</h3><p>Permanece en la escala: natural en mayor, eólica en menor. La última repetición se adapta para cerrar en la tonalidad principal.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Modulante</h3><p>Cada eslabón <strong>confirma una nueva tonalidad</strong>: la secuencia viaja de centro en centro.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l2-04",
+        caption: "La secuencia admite 4.ª aumentada, notas de adorno e inversiones, pero el modelo debe reconocerse.",
+        narrate: "En las secuencias se relajan algunas reglas: aparecen cuartas aumentadas, notas de adorno, inversiones y duplicaciones que en otro contexto estarían prohibidas, como la del séptimo grado. Pero el modelo debe reconocerse y la secuencia suele cerrarse con una cadencia en la tonalidad principal.",
+        html: `<div class="cap-kicker">Libertades y límites</div>
+          <h2 class="cap-h2">Qué se relaja y qué no</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>Se permite</h3><p>Cuarta aumentada, notas de adorno, inversiones y duplicaciones antes evitadas (VII).</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>No se olvida</h3><p>El <strong>modelo</strong> debe reconocerse. La secuencia se cierra con una cadencia en la tonalidad principal.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l2-05",
+        caption: "Análisis: modelo e intervalo de traslado → grados → última repetición → cadencia.",
+        narrate: "Para analizar una secuencia: identifica el modelo y el intervalo que lo traslada; numera los eslabones por grados; comprueba si la última repetición se adapta o modula; y busca la cadencia que la cierra.",
+        html: `<div class="cap-kicker">Cómo analizarla</div>
+          <h2 class="cap-h2">Cuatro preguntas</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Modelo", "¿Cuál es el diseño que se repite?", "gold", 0)}
+            ${card("2 · Intervalo", "¿Cómo se traslada: quinta, grado conjunto?", "green", 1)}
+            ${card("3 · Grados", "Numera cada eslabón dentro de la escala.", "gold", 2)}
+            ${card("4 · Cierre", "¿Se adapta la última repetición? ¿Dónde cadencia?", "red", 3)}
+          </div>`
+      },
+      {
+        id: "m4l2-06",
+        caption: "Secuencias por grados conjuntos (muy del Barroco) o por quintas (descenso de quinta).",
+        narrate: "Las secuencias más comunes son por grados conjuntos, cuando el modelo sube o baja un grado en cada repetición, y por quintas, cuando desciende una quinta; ambas impulsan el desarrollo y pueden modular.",
+        html: `<div class="cap-kicker">Tipos frecuentes</div>
+          <h2 class="cap-h2">Dos motores del desarrollo</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Por grados conjuntos</h3><p>El modelo sube o baja un grado en cada repetición. Muy frecuente en el Barroco: recorre la tonalidad.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Por quintas</h3><p>El modelo desciende una quinta en cada eslabón. Impulso armónico y sensación de círculo.</p></div>
+          </div>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L3 · Las tríadas secundarias en modo mayor y en modo menor            */
+  /* ---------------------------------------------------------------------- */
+  C.m4l3 = {
+    id: "m4l3", kicker: "Módulo 04",
+    title: "Las tríadas secundarias en modo mayor y en modo menor",
+    subtitle: "Duplicaciones, inversiones, cadencia rota y comportamiento de cada escala.",
+    scenes: [
+      {
+        id: "m4l3-01",
+        caption: "II, VI, III y VII en acción: duplicaciones, inversiones y cadencias, en modo mayor y menor.",
+        narrate: "Ahora en detalle cada tríada secundaria: cómo se duplica, en qué inversión se usa y a dónde resuelve, primero en modo mayor y después en modo menor.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 03</div>
+          <h1 class="cap-h1">Secundarias en acción:<br><em>mayor y menor</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cada secundaria tiene su estado preferido, su duplicación y su resolución típica.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("SII", "green")}${pill("TVI", "gold")}${pill("DIII", "gold")}${pill("DVII", "red")}</div>`
+      },
+      {
+        id: "m4l3-02",
+        caption: "SII: 1.ª inv. con 3.ª duplicada → D. sII: disminuida (mayor armónica).",
+        narrate: "El segundo grado en modo mayor es Re menor, SII: se usa sobre todo en primera inversión con la tercera duplicada y conduce a la dominante. En la mayor armónica aparece la subdominante menor sobre el segundo grado rebajado: sII, una tríada disminuida.",
+        html: `<div class="cap-kicker">El segundo grado</div>
+          <h2 class="cap-h2">SII y sII</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card green cap-anim" style="--i:0"><h3>SII · Re menor</h3><p>En Do mayor: Re–Fa–La. Preferentemente en <strong>1.ª inversión con la 3.ª duplicada</strong>; conduce a la dominante.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>sII · Re disminuido</h3><p>En la mayor armónica: Re–Fa–La♭. Es la <strong>subdominante menor</strong> rebajada.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l3-03",
+        caption: "TVI: sustituto de T con 3.ª duplicada; destino de D7→TVI (cadencia rota). SVI: débil de S.",
+        narrate: "El sexto grado en modo mayor es La menor, TVI: sustituto de la tónica, suele llevar la tercera duplicada y es el destino de la cadencia rota, Sol séptima a La menor. La subdominante del sexto grado, SVI, es un sustituto más débil de la subdominante.",
+        html: `<div class="cap-kicker">El sexto grado</div>
+          <h2 class="cap-h2">TVI y SVI</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>TVI · La menor</h3><p>Sustituto de T. Con <strong>3.ª duplicada</strong>. Destino de la <strong>cadencia rota D7 → TVI</strong>.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>SVI · sustituto débil de S</h3><p>El sexto grado puede actuar como <strong>subdominante débil</strong>; comparte notas con S.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">La cadencia rota: <strong>Sol7 → La menor</strong>; la sensible Si sube a Do.</p>`
+      },
+      {
+        id: "m4l3-04",
+        caption: "DIII: 1.ª inv. con 3.ª duplicada, sustituye a D. DVII: 1.ª inv., sensible al bajo, 3.ª duplicada.",
+        narrate: "El tercer grado es Mi menor, DIII: sustituto de la dominante, se usa en primera inversión con la tercera duplicada. El séptimo grado es Si disminuido, DVII: dominante sin fundamental, casi exclusivamente en primera inversión, con la sensible en el bajo y la tercera duplicada.",
+        html: `<div class="cap-kicker">El tercer y el séptimo grado</div>
+          <h2 class="cap-h2">DIII y DVII</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>DIII · Mi menor</h3><p>En Do: Mi–Sol–Si. Sustituto de D; <strong>1.ª inversión con 3.ª duplicada</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>DVII · Si disminuido</h3><p>En Do: Si–Re–Fa. Dominante sin fundamental; <strong>1.ª inversión</strong>, sensible al bajo y <strong>3.ª duplicada</strong>.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l3-05",
+        caption: "DIII 6 con 3.ª duplicada → T completa: Si↑Do, Re↓Do, Sol se mantiene.",
+        narrate: "Escucha Mi menor en primera inversión con Si en el bajo: Si, Re, Sol, Si. La sensible Si está duplicada en el bajo y en el soprano; ambas suben a Do; el Sol se mantiene y el Re baja a Do. El resultado es un Do mayor completo.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">DIII 6 con la 3.ª duplicada</h2>
+          <div style="margin-top:10px">${staffBox(0, "DIII 6 → T completa en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Si ↑ Do (×2)", "gold")}${pill("Re ↓ Do", "green")}${pill("Sol se mantiene", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["B3", "D4", "G4", "B4"], l: "DIII 6", s: "Mi menor, Si en el bajo" },
+          { n: ["C4", "E4", "G4", "C5"], l: "T", s: "Do mayor completo" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.7, dur: 1.45, vel: 0.44 }]
+      },
+      {
+        id: "m4l3-06",
+        caption: "En modo menor: II cambia según la escala (sII / SII); VII natural no tiene función dominante.",
+        narrate: "En modo menor, la disponibilidad de cada secundaria depende de la escala. El segundo grado es el gran protagonista: en la menor armónica y en la eólica es Si, Re, Fa, una tríada disminuida, sII; en la menor dórica, con Fa sostenido, se vuelve Si, Re, Fa sostenido, SII menor. El séptimo grado natural no tiene función dominante porque no contiene la sensible.",
+        html: `<div class="cap-kicker">Las secundarias en modo menor</div>
+          <h2 class="cap-h2">La escala decide el acorde</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Menor armónica", "sII: Si–Re–Fa disminuida, casi siempre en 1.ª inv. con 3.ª duplicada.", "red", 0)}
+            ${card("Menor eólica", "tVI: Fa–La–Do mayor; VII natural sin función dominante.", "gold", 1)}
+            ${card("Menor dórica", "SII: Si–Re–Fa♯ menor; el Fa♯ es la sexta dórica y debe subir a la sensible.", "green", 2)}
+          </div>`
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L4 · Dominantes y subdominantes secundarias; secuencias modulantes    */
+  /* ---------------------------------------------------------------------- */
+  C.m4l4 = {
+    id: "m4l4", kicker: "Módulo 04",
+    title: "Dominantes y subdominantes secundarias; secuencias modulantes",
+    subtitle: "Tonicizar cualquier grado con su propia dominante o subdominante.",
+    scenes: [
+      {
+        id: "m4l4-01",
+        caption: "Cualquier acorde mayor o menor puede tonicizarse con su dominante o su subdominante: tonalidad ensanchada.",
+        narrate: "La tonalidad se ensancha cuando cualquier acorde mayor o menor puede ser confirmado por su propia dominante o su subdominante, aunque sea por un momento. Así nacen las dominantes y subdominantes secundarias.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 04</div>
+          <h1 class="cap-h1">Dominantes y subdominantes<br><em>secundarias</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Cada acorde puede tener su propia dominante: el centro tonal se amplía sin perderse.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("Tonicizar = confirmar un grado", "gold")}${pill("Dominante prestada", "red")}${pill("Subdominante prestada", "green")}</div>`
+      },
+      {
+        id: "m4l4-02",
+        caption: "T – (D7)SII – SII – D7 – T: La7 toniciza Re menor; D7 devuelve todo a Do.",
+        narrate: "Mira esta frase en Do mayor: La séptima es la dominante de Re menor. Su Do sostenido, sensible de Re, sube a Re; el Sol baja a Fa. Re menor es una tónica pasajera, el segundo grado de Do; después Sol séptima devuelve todo a Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Dominante de SII</div>
+          <h2 class="cap-h2">T – (D7)SII – SII – D7 – T</h2>
+          <div style="margin-top:10px">${staffBox(0, "La7 → Re menor → Sol7 → Do")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("La7 = (D7)SII", "gold")}${pill("Re menor = SII", "green")}${pill("Do♯ ↑ Re", "red")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" },
+          { n: ["A2", "G3", "C#4", "E4"], l: "(D7)SII", s: "La7: dominante de Re" },
+          { n: ["D3", "A3", "D4", "F4"], l: "SII", s: "Re menor (tónica pasajera)" },
+          { n: ["G2", "D3", "F3", "B3"], l: "D7", s: "dominante de Do" },
+          { n: ["C3", "E3", "G3", "C4"], l: "T", s: "Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.15, dur: 1.0, vel: 0.43 }]
+      },
+      {
+        id: "m4l4-03",
+        caption: "(D7)SII La7→Re m · (D7)TVI Mi7→La m · (D7)DIII Si7→Mi m · (D7)S Do7→Fa · (D7)D Re7→Sol.",
+        narrate: "Se escriben con la dominante entre paréntesis y la función tonicizada a continuación: dominante del segundo grado, de la subdominante, del sexto, del tercero o de la dominante. Son acordes mayores con séptima menor que contienen una nota alterada y suelen resolver descendiendo su fundamental una quinta.",
+        html: `<div class="cap-kicker">Notación</div>
+          <h2 class="cap-h2">Dominantes secundarias en Do mayor</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("(D7)SII · La7", "Do♯ como sensible de Re.<br><strong>Resuelve en Re menor.</strong>", "gold", 0)}
+            ${card("(D7)TVI · Mi7", "Sol♯ sensible de La.<br><strong>Resuelve en La menor.</strong>", "red", 1)}
+            ${card("(D7)D · Re7", "Fa♯ sensible de Sol.<br><strong>Resuelve en Sol mayor.</strong>", "green", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">También <strong>(D7)S</strong> Do7 → Fa y <strong>(D7)DIII</strong> Si7 → Mi menor. La nota alterada es la <strong>sensible secundaria</strong>.</p>`
+      },
+      {
+        id: "m4l4-04",
+        caption: "Secuencia modulante: cada eslabón toniciza un grado con su dominante o subdominante.",
+        narrate: "Con estos acordes se construyen secuencias modulantes: cada eslabón toniciza un grado distinto y se encadena con su dominante o su subdominante. La desviación no abandona el centro principal, pero lo amplía con tónicas pasajeras.",
+        html: `<div class="cap-kicker">Secuencia modulante</div>
+          <h2 class="cap-h2">Cadena de tonicizaciones</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            ${pill("(D7)SII → SII", "gold")}${pill("→", "")}${pill("(D7)TVI → TVI", "green")}${pill("→", "")}${pill("(D7)DIII → DIII", "gold")}${pill("→", "")}${pill("D7 → T", "red")}
+          </div>
+          <p class="cap-text cap-anim" style="--i:1;margin-top:12px">Cada eslabón presenta una tónica pasajera confirmada por su dominante. La cadena puede llevar lejos, pero <strong>Do sigue siendo el centro</strong> si volvemos a su dominante y a su tónica.</p>`
+      },
+      {
+        id: "m4l4-05",
+        caption: "Dominante retrógrada: primero suena la tónica supuesta y después su dominante desviativa.",
+        narrate: "Las dominantes retrógradas son las que aparecen después de su propia tónica: primero se presenta el acorde como tónica y luego suena su dominante desviativa. Se anotan indicando primero la tónica supuesta y la dominante entre paréntesis; suelen tener un efecto de apertura o de giro inesperado.",
+        html: `<div class="cap-kicker">Dominantes retrógradas</div>
+          <h2 class="cap-h2">Primero la tónica, después su dominante</h2>
+          <div class="cap-row center" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:0;text-align:center;flex:0 1 180px"><div class="cap-big" style="font-size:1.8rem">T pasajera</div><p>Re menor</p></div>
+            <div class="cap-big cap-anim" style="--i:1;font-size:1.6rem">→</div>
+            <div class="cap-card red cap-anim" style="--i:2;text-align:center;flex:0 1 180px"><div class="cap-big" style="font-size:1.8rem">(D7 → t)</div><p>La7, su dominante</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La dominante retrógrada produce un giro inesperado porque la dominante aparece <strong>después</strong> de su tónica.</p>`
+      },
+      {
+        id: "m4l4-06",
+        caption: "Pista: acorde mayor + 7.ª menor, nota alterada ajena, resuelve 5.ª abajo. Si no resuelve: (D7 → …).",
+        narrate: "Para reconocer una dominante secundaria busca un acorde mayor con séptima menor, con una nota alterada ajena a la tonalidad, que resuelve descendiendo su fundamental una quinta. Si no resuelve en su tónica, se anota entre paréntesis con una flecha.",
+        html: `<div class="cap-kicker">Cómo reconocerla</div>
+          <h2 class="cap-h2">Tres señales</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("1 · Estructura", "Acorde <strong>mayor con 7.ª menor</strong>.", "gold", 0)}
+            ${card("2 · Alteración", "Contiene una nota <strong>alterada ajena</strong> a la tonalidad.", "red", 1)}
+            ${card("3 · Resolución", "Su fundamental <strong>desciende una quinta</strong> hacia su tónica.", "green", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">Si no resuelve en su tónica: <strong>(D7 → …)</strong> entre paréntesis, indicando la resolución frustrada.</p>`,
+        cues: [{ at: 4.8, kind: "progress", chords: [["A2", "C#4", "E4", "G4"], ["D3", "F3", "A3", "C4"]], each: 1.3, dur: 1.15, vel: 0.4 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L5 · El napolitano y las tríadas rebajadas                            */
+  /* ---------------------------------------------------------------------- */
+  C.m4l5 = {
+    id: "m4l5", kicker: "Módulo 04",
+    title: "El napolitano y las tríadas rebajadas",
+    subtitle: "sII♭ (sexta napolitana), tVI♭ y tIII♭: cromatismo modal con color subdominante.",
+    scenes: [
+      {
+        id: "m4l5-01",
+        caption: "Napolitano sII♭: Re♭–Fa–La♭ en Do; tríada mayor sobre el II rebajado, igual en mayor y menor.",
+        narrate: "El acorde napolitano es una tríada mayor construida sobre el segundo grado rebajado. En Do, sea mayor o menor, es Re bemol, Fa, La bemol. Tiene función de subdominante menor y da un color oscuro y expresivo.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 05</div>
+          <h1 class="cap-h1">El napolitano<br><em>y las tríadas rebajadas</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Un acorde mayor sobre el II rebajado: Re♭–Fa–La♭ en Do, en modo mayor o menor.</p>
+          <div class="cap-grid two" style="margin-top:14px">
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>sII♭</h3><p>Re♭–Fa–La♭. Función de <strong>subdominante menor</strong>.</p></div>
+            <div class="cap-card red cap-anim" style="--i:3"><h3>Color</h3><p>Oscuro, expresivo, dramático: Barroco, Clasicismo y Romanticismo.</p></div>
+          </div>`,
+        cues: [{ at: 5.0, kind: "chord", notes: ["Db3", "F3", "Ab3"], dur: 1.8, vel: 0.4 }]
+      },
+      {
+        id: "m4l5-02",
+        caption: "Sexta napolitana: sII♭6 (Fa en el bajo, 3.ª duplicada). Fa↑Sol; Re♭↓Si; La♭↓Sol.",
+        narrate: "Su forma habitual es la sexta napolitana: el bajo lleva Fa y se duplica la tercera. La resolución convencional va a la dominante: el bajo sube por segunda de Fa a Sol, el Re bemol desciende una tercera disminuida a Si, la sensible de Sol, y el La bemol baja a Sol.",
+        html: `<div class="cap-kicker">La sexta napolitana</div>
+          <h2 class="cap-h2">sII♭6: Fa en el bajo</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Bajo", "<strong>Fa → Sol</strong> por segunda ascendente.", "gold", 0)}
+            ${card("Re♭", "Baja una 3.ª disminuida a <strong>Si</strong>, la sensible.", "red", 1)}
+            ${card("La♭ y Fa", "La♭ baja a <strong>Sol</strong>; Fa se mantiene.", "green", 2)}
+          </div>
+          <div class="cap-row center" style="margin-top:10px">${pill("Re♭–Fa–La♭", "gold")}${pill("con Fa en el bajo", "green")}${pill("→ Sol mayor", "red")}</div>`
+      },
+      {
+        id: "m4l5-03",
+        caption: "Do menor: t – sII♭6 – D – t. Fa–Re♭–Fa–La♭ → Sol–Si–Re–Sol; suena igual en Do mayor.",
+        narrate: "Escucha el napolitano en Do menor: tónica menor, sexta napolitana, dominante y tónica. El bajo camina Fa, Sol; el Re bemol baja a Si, el La bemol baja a Sol y el Fa se mantiene como nota común. El mismo acorde suena igual en Do mayor.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Napolitano en Do menor</h2>
+          <div style="margin-top:10px">${staffBox(0, "Sexta napolitana en Do menor: t – sII♭6 – D – t")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("t", "gold")}${pill("sII♭6", "gold")}${pill("D", "red")}${pill("t", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: -3, events: [
+          { n: ["C3", "Eb3", "G3", "C4"], l: "t", s: "Do menor" },
+          { n: ["F3", "Db4", "F4", "Ab4"], l: "sII♭6", s: "Fa en el bajo" },
+          { n: ["G3", "B3", "D4", "G4"], l: "D", s: "Sol mayor" },
+          { n: ["C3", "Eb3", "G3", "C4"], l: "t", s: "Do menor" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.35, dur: 1.2, vel: 0.44 }]
+      },
+      {
+        id: "m4l5-04",
+        caption: "Tríadas rebajadas prestadas del modo menor: tVI♭ (La♭–Do–Mi♭) y tIII♭ (Mi♭–Sol–Si♭).",
+        narrate: "Además del napolitano, Lárez estudia dos tríadas mayores rebajadas, tomadas del modo menor homónimo: La bemol, Do, Mi bemol, el sexto grado rebajado, y Mi bemol, Sol, Si bemol, el tercero rebajado. Funcionan como tónicas menores prestadas y enriquecen el color modal.",
+        html: `<div class="cap-kicker">Tríadas rebajadas</div>
+          <h2 class="cap-h2">Prestadas del modo menor</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>tVI♭ · La♭–Do–Mi♭</h3><p>Tríada mayor sobre el sexto rebajado. Tónica menor prestada; suele resolver a <strong>s</strong> (Fa menor), D o t.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>tIII♭ · Mi♭–Sol–Si♭</h3><p>Tríada mayor sobre el tercero rebajado. Tónica menor prestada; suele resolver a s, tVI♭ o D.</p></div>
+          </div>
+          <p class="cap-text cap-anim" style="--i:2;margin-top:10px">El <strong>cromatismo modal</strong> cambia la nota en la misma voz para evitar falsas relaciones.</p>`
+      },
+      {
+        id: "m4l5-05",
+        caption: "Napolitano: color subdominante y dramático. tVI♭ y tIII♭ amplían la tónica sin salir del centro.",
+        narrate: "El napolitano aparece ya en el Barroco y se vuelve un recurso expresivo central del Clasicismo y el Romanticismo, como en la Patética de Beethoven o en Chopin. Las tríadas rebajadas amplían la tónica y la subdominante sin salir del centro tonal.",
+        html: `<div class="cap-kicker">Un color para cada época</div>
+          <h2 class="cap-h2">Expresión y amplitud tonal</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card gold cap-anim" style="--i:0"><h3>Napolitano</h3><p>Color subdominante y dramático: de Bach a Beethoven y Chopin.</p></div>
+            <div class="cap-card green cap-anim" style="--i:1"><h3>Rebajadas</h3><p>tVI♭ y tIII♭ amplían la tónica y la subdominante con color modal.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l5-06",
+        caption: "Cromatismo en la misma voz; evita falsas relaciones y quintas paralelas al resolver.",
+        narrate: "Recuerda: en todo cambio cromático, mueve la nota alterada en la misma voz para evitar falsas relaciones cromáticas, y cuida las quintas paralelas al resolver el napolitano. El color es valioso solo si la conducción de voces es limpia.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Cromatismo con buenas voces</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Misma voz", "El semitono cambia dentro de la misma voz.", "gold", 0)}
+            ${card("Sin falsas relaciones", "Evita que el cromatismo salte de una voz a otra.", "green", 1)}
+            ${card("Sin paralelas", "Cuida las quintas al resolver el napolitano.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C3", "Eb3", "G3", "C4"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L6 · Sextas aumentadas y otros acordes cromáticos (ESPECIAL)          */
+  /* ---------------------------------------------------------------------- */
+  C.m4l6 = {
+    id: "m4l6", kicker: "Módulo 04", destacada: true,
+    title: "Sextas aumentadas y otros acordes cromáticos",
+    subtitle: "Italiana, francesa y alemana; supertónica y submediante elevadas.",
+    scenes: [
+      {
+        id: "m4l6-01",
+        caption: "La sexta aumentada nace del VI♭ y el ♯IV: La♭ y Fa♯ tienden a Sol.",
+        narrate: "La sexta aumentada nace del encuentro entre el sexto grado rebajado, La bemol, y el cuarto grado elevado, Fa sostenido. Entre ellos hay tres tonos: una disonancia que se abre hacia la dominante.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 06</div>
+          <h1 class="cap-h1">Sextas aumentadas:<br><em>la disonancia que se abre</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">La♭ y Fa♯ se separan hasta una octava de Sol: la tensión se resuelve ensanchándose.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("VI♭: La♭", "red")}${pill("♯IV: Fa♯", "gold")}${pill("→ Sol", "green")}</div>`,
+        cues: [{ at: 5.2, kind: "chord", notes: ["Ab4", "C5", "F#5"], dur: 1.9, vel: 0.42 }]
+      },
+      {
+        id: "m4l6-02",
+        caption: "La♭ ↓ Sol y Fa♯ ↑ Sol: la sexta aumentada se abre en octava sobre la dominante.",
+        narrate: "Escucha cómo La bemol y Fa sostenido se separan: La bemol baja a Sol y Fa sostenido sube a Sol. Las dos notas se abren en una octava. Esa apertura es el gesto de la sexta aumentada: una tensión que se resuelve ensanchándose sobre la dominante.",
+        html: `<div class="cap-showcase cap-anim step-notes" style="--i:0">
+          <div class="cap-show-head"><span class="cap-show-tag">Animación especial</span><span class="cap-show-title">La sexta aumentada se abre en octava</span></div>
+          <div class="cap-track" aria-hidden="true">
+            <div class="cap-track-axis"></div>
+            <div class="cap-acc-note note-ab"><span class="cap-note-pre">La♭<small>VI♭</small></span><span class="cap-note-alt">Sol<small>5.ª</small></span></div>
+            <div class="cap-acc-note note-fs"><span class="cap-note-pre">Fa♯<small>♯IV</small></span><span class="cap-note-alt">Sol<small>5.ª</small></span></div>
+            <div class="cap-acc-arrow arrow-ab">↓</div>
+            <div class="cap-acc-arrow arrow-fs">↑</div>
+          </div>
+          <div class="cap-acc-badge"><span class="cap-badge-pre">6.ª aumentada · 3 tonos</span><span class="cap-badge-post">Octava · Sol–Sol</span></div>
+          <div class="cap-show-foot"><span>La♭ → Sol</span><span class="cap-show-plus">+</span><span>Fa♯ → Sol</span><span class="cap-show-eq">=</span><span class="cap-show-out">octava</span></div>
+        </div>`,
+        steps: [{ at: 0.8, add: "step-notes" }, { at: 4.9, add: "step-tritone" }, { at: 8.8, add: "step-resolve" }, { at: 11.4, add: "step-arrive" }]
+      },
+      {
+        id: "m4l6-03",
+        caption: "Italiana: La♭–Do–Fa♯ · Francesa: +Re · Alemana: +Mi♭ (enarmónica de La♭7).",
+        narrate: "Hay tres formas clásicas: la italiana, La bemol, Do, Fa sostenido; la francesa añade Re; y la alemana añade Mi bemol. La alemana es enarmónica de una séptima de dominante, La bemol séptima, y puede reinterpretarse para modular.",
+        html: `<div class="cap-kicker">Tres formas clásicas</div>
+          <h2 class="cap-h2">Italiana, francesa y alemana</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Italiana", "<strong>La♭–Do–Fa♯</strong><br>Tres notas.", "gold", 0)}
+            ${card("Francesa", "<strong>La♭–Do–Re–Fa♯</strong><br>Añade Re.", "green", 1)}
+            ${card("Alemana", "<strong>La♭–Do–Mi♭–Fa♯</strong><br>Añade Mi♭; enarmónica de La♭7.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La alemana contiene una <strong>séptima de dominante encubierta</strong>: por eso puede reinterpretarse y modular.</p>`
+      },
+      {
+        id: "m4l6-04",
+        caption: "Italiana, francesa y alemana → Sol: La♭↓Sol, Fa♯↑Sol; Mi♭↓Re en la alemana.",
+        narrate: "Escucha las tres variantes: italiana, francesa y alemana, cada una resolviendo en la dominante, Sol mayor. La bemol baja siempre a Sol y Fa sostenido sube a Sol; Do permanece como nota común en la italiana y la francesa, y en la alemana Mi bemol baja a Re.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Escucha y mira</div>
+          <h2 class="cap-h2">Las tres resuelven en la dominante</h2>
+          <div style="margin-top:10px">${staffBox(0, "Sextas aumentadas: italiana, francesa y alemana → Sol")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("La♭ ↓ Sol", "gold")}${pill("Fa♯ ↑ Sol", "red")}${pill("Mi♭ ↓ Re", "green")}</div>
+        </div>`,
+        staff: [{ clef: "treble", key: 0, events: [
+          { n: ["Ab4", "C5", "F#5"], l: "It.", s: "La♭–Do–Fa♯" },
+          { n: ["G4", "B4", "D5", "G5"], l: "D", s: "Sol" },
+          { n: ["Ab4", "C5", "D5", "F#5"], l: "Fr.", s: "+Re" },
+          { n: ["G4", "B4", "D5", "G5"], l: "D", s: "Sol" },
+          { n: ["Ab4", "C5", "Eb5", "F#5"], l: "Al.", s: "+Mi♭" },
+          { n: ["G4", "B4", "D5", "G5"], l: "D", s: "Sol" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.15, dur: 1.0, vel: 0.43 }]
+      },
+      {
+        id: "m4l6-05",
+        caption: "II♯ = V/V (Re→Sol) · VI♯ = V/ii (La→Re m) · III♯ = V/vi (Mi→La m).",
+        narrate: "Piston estudia también los acordes de supertónica y submediante elevadas: Re mayor es la dominante de Sol; La mayor, la dominante de Re menor; Mi mayor, la dominante de La menor. Son dominantes secundarias alteradas cromáticamente.",
+        html: `<div class="cap-kicker">Supertónica y submediante elevadas</div>
+          <h2 class="cap-h2">Dominantes secundarias con otra piel</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("II♯ · (D)D = V/V", "Re–Fa♯–La (o Re7).<br><strong>Resuelve en Sol mayor.</strong>", "gold", 0)}
+            ${card("VI♯ · (D)SII = V/ii", "La–Do♯–Mi (o La7).<br><strong>Resuelve en Re menor.</strong>", "green", 1)}
+            ${card("III♯ · (D)TVI = V/vi", "Mi–Sol♯–Si (o Mi7).<br><strong>Resuelve en La menor.</strong>", "red", 2)}
+          </div>`
+      },
+      {
+        id: "m4l6-06",
+        caption: "El cromatismo tiene dirección: cada nota alterada resuelve por semitono; abre modulaciones enarmónicas.",
+        narrate: "Junto a las sextas aumentadas y las dominantes secundarias existen dominantes con quinta alterada y otros acordes cromáticos. Todos amplían la tonalidad y hacen posibles modulaciones enarmónicas. Escucha el intervalo, busca hacia dónde tiende cada nota y conduce las voces por semitono.",
+        html: `<div class="cap-kicker">Cromatismo con dirección</div>
+          <h2 class="cap-h2">Hacia dónde va cada nota</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Escucha", "La 6.ª aumentada suena como una 7.ª menor amplia e inestable.", "gold", 0)}
+            ${card("Resuelve", "La♭↓Sol y Fa♯↑Sol: se abre en octava.", "green", 1)}
+            ${card("Reinterpreta", "La alemana es enarmónica de La♭7: puerta a modulaciones.", "red", 2)}
+          </div>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["G4", "B4", "D5", "G5"], dur: 1.8, vel: 0.38 }]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /*  M4L7 · Taller de tonalidad ensanchada: análisis y práctica              */
+  /* ---------------------------------------------------------------------- */
+  C.m4l7 = {
+    id: "m4l7", kicker: "Módulo 04",
+    title: "Taller de tonalidad ensanchada: análisis y práctica",
+    subtitle: "Integrar secundarias, dominantes, napolitano y sextas aumentadas en el análisis.",
+    scenes: [
+      {
+        id: "m4l7-01",
+        caption: "Mapa de recursos: tríadas secundarias, dominantes/subdominantes secundarias, secuencias, napolitano y sextas aumentadas.",
+        narrate: "Antes de analizar, recuerda el mapa de recursos de la tonalidad ensanchada: tríadas secundarias que sustituyen funciones, dominantes y subdominantes secundarias que tonicizan grados, secuencias, napolitano y sextas aumentadas.",
+        html: `<div class="cap-kicker">Tonalidad ensanchada · Cápsula 07</div>
+          <h1 class="cap-h1">Taller de tonalidad<br><em>ensanchada</em></h1>
+          <p class="cap-lead cap-anim" style="--i:1">Integrar los recursos por función y resolución, no como una lista de acordes.</p>
+          <div class="cap-row center" style="margin-top:14px">${pill("Secundarias", "green")}${pill("Dominantes 2.ª", "gold")}${pill("Secuencias", "green")}${pill("Napolitano", "red")}${pill("6.ª aumentada", "gold")}</div>`
+      },
+      {
+        id: "m4l7-02",
+        caption: "Tonicización: dominante secundaria + tónica pasajera. Intercambio modal: acorde prestado. Modulación: nueva tonalidad confirmada.",
+        narrate: "Distingue tres cosas: la tonicización presenta una dominante secundaria y una tónica pasajera, sin cambiar de centro; el intercambio modal toma acordes prestados del modo homónimo; y la modulación confirma una nueva tonalidad con cadencia y organización.",
+        html: `<div class="cap-kicker">Tres conceptos</div>
+          <h2 class="cap-h2">Tonicizar, prestar, modular</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Tonicización", "Dominante secundaria + tónica pasajera; el centro no cambia.", "gold", 0)}
+            ${card("Intercambio modal", "Acorde prestado del modo homónimo: sII♭, tVI♭, tIII♭.", "green", 1)}
+            ${card("Modulación", "Nueva tonalidad confirmada por cadencia y sección.", "red", 2)}
+          </div>`
+      },
+      {
+        id: "m4l7-03",
+        caption: "Método en 5 pasos: tonalidad → esqueleto diatónico → cromatismos → clasificación → efecto global.",
+        narrate: "Aplica este método: primero identifica la tonalidad de partida y de llegada; marca el esqueleto diatónico y las funciones; localiza alteraciones, tritonos y acordes extraños; clasifícalos como secundaria, napolitano, sexta aumentada o préstamo; y decide si hay simple tonicización o modulación.",
+        html: `<div class="cap-kicker">Método en cinco pasos</div>
+          <h2 class="cap-h2">Analizar una frase cromática</h2>
+          <div class="cap-grid four" style="margin-top:12px">
+            ${card("1 · Tonalidad", "Partida y llegada: tónica, armadura y cadencias.", "gold", 0)}
+            ${card("2 · Esqueleto", "Marca los acordes diatónicos y su función T/S/D.", "gold", 1)}
+            ${card("3 · Cromatismos", "Localiza alteraciones, tritonos y acordes extraños.", "green", 2)}
+            ${card("4 · Clasifica", "Secundaria, napolitano, 6.ª aumentada, préstamo…", "green", 3)}
+            ${card("5 · Efecto", "¿Tonicización simple o modulación confirmada?", "red", 4)}
+          </div>`
+      },
+      {
+        id: "m4l7-04",
+        caption: "I – V7/II – II – N6 – V7 – I: tonicización, napolitano y cadencia final.",
+        narrate: "Mira esta frase cromática en Do mayor: tónica, La séptima como dominante del segundo grado, Re menor séptima, el napolitano en primera inversión, Sol séptima y tónica. La dominante secundaria conduce a Re menor; el napolitano aporta color subdominante; y Sol séptima resuelve en Do.",
+        html: `<div class="cap-col">
+          <div class="cap-kicker">Frase cromática en Do mayor</div>
+          <h2 class="cap-h2">I – V7/II – II – N6 – V7 – I</h2>
+          <div style="margin-top:10px">${staffBox(0, "Frase cromática en Do mayor")}</div>
+          <div class="cap-row center" style="margin-top:10px">${pill("I", "gold")}${pill("V7/II", "red")}${pill("II", "green")}${pill("N6", "gold")}${pill("V7", "red")}${pill("I", "gold")}</div>
+        </div>`,
+        staff: [{ clef: "grand", key: 0, events: [
+          { n: ["C3", "G3", "E4", "C5"], l: "I", s: "Do mayor" },
+          { n: ["A2", "G3", "C#4", "E4"], l: "V7/II", s: "La7" },
+          { n: ["D3", "F3", "A3", "C4"], l: "II", s: "Re−7" },
+          { n: ["F3", "Ab3", "Db4", "F4"], l: "N6", s: "Re♭/Fa" },
+          { n: ["G2", "B3", "D4", "F4"], l: "V7", s: "Sol7" },
+          { n: ["C3", "G3", "E4", "C5"], l: "I", s: "Do" }
+        ] }],
+        cues: [{ at: 1.9, kind: "staff", slot: 0, each: 1.12, dur: 1.0, vel: 0.43 }]
+      },
+      {
+        id: "m4l7-05",
+        caption: "Errores: analizar solo por el bajo, confundir D7 con 6.ª alemana, mala ortografía, cromatismo sin dirección.",
+        narrate: "Errores frecuentes: analizar solo por la nota del bajo sin leer el acorde completo; confundir una dominante séptima con una sexta alemana por enarmonía; no distinguir una nota extraña de un acorde alterado; o no justificar hacia dónde tiende cada alteración.",
+        html: `<div class="cap-kicker">Errores frecuentes</div>
+          <h2 class="cap-h2">Lo que conviene evitar</h2>
+          <div class="cap-grid two" style="margin-top:12px">
+            <div class="cap-card red cap-anim" style="--i:0"><h3>Leer solo el bajo</h3><p>Un mismo bajo puede sostener acordes distintos: lee el acorde completo.</p></div>
+            <div class="cap-card red cap-anim" style="--i:1"><h3>Confundir por enarmonía</h3><p>Sol7 y La♭–Do–Mi♭–Fa♯ suenan igual, pero se escriben y resuelven distinto.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:2"><h3>Mala ortografía</h3><p>Sol♭ en lugar de Fa♯ cuando la nota debe ascender.</p></div>
+            <div class="cap-card gold cap-anim" style="--i:3"><h3>Cromatismo sin dirección</h3><p>Si todo es excepcional, nada se percibe como excepcional.</p></div>
+          </div>`
+      },
+      {
+        id: "m4l7-06",
+        caption: "Cromatismo con dirección: resuelve por semitono, cuida ortografía y conducción; integra por función.",
+        narrate: "El oído tolera el cromatismo cuando percibe hacia dónde va. Cada nota alterada debe resolver por semitono o formar parte de un acorde con dirección clara. La ortografía y la conducción de voces son decisivas: integra los recursos por función, no como una lista de acordes.",
+        html: `<div class="cap-kicker">Para recordar</div>
+          <h2 class="cap-h2">Cromatismo con dirección</h2>
+          <div class="cap-grid three" style="margin-top:12px">
+            ${card("Dirección", "Cada alteración tiende a resolver por semitono.", "gold", 0)}
+            ${card("Ortografía", "Escribe la nota según su resolución y función.", "green", 1)}
+            ${card("Conducción", "Mueve el cromatismo en la misma voz; cuida las paralelas.", "red", 2)}
+          </div>
+          <p class="cap-text cap-anim" style="--i:3;margin-top:10px">La pregunta clave: <strong>¿qué función cumple este acorde en esta frase?</strong></p>`,
+        cues: [{ at: 4.8, kind: "chord", notes: ["C3", "G3", "E4", "C5"], dur: 1.8, vel: 0.38 }]
       }
     ]
   };
