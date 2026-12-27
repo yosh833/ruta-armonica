@@ -1,7 +1,7 @@
 /* ==========================================================================
    Ruta Armónica · Cápsulas animadas nativas
-   Módulos 00–10 · Fundamentos, Armonía, Frase, Expansión, Tonalidad ensanchada, Acordes extendidos,
-   contrapunto modal, Taller de contrapunto severo y Armonía tardorromántica
+   Módulos 00–10 y 23–25 · Curso general de armonía, contrapunto y análisis + itinerario de guitarra clásica
+   (instrumento, repertorio y composición por estilos)
    Cada escena tiene: id (para el audio de narración), caption, narrate,
    html, staff opcional, cues de audio opcionales y steps opcionales
    (clases CSS que el motor añade a la escena en un segundo indicado).
@@ -6560,6 +6560,4500 @@
         cues: [
           { at: 1.8, kind: "staff", slot: 0, beat: 0.36, vel: 0.44 },
           { at: 5.0, kind: "staff", slot: 1, beat: 0.36, vel: 0.44 }
+        ]
+      }
+    ]
+  };
+
+  /* M23L1 · El instrumento y su lectura */
+  C.m23l1 = {
+    "id": "m23l1",
+    "kicker": "Módulo 23",
+    "title": "El instrumento y su lectura",
+    "subtitle": "Afinación, registro 8vb, cuerdas al aire, posiciones y cejilla.",
+    "scenes": [
+      {
+        "id": "m23l1-01",
+        "caption": "Aula: la afinación de la guitarra, su registro real y su escritura una octava más aguda.",
+        "narrate": "Bienvenidos al aula de guitarra. Hoy empezamos por el mapa del instrumento: las seis cuerdas, su afinación real y la convención de escribir una octava más agudo. Sin este mapa, la armonía en el mástil se vuelve un terreno confuso.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 01</div><div class=\"cb-title\">El instrumento y su lectura</div><p class=\"cb-text\">Afinación, registro 8vb, cuerdas al aire y posiciones.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Afinación real</div><ul class=\"cb-list\"><li>6.ª Mi2 · 5.ª La2 · 4.ª Re3</li><li>3.ª Sol3 · 2.ª Si3 · 1.ª Mi4</li><li>Se escribe una octava más agudo.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">La clave</div><div class=\"cb-chips\"><span class=\"cb-chip\">Escrita: Mi3–La3–Re4–Sol4–Si4–Mi5</span><span class=\"cb-chip\">Real: una 8.ª más grave</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">6 cuerdas</span><span class=\"cap-pill green\">8vb</span><span class=\"cap-pill red\">p–i–m–a</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.2,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l1-02",
+        "caption": "Las seis cuerdas al aire: Mi3–La3–Re4–Sol4–Si4–Mi5 escritas; Mi2–La2–Re3–Sol3–Si3–Mi4 reales.",
+        "narrate": "Escucha las seis cuerdas al aire. De grave a aguda son Mi, La, Re, Sol, Si y Mi. En la partitura aparecen como Mi3, La3, Re4, Sol4, Si4 y Mi5, pero suenan una octava más grave. Memoriza su timbre y su nombre: serán tu referencia para leer cualquier acorde.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Las seis cuerdas al aire</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Notación escrita; entre paréntesis, el sonido real.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cuerdas 6.ª a 1.ª</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Sol–La–Re–Sol</span><span class=\"cap-pill green\">Si–Mi agudo</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3"
+                ],
+                "l": "6.ª",
+                "s": "Mi2"
+              },
+              {
+                "n": [
+                  "A3"
+                ],
+                "l": "5.ª",
+                "s": "La2"
+              },
+              {
+                "n": [
+                  "D4"
+                ],
+                "l": "4.ª",
+                "s": "Re3"
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "l": "3.ª",
+                "s": "Sol3"
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "l": "2.ª",
+                "s": "Si3"
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "l": "1.ª",
+                "s": "Mi4"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 0.42,
+            "dur": 0.46,
+            "vel": 0.42
+          }
+        ]
+      },
+      {
+        "id": "m23l1-03",
+        "caption": "La guitarra suena una octava más grave que lo escrito: Do4 escrito suena Do3.",
+        "narrate": "La guitarra se lee en clave de sol, pero suena una octava más grave. El Do central que ves en el pentagrama suena como Do3. Para el análisis armónico la función no cambia, pero para el registro y el timbre sí: un bajo escrito Mi3 suena Mi2 y pesa mucho más de lo que la partitura sugiere.",
+        "html": "<div class=\"cap-kicker\">Lectura</div><h2 class=\"cap-h2\">Lo que ves y lo que suena</h2><p class=\"cap-lead cap-anim\" style=\"--i:1;margin-bottom:10px\">La guitarra es un instrumento transpositor: suena una octava más grave que la partitura.</p><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Lo que ves</h3><p>Clave de sol. El Do central escrito (Do4) está en la línea adicional inferior.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Lo que suena</h3><p>Ese Do4 suena como <strong>Do3</strong>, una octava más grave.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Consecuencia</h3><p>Los bajos escritos Mi3–La3 suenan Mi2–La2; no cambies el nombre de la nota al analizar.</p></div></div>"
+      },
+      {
+        "id": "m23l1-04",
+        "caption": "Do mayor en primera posición: Do4–Mi4–Sol4–Do5–Mi5, con cuerdas 5.ª a 1.ª.",
+        "narrate": "Mira el Do mayor abierto en la guitarra. La quinta cuerda pisada en el traste tres da Do; la cuarta en el dos, Mi; la tercera al aire, Sol; la segunda en el uno, Do; y la primera al aire, Mi. Las notas se duplican en distintas octavas y el acorde llena las seis cuerdas.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Do mayor en primera posición</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Cuerdas 5.ª a 1.ª: Do4–Mi4–Sol4–Do5–Mi5.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Do mayor abierto</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">5.ª traste 3: Do4</span><span class=\"cap-pill green\">3.ª al aire: Sol4</span><span class=\"cap-pill red\">2.ª traste 1: Do5</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5",
+                  "E5"
+                ],
+                "l": "Do mayor",
+                "s": "5.ª–1.ª: 3·2·0·1·0"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.9,
+            "dur": 1.6,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l1-05",
+        "caption": "La cejilla transporta la afinación y la forma: cambia la tonalidad y el timbre.",
+        "narrate": "La cejilla eleva todas las cuerdas. Si colocas la cejilla en el traste tres y tocas la forma de Mi mayor, suena Sol mayor: has transportado tres semitonos manteniendo la digitación. Es un recurso de transposición y de timbre; en la guitarra clásica se usa con moderación.",
+        "html": "<div class=\"cap-kicker\">Cejilla y transporte</div><h2 class=\"cap-h2\">Tres ideas sobre la cejilla</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Transporta</h3><p>Colocada en el traste k, todo suena k semitonos más agudo.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Misma forma</h3><p>Se lee como si la guitarra estuviera al aire y se toca con las mismas formas.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Timbre</h3><p>Cuerdas más tensas y brillantes: cambia el color, no solo la altura.</p></div></div>"
+      },
+      {
+        "id": "m23l1-06",
+        "caption": "Aula: resumen del mástil, la octava escrita y los dedos de ambas manos.",
+        "narrate": "En resumen: la guitarra suena una octava más grave de lo que se escribe; las cuerdas van de Mi grave a Mi agudo; la mano izquierda usa los dedos uno a cuatro y la derecha p, i, m, a. La cejilla transporta la afinación y la forma. Localiza esas notas en tu mástil antes de seguir.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">El mapa del mástil</div><ul class=\"cb-list\"><li>Escrita 8vb: Do4 suena Do3.</li><li>Cuerdas: Mi–La–Re–Sol–Si–Mi.</li><li>Dedos: 1–4 y p–i–m–a.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Localiza</div><div class=\"cb-chips\"><span class=\"cb-chip\">5.ª traste 3 = Do4</span><span class=\"cb-chip\">3.ª al aire = Sol4</span><span class=\"cb-chip\">2.ª traste 1 = Do5</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">8vb</span><span class=\"cap-pill green\">5.ª traste 3 = Do4</span><span class=\"cap-pill red\">Cejilla = transporte</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L2 · La textura guitarrística: melodía, bajo y voces internas */
+  C.m23l2 = {
+    "id": "m23l2",
+    "kicker": "Módulo 23",
+    "title": "La textura guitarrística: melodía, bajo y voces internas",
+    "subtitle": "Leer polifonía en un pentagrama y repartir las voces entre las cuerdas.",
+    "scenes": [
+      {
+        "id": "m23l2-01",
+        "caption": "Aula: melodía, bajo y voces internas en un solo pentagrama.",
+        "narrate": "En la guitarra la armonía casi nunca se oye solo en bloques: se reparte entre melodía, bajo y voces internas. Leer esa polifonía es el segundo paso. Antes de analizar funciones, identifica quién canta, quién sostiene el bajo y quién rellena.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 02</div><div class=\"cb-title\">La textura guitarrística</div><p class=\"cb-text\">Un instrumento, varias voces: melodía, bajo y relleno.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tres capas</div><ul class=\"cb-list\"><li><strong>Melodía</strong>: voz superior, la que se recuerda.</li><li><strong>Bajo</strong>: fundamenta e inversión.</li><li><strong>Voces internas</strong>: completan el color.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Un solo pentagrama</div><div class=\"cb-chips\"><span class=\"cb-chip\">Plicas arriba: voces agudas</span><span class=\"cb-chip\">Plicas abajo: bajo</span><span class=\"cb-chip\">Ritmos distintos conviven</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Bajo</span><span class=\"cap-pill red\">Voces internas</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l2-02",
+        "caption": "Dos voces sobre el papel: melodía Mi5–Re5–Do5 y bajo Do4–Si3–Do4.",
+        "narrate": "Mira dos voces escritas en un mismo pentagrama. La superior canta Mi, Re, Do; el bajo hace Do, Si, Do. Son dos líneas con ritmo y contorno propios. La armonía surge de su encuentro: tónica, primera inversión de la dominante y tónica.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Dos voces: melodía y bajo</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La melodía desciende Mi5–Re5–Do5 sobre un bajo Do4–Si3–Do4.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Melodía + bajo</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Melodía: Mi–Re–Do</span><span class=\"cap-pill green\">Bajo: Do–Si–Do</span><span class=\"cap-pill red\">Dos líneas reales</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E5"
+                ],
+                "l": "T",
+                "s": "bajo Do + mel. Mi"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D5"
+                ],
+                "l": "V6",
+                "s": "bajo Si + mel. Re"
+              },
+              {
+                "n": [
+                  "C4",
+                  "C5"
+                ],
+                "l": "T",
+                "s": "bajo Do + mel. Do"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.5,
+            "dur": 1.3,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l2-03",
+        "caption": "Arpegio de La menor en corcheas: el acorde se presenta nota a nota.",
+        "narrate": "El arpegio presenta un acorde nota a nota. El pulgar sostiene La en el bajo y los dedos índice, medio y anular dibujan las demás notas. La armonía es la misma que un La menor en bloque, pero el oyente la reconstruye en el tiempo y la música gana flujo.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Un acorde desplegado en arpegio</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La menor: La3–Mi4–La4–Do5–Mi5–Do5–La4–Mi4 en corcheas.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Arpegio de La menor</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Pulgar: La3</span><span class=\"cap-pill green\">i–m–a: resto</span><span class=\"cap-pill red\">Misma armonía</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1"
+            ],
+            "events": [
+              {
+                "n": [
+                  "A3"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l2-04",
+        "caption": "Bloque, arpegio y campanella: tres maneras de presentar la misma armonía.",
+        "narrate": "Un mismo acorde puede sonar en bloque, en arpegio o en campanella. El bloque es vertical y contundente; el arpegio es horizontal y fluido; la campanella deja resonar las notas y crea un halo polifónico. El análisis debe reconocer la función por debajo de la textura.",
+        "html": "<div class=\"cap-kicker\">Texturas</div><h2 class=\"cap-h2\">Bloque, arpegio y campanella</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bloque</h3><p>Las notas suenan a la vez. Claro y rotundo; exige atacar varias cuerdas juntas.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Arpegio</h3><p>Las notas suenan sucesivamente. Flujo y continuidad bajo la melodía.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Campanella</h3><p>La línea aprovecha cuerdas al aire y notas que quedan resonando como campanas.</p></div></div>"
+      },
+      {
+        "id": "m23l2-05",
+        "caption": "Repartir un acorde entre seis cuerdas implica decidir duplicaciones, omisiones, registro y espacio.",
+        "narrate": "Al repartir un acorde entre seis cuerdas decides qué nota lleva cada una: el bajo suele ir en quinta o sexta; la melodía, en primera o segunda; las internas, en tercera y cuarta. Es frecuente duplicar fundamental o quinta y omitir la quinta antes que la tercera. El espacio entre voces cambia por completo el color.",
+        "html": "<div class=\"cap-kicker\">Repartir el acorde</div><h2 class=\"cap-h2\">Seis cuerdas, cuatro decisiones</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Duplicaciones</h3><p>En la guitarra es frecuente duplicar fundamental o quinta en otra octava; la sensible se evita en voces internas.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Omisiones</h3><p>Si faltan cuerdas o dedos, se omite la quinta antes que la tercera o la séptima.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Registro</h3><p>La melodía suele ir en 1.ª o 2.ª; el bajo en 5.ª o 6.ª; las internas en 3.ª y 4.ª.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Espacio</h3><p>Los acordes cerrados suenan compactos; los abiertos, transparentes.</p></div></div>"
+      },
+      {
+        "id": "m23l2-06",
+        "caption": "Aula: resumen de la textura guitarrística y del método para escucharla.",
+        "narrate": "En resumen: en la guitarra conviven melodía, bajo y voces internas; el arpegio, el bloque y la campanella son formas de presentarlas. Para estudiar un pasaje, toca primero el bajo, después la melodía y por último el conjunto. Así descubrirás qué voz sostiene la armonía y cuál la enriquece.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Una armonía, varias texturas</div><ul class=\"cb-list\"><li>Identifica melodía y bajo antes que el relleno.</li><li>El arpegio presenta la armonía en el tiempo.</li><li>La campanella vive de la resonancia.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Separa las voces</div><div class=\"cb-chips\"><span class=\"cb-chip\">Toca solo el bajo</span><span class=\"cb-chip\">Después la melodía</span><span class=\"cb-chip\">Por último, el conjunto</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo → melodía → conjunto</span><span class=\"cap-pill green\">Arpegio = tiempo</span><span class=\"cap-pill red\">Campanella = resonancia</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L3 · Tríadas, inversiones y voicings en el mástil */
+  C.m23l3 = {
+    "id": "m23l3",
+    "kicker": "Módulo 23",
+    "title": "Tríadas, inversiones y voicings en el mástil",
+    "subtitle": "Cerrado, abierto, drop 2 y drop 3; notas comunes y conducción.",
+    "scenes": [
+      {
+        "id": "m23l3-01",
+        "caption": "Aula: voicings cerrados, abiertos, drop 2 y drop 3 sobre grupos de cuerdas.",
+        "narrate": "Un mismo Do mayor tiene decenas de formas en la guitarra. En esta clase ordenamos esas formas: voicings cerrados, abiertos y los drops, construidos sobre grupos de cuerdas contiguas. Dominar el mapa de voicings permite conducir las voces con movimientos pequeños y elegir el color adecuado.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 03</div><div class=\"cb-title\">Tríadas y voicings en el mástil</div><p class=\"cb-text\">Un acorde, muchas formas: grupos de cuerdas y conducción.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Familias de voicings</div><ul class=\"cb-list\"><li><strong>Cerrado</strong>: notas próximas.</li><li><strong>Abierto</strong>: voces separadas.</li><li><strong>Drop 2 / Drop 3</strong>: una voz baja una octava.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Grupos de cuerdas</div><div class=\"cb-chips\"><span class=\"cb-chip\">6-5-4-3</span><span class=\"cb-chip\">5-4-3-2</span><span class=\"cb-chip\">4-3-2-1</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Grupos contiguos</span><span class=\"cap-pill green\">Notas comunes</span><span class=\"cap-pill red\">Mínimo movimiento</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l3-02",
+        "caption": "Do mayor en estado fundamental, primera y segunda inversión: cambia el bajo, no las notas.",
+        "narrate": "Escucha las tres posiciones de Do mayor. La fundamental lleva Do en el bajo; la primera inversión, Mi; la segunda, Sol. Las notas son las mismas; cambia la nota del bajo, el color y la estabilidad. En la guitarra se realizan sobre grupos de tres cuerdas contiguas, y la inversión se elige por la conducción.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Do mayor: fundamental y dos inversiones</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Mismas notas, distinto bajo.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Inversiones de Do mayor</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Do–Mi–Sol</span><span class=\"cap-pill green\">Mi–Sol–Do</span><span class=\"cap-pill red\">Sol–Do–Mi</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4"
+                ],
+                "l": "Fund.",
+                "s": "Do–Mi–Sol"
+              },
+              {
+                "n": [
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "1.ª inv.",
+                "s": "Mi–Sol–Do"
+              },
+              {
+                "n": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ],
+                "l": "2.ª inv.",
+                "s": "Sol–Do–Mi"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.4,
+            "dur": 1.2,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l3-03",
+        "caption": "Cmaj7 cerrado Do4–Mi4–Sol4–Si4 y su drop 2: Sol3–Do4–Mi4–Si4.",
+        "narrate": "Mira cómo se construye un drop 2. Partimos de un Do séptima mayor cerrado: Do, Mi, Sol, Si. La segunda voz desde arriba, Sol, baja una octava, y el acorde queda Sol, Do, Mi, Si. La armonía es la misma, pero el bajo es ahora la quinta y la textura gana apertura.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Do séptima mayor: cerrado y drop 2</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">El drop 2 baja una octava la segunda voz desde arriba.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cmaj7 cerrado → drop 2</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Cerrado: 2.ª justo</span><span class=\"cap-pill green\">Drop 2: Sol baja 8.ª</span><span class=\"cap-pill red\">Misma armonía</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "Cerrado",
+                "s": "Do–Mi–Sol–Si"
+              },
+              {
+                "n": [
+                  "G3",
+                  "C4",
+                  "E4",
+                  "B4"
+                ],
+                "l": "Drop 2",
+                "s": "Sol–Do–Mi–Si"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.7,
+            "dur": 1.45,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l3-04",
+        "caption": "Vocabulario de voicings: cerrado, abierto, drop 2 y drop 3.",
+        "narrate": "El vocabulario básico de voicings es sencillo. En posición cerrada las notas están próximas. En posición abierta se separan algunas voces. En el drop 2 se baja la segunda voz desde arriba; en el drop 3, la tercera. Cada reparto cambia el registro, la densidad y la facilidad de la digitación.",
+        "html": "<div class=\"cap-kicker\">Vocabulario</div><h2 class=\"cap-h2\">Cerrado, abierto, drop 2, drop 3</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Cerrado</h3><p>Las cuatro notas están lo más próximas posible, dentro de una octava.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Abierto</h3><p>Se separan las voces bajando una o dos notas una octava.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Drop 2 / Drop 3</h3><p>Baja una octava la 2.ª o la 3.ª voz desde arriba. Deja huecos característicos.</p></div></div>"
+      },
+      {
+        "id": "m23l3-05",
+        "caption": "Notas comunes y movimientos por grado conjunto: la base de la conducción en guitarra.",
+        "narrate": "Una buena conducción en la guitarra busca notas comunes entre acordes y mueve las demás por grado conjunto. Si una voz debe saltar, suele hacerlo el bajo o la melodía. Recuerda que una inversión no se elige solo por el cifrado: también por la forma que deja libres las cuerdas para el acorde siguiente.",
+        "html": "<div class=\"cap-kicker\">Conducción</div><h2 class=\"cap-h2\">Notas comunes y mínimos movimientos</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Nota común</h3><p>Entre acordes emparentados suele haber una o dos notas comunes. Mantenerlas en la misma cuerda estabiliza la mano y la escucha.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Grado conjunto</h3><p>Mover una voz por grado conjunto y dejar las demás quietas es la base de una conducción idiomática.</p></div></div>"
+      },
+      {
+        "id": "m23l3-06",
+        "caption": "Aula: resumen de voicings y conducción en el mástil.",
+        "narrate": "En resumen: los voicings se construyen sobre grupos de cuerdas contiguas; el drop 2 baja la segunda voz desde arriba y el drop 3 la tercera. La inversión cambia el bajo y el color, no las notas. Y la conducción busca notas comunes y movimientos pequeños para que la mano y el oído viajen juntos.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Voicings con criterio</div><ul class=\"cb-list\"><li>Grupos contiguos: 6-5-4-3, 5-4-3-2, 4-3-2-1.</li><li>Drop 2 baja la 2.ª voz; drop 3, la 3.ª.</li><li>Elige la inversión por el bajo y la conducción.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Construye</div><div class=\"cb-chips\"><span class=\"cb-chip\">Do mayor: 3 inversiones</span><span class=\"cb-chip\">Cmaj7: cerrado y drop 2</span><span class=\"cb-chip\">Enlaza Do → La menor</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Drop 2 = 2.ª voz</span><span class=\"cap-pill green\">Drop 3 = 3.ª voz</span><span class=\"cap-pill red\">Notas comunes</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L4 · Cadencias y fórmulas en la guitarra */
+  C.m23l4 = {
+    "id": "m23l4",
+    "kicker": "Módulo 23",
+    "title": "Cadencias y fórmulas en la guitarra",
+    "subtitle": "I–IV–V–I, ii–V–I, cadencia andaluza y cadencias básicas.",
+    "scenes": [
+      {
+        "id": "m23l4-01",
+        "caption": "Aula: cadencias principales y cadencia andaluza en la guitarra.",
+        "narrate": "Las cadencias son la puntuación del discurso y en la guitarra también un problema de digitación. En esta clase trabajamos las fórmulas más frecuentes: perfecta, plagal, rota, semicadencia y la cadencia andaluza. Recuerda: el bajo manda; si el bajo camina bien, la cadencia convence.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 04</div><div class=\"cb-title\">Cadencias y fórmulas</div><p class=\"cb-text\">La armonía como puntuación y como problema de digitación.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Cuatro cadencias</div><ul class=\"cb-list\"><li><strong>Perfecta</strong>: V → I.</li><li><strong>Plagal</strong>: IV → I.</li><li><strong>Rota</strong>: V → VI.</li><li><strong>Semicadencia</strong>: se detiene en V.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Y una fórmula española</div><div class=\"cb-chips\"><span class=\"cb-chip\">i – VII – VI – V</span><span class=\"cb-chip\">Bajo: La–Sol–Fa–Mi</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">V–I</span><span class=\"cap-pill green\">IV–I</span><span class=\"cap-pill red\">i–VII–VI–V</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l4-02",
+        "caption": "I–IV–V–I en Do mayor: Do común, enlace melódico y cadencia perfecta.",
+        "narrate": "Escucha la fórmula I–IV–V–I en Do mayor. Entre tónica y subdominante, el Do permanece en la soprano. De Fa a Sol no hay notas comunes: las voces superiores se mueven en sentido contrario al bajo. Y de Sol a Do, con ambos acordes fundamentales, la cadencia perfecta auténtica cierra la frase.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">I–IV–V–I en Do mayor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Do común en la soprano entre I y IV; IV→V melódico; V→I cadencia perfecta.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–IV–V–I</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">T → S: Do común</span><span class=\"cap-pill green\">S → D: contrario al bajo</span><span class=\"cap-pill red\">D → T: perfecta</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "T",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "F4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "S",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "D",
+                "s": "Sol mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "T",
+                "s": "Do mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l4-03",
+        "caption": "Cadencia andaluza i–VII–VI–V en La menor: el bajo desciende por grados y el V es mayor.",
+        "narrate": "Escucha la cadencia andaluza: La menor, Sol, Fa y Mi mayor. El bajo desciende La, Sol, Fa, Mi y el último acorde cambia a mayor con Sol sostenido, la sensible de La. Es una fórmula muy querida en la guitarra española; puede cerrar en La menor o dejar la frase suspendida.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cadencia andaluza en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–VII–VI–V con bajo descendente La–Sol–Fa–Mi.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i–VII–VI–V</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Bajo: La–Sol–Fa–Mi</span><span class=\"cap-pill green\">V mayor: Sol♯</span><span class=\"cap-pill red\">Color español</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "E4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "D4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "VII",
+                "s": "Sol mayor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "C4",
+                  "F4",
+                  "A4"
+                ],
+                "l": "VI",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G#4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l4-04",
+        "caption": "Cuatro cadencias: perfecta, plagal, rota y semicadencia.",
+        "narrate": "La cadencia perfecta auténtica cierra con V a I; la plagal, con IV a I, tiene un reposo más suave; la rota lleva la dominante a VI y deja la frase suspendida; la semicadencia se detiene en la dominante y pide continuación. En la guitarra, cada una pide un bajo y una posición distintos.",
+        "html": "<div class=\"cap-kicker\">Las cadencias</div><h2 class=\"cap-h2\">Puntuar la frase</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Perfecta auténtica</h3><p>V → I, ambos fundamentales y tónica en la voz superior.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Plagal</h3><p>IV → I: reposo más suave, muy frecuente en la guitarra.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Rota</h3><p>V → VI: la energía de la dominante se desvía.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Semicadencia</h3><p>Se suspende en V o IV y deja la frase abierta.</p></div></div>"
+      },
+      {
+        "id": "m23l4-05",
+        "caption": "Fórmulas de acompañamiento: I–vi–IV–V, ii–V–I y bajo caminante.",
+        "narrate": "Otras fórmulas útiles son I–vi–IV–V, muy usada en el acompañamiento; ii–V–I, con el bajo caminando Re–Sol–Do; y las progresiones con bajo descendente por grados, que dan sensación de movimiento continuo. Prueba cada una con posiciones abiertas y escucha cómo cambia el carácter.",
+        "html": "<div class=\"cap-kicker\">Más fórmulas</div><h2 class=\"cap-h2\">Para acompañar y variar</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>I–vi–IV–V</h3><p>Gira en torno a la tónica y su relativa; muy usada en acompañamiento y canción.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>ii–V–I</h3><p>El segundo grado conduce a la dominante y cierra; el bajo puede caminar Re–Sol–Do.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Bajo caminante</h3><p>I–V6–vi–iii–IV–I: el bajo desciende por grados y da continuidad.</p></div></div>"
+      },
+      {
+        "id": "m23l4-06",
+        "caption": "Aula: resumen de cadencias y fórmulas para guitarra.",
+        "narrate": "En resumen: la cadencia perfecta cierra con V–I, la plagal con IV–I y la semicadencia se queda en el V. La cadencia andaluza desciende i–VII–VI–V y debe su color al Sol sostenido del V mayor. Antes de escribir voicings, toca el bajo solo y comprueba que la línea tiene sentido y que la mano puede sostenerla.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Cadencias en el mástil</div><ul class=\"cb-list\"><li>Primero el bajo; después las voces.</li><li>La cadencia andaluza vive del bajo descendente.</li><li>La posición cambia el peso de la cadencia.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Toca y analiza</div><div class=\"cb-chips\"><span class=\"cb-chip\">I–IV–V–I en Do</span><span class=\"cb-chip\">i–VII–VI–V en La menor</span><span class=\"cb-chip\">ii–V–I con bajo Si–Sol–Do</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo primero</span><span class=\"cap-pill green\">i–VII–VI–V</span><span class=\"cap-pill red\">V–I = perfecta</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L5 · Séptimas y extensiones en la guitarra */
+  C.m23l5 = {
+    "id": "m23l5",
+    "kicker": "Módulo 23",
+    "title": "Séptimas y extensiones en la guitarra",
+    "subtitle": "D7 e inversiones, drop 2, novenas, decimoterceras y omisiones.",
+    "scenes": [
+      {
+        "id": "m23l5-01",
+        "caption": "Aula: séptimas, extensiones y omisiones en la guitarra.",
+        "narrate": "Las séptimas y extensiones son el pan cotidiano del guitarrista. Con seis cuerdas y cuatro dedos no se pueden tocar todas las notas de un acorde extendido, así que hay que saber qué se conserva y qué se omite sin perder la función. La sensible y la séptima son las notas esenciales de la dominante.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 05</div><div class=\"cb-title\">Séptimas y extensiones</div><p class=\"cb-text\">Con seis cuerdas y cuatro dedos hay que elegir qué notas conservar.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">La D7</div><ul class=\"cb-list\"><li>Sol–Si–Re–Fa.</li><li>Sensible y séptima = tritono.</li><li>Inversiones: 7, 6/5, 4/3, 2.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Extensiones</div><div class=\"cb-chips\"><span class=\"cb-chip\">9.ª</span><span class=\"cb-chip\">11.ª</span><span class=\"cb-chip\">13.ª</span><span class=\"cb-chip\">Alteradas: ♭9, ♯9, ♭5, ♯11, ♭13</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Sensible + 7.ª</span><span class=\"cap-pill green\">5.ª prescindible</span><span class=\"cap-pill red\">13.ª = color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l5-02",
+        "caption": "Sol7 en sus cuatro inversiones: Sol, Si, Re y Fa en el bajo.",
+        "narrate": "Escucha Sol siete en sus cuatro inversiones. La nota del bajo determina el estado: Sol fundamental, Si primera inversión, Re segunda y Fa tercera. En la guitarra cada posición exige un grupo de cuerdas y una mano distinta; la inversión se elige por la línea del bajo y por el color, no por capricho.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Sol7 y sus tres inversiones</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Cuatro posiciones de la dominante en notación de guitarra.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Sol7: 7, 6/5, 4/3, 2</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">7: Sol</span><span class=\"cap-pill green\">6/5: Si</span><span class=\"cap-pill red\">4/3: Re</span><span class=\"cap-pill gold\">2: Fa</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "G7",
+                "s": "fundamental: Sol"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D4",
+                  "F4",
+                  "G4"
+                ],
+                "l": "G6/5",
+                "s": "1.ª inversión: Si"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "G4/3",
+                "s": "2.ª inversión: Re"
+              },
+              {
+                "n": [
+                  "F4",
+                  "G4",
+                  "B4",
+                  "D5"
+                ],
+                "l": "G2",
+                "s": "3.ª inversión: Fa"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.1,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l5-03",
+        "caption": "Sol13 sin quinta ni novena (Sol–Si–Fa–Mi) resuelto en Do mayor.",
+        "narrate": "Escucha un Sol trece reducido a cuatro notas: Sol, Si, Fa y Mi. Se omiten quinta, novena y undécima. La sensible Si sube a Do, la séptima Fa baja a Mi y la decimotercera Mi baja a Do. El acorde sigue siendo plenamente dominante porque conserva el tritono y la nota de color.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Sol13 sin quinta ni novena → Do</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Sensible y séptima conservadas; la decimotercera da el color.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">G13 → C</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">G13: Sol–Si–Fa–Mi</span><span class=\"cap-pill green\">Si ↑ Do</span><span class=\"cap-pill red\">Fa ↓ Mi</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "F4",
+                  "E5"
+                ],
+                "l": "G13",
+                "s": "Sol–Si–Fa–Mi (sin Re, La, Do)"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "T",
+                "s": "Do mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.85,
+            "dur": 1.6,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l5-04",
+        "caption": "Qué notas se conservan y cuáles se omiten en tríadas, séptimas, novenas y decimoterceras.",
+        "narrate": "En una tríada conserva fundamental, tercera y quinta. En una séptima, fundamental, tercera y séptima; la quinta es prescindible. En una novena, añade la novena. En una decimotercera o en un acorde alterado, conserva la nota que da el color: la treceava, la novena bemol o la quinta alterada. La economía de notas es una virtud guitarrística.",
+        "html": "<div class=\"cap-kicker\">Qué conservar</div><h2 class=\"cap-h2\">Economía de notas</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Tríada</h3><p>Fundamental, tercera y quinta. Si falta una cuerda, se omite la quinta antes que la tercera.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Séptima</h3><p>Fundamental, tercera y séptima son imprescindibles; la quinta es prescindible.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Novena</h3><p>Fundamental, tercera, séptima y novena; la quinta casi siempre se omite.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Decimotercera y alterados</h3><p>Fundamental, tercera, séptima y la extensión o alteración característica.</p></div></div>"
+      },
+      {
+        "id": "m23l5-05",
+        "caption": "El tritono sensible–séptima es el motor de la resolución de la dominante.",
+        "narrate": "El tritono entre la sensible y la séptima es el motor de la tensión. Aunque la guitarra omita la quinta, la novena o la fundamental, mientras la sensible suba y la séptima baje el oyente seguirá percibiendo una resolución de dominante. Cuida siempre esas dos voces.",
+        "html": "<div class=\"cap-kicker\">El tritono</div><h2 class=\"cap-h2\">El motor de la tensión</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Sensible</h3><p>La tercera de la dominante sube por semitono a la tónica.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Séptima</h3><p>La séptima baja por grado conjunto a la tercera de la tónica.</p></div></div>"
+      },
+      {
+        "id": "m23l5-06",
+        "caption": "Aula: resumen de séptimas y extensiones en la guitarra.",
+        "narrate": "En resumen: la dominante séptima se presenta en cuatro inversiones; la sensible sube y la séptima baja. En acordes extendidos omite la quinta y las notas de color secundarias, pero conserva fundamental, tercera, séptima y la tensión característica. El drop 2 y el drop 3 te ayudan a colocar esas notas con comodidad.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Séptimas y extensiones</div><ul class=\"cb-list\"><li>D7: sensible y séptima son esenciales.</li><li>Omite la 5.ª antes que la 3.ª o la 7.ª.</li><li>Drop 2 y drop 3 facilitan los voicings.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Construye</div><div class=\"cb-chips\"><span class=\"cb-chip\">Re7 en 4 inversiones</span><span class=\"cb-chip\">Sol13 sin 5.ª ni 9.ª</span><span class=\"cb-chip\">Sol7(♭9): Sol–Si–Fa–La♭</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Si ↑ Do</span><span class=\"cap-pill green\">Fa ↓ Mi</span><span class=\"cap-pill red\">Omite la 5.ª</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L6 · Cromatismo, intercambio modal y modulación en el mástil */
+  C.m23l6 = {
+    "id": "m23l6",
+    "kicker": "Módulo 23",
+    "title": "Cromatismo, intercambio modal y modulación en el mástil",
+    "subtitle": "Dominantes secundarias, IV menor, simetría y modulación.",
+    "scenes": [
+      {
+        "id": "m23l6-01",
+        "caption": "Aula: cromatismo, préstamos modales y modulación en el mástil.",
+        "narrate": "La guitarra es un instrumento muy dotado para el cromatismo. Una misma voz puede moverse por semitonos en la misma cuerda, las formas de séptima disminuida se repiten cada tres trastes y la cejilla transporta una tonalidad entera. Hoy aplicamos los recursos cromáticos al mapa del mástil.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 06</div><div class=\"cb-title\">Cromatismo y modulación</div><p class=\"cb-text\">El mástil como territorio cromático: alterar, prestar, modular.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tres recursos</div><ul class=\"cb-list\"><li><strong>Dominante secundaria</strong>: V7 de otro grado.</li><li><strong>Intercambio modal</strong>: acordes del modo homónimo.</li><li><strong>Enarmonía</strong>: misma sonoridad, otra función.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Simetría en el mástil</div><div class=\"cb-chips\"><span class=\"cb-chip\">7.ª disminuida: cada 3 trastes</span><span class=\"cb-chip\">Acorde aumentado: cada 4 trastes</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">V7/ii</span><span class=\"cap-pill green\">IV–iv–I</span><span class=\"cap-pill red\">Simetría</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l6-02",
+        "caption": "IV–iv–I en Do mayor: un solo dedo baja La a La♭ y cambia el color.",
+        "narrate": "Escucha un préstamo modal muy sencillo: Do mayor, Fa mayor, Fa menor y vuelta a Do. Solo cambia La por La bemol en una voz interna. El acorde se oscurece y la vuelta a la tónica suena más expresiva. En la guitarra basta mover un dedo un traste.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">IV–iv–I: préstamo modal</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">En Do mayor, el Fa mayor se vuelve Fa menor al bajar La a La♭.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–IV–iv–I</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">IV: Fa–La–Do</span><span class=\"cap-pill green\">iv: La → La♭</span><span class=\"cap-pill red\">Vuelve a I</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "F4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "IV",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "F4",
+                  "Ab4",
+                  "C5"
+                ],
+                "l": "iv",
+                "s": "Fa menor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l6-03",
+        "caption": "La7 toniciza Re menor; Sol7 devuelve la música a Do mayor.",
+        "narrate": "Mira una cadena de dominantes: La7, Re menor, Sol7, Do mayor. La7 es la dominante de Re menor: su Do sostenido es sensible de Re y sube; el Sol baja a Fa. Después Sol7 devuelve la música a Do. Son dos tonicizaciones pasajeras que amplían el espacio tonal sin abandonar el centro.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">La7 → Re menor → Sol7 → Do</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Cadena de dos tonicizaciones que vuelve a la tónica principal.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">V7/ii – ii – V7 – I</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Do♯ ↑ Re</span><span class=\"cap-pill green\">La7 toniciza ii</span><span class=\"cap-pill red\">Sol7 vuelve a Do</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C#4",
+                  "E4",
+                  "G4"
+                ],
+                "l": "V7/ii",
+                "s": "La7 → Re menor"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "ii",
+                "s": "Re menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "Sol7"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l6-04",
+        "caption": "Dominantes secundarias, intercambio modal y enarmonía.",
+        "narrate": "Tres herramientas para el cromatismo: la dominante secundaria toniciza un grado; el intercambio modal toma acordes del modo homónimo, como el cuarto menor o el sexto rebajado; y la enarmonía aprovecha la simetría de las séptimas disminuidas y de los acordes aumentados para cambiar de función y de tonalidad.",
+        "html": "<div class=\"cap-kicker\">Tres herramientas</div><h2 class=\"cap-h2\">Para modular y colorear</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Dominante secundaria</h3><p>Acorde mayor con 7.ª menor que toniciza un grado: V7/ii, V7/V, V7/IV…</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Intercambio modal</h3><p>Toma acordes del modo homónimo: iv, ♭VI, ♭III, sII♭ (napolitano).</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Enarmonía</h3><p>La 7.ª disminuida y el acorde aumentado admiten varias lecturas y resoluciones.</p></div></div>"
+      },
+      {
+        "id": "m23l6-05",
+        "caption": "Simetría de séptimas disminuidas y aumentados, cejilla y movimiento cromático en la misma voz.",
+        "narrate": "En el mástil, la séptima disminuida y el acorde aumentado son simétricos: sus formas se repiten cada tres o cuatro trastes y permiten lecturas enarmónicas. La cejilla transporta una progresión completa. Y cuando escribas un cromatismo, mueve la nota alterada en la misma cuerda y en la misma voz para que el oído perciba continuidad.",
+        "html": "<div class=\"cap-kicker\">En el mástil</div><h2 class=\"cap-h2\">Simetría y cejilla</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Séptima disminuida</h3><p>Su forma se repite cada tres trastes; puede leerse como dominante de cuatro tonalidades.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Acorde aumentado</h3><p>Sus tres notas dividen la octava en terceras mayores; la forma se repite cada cuatro trastes.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Cejilla</h3><p>Transporta una progresión completa sin cambiar la digitación: modulación instantánea de recursos limitados.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Misma voz</h3><p>Mueve la nota alterada por semitono en la misma cuerda para evitar falsas relaciones.</p></div></div>"
+      },
+      {
+        "id": "m23l6-06",
+        "caption": "Aula: resumen del cromatismo y la modulación en la guitarra.",
+        "narrate": "En resumen: las dominantes secundarias tonicizan grados; el intercambio modal toma acordes del modo homónimo; y la enarmonía de las séptimas disminuidas y de los acordes aumentados abre modulaciones. Para modular por pivote, reinterpreta un acorde común y confirma la nueva tonalidad con su dominante. Mueve siempre el cromatismo en la misma voz.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Cromatismo con dirección</div><ul class=\"cb-list\"><li>Toda dominante secundaria tiene una sensible local.</li><li>El préstamo modal cambia el color sin salir del centro.</li><li>La enarmonía cambia la función, no los sonidos.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Modula</div><div class=\"cb-chips\"><span class=\"cb-chip\">Do → La7 → Re menor → Sol7 → Do</span><span class=\"cb-chip\">Do → La menor → Re7 → Sol</span><span class=\"cb-chip\">Do → Fa menor → Re♭</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">V7/ii</span><span class=\"cap-pill green\">iv = préstamo</span><span class=\"cap-pill red\">Simetría = enarmonía</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L7 · Recursos idiomáticos: arpegios, campanella, pedales, armónicos y tremolo */
+  C.m23l7 = {
+    "id": "m23l7",
+    "kicker": "Módulo 23",
+    "title": "Recursos idiomáticos: arpegios, campanella, pedales, armónicos y tremolo",
+    "subtitle": "Texturas y efectos que transforman la percepción de la armonía.",
+    "scenes": [
+      {
+        "id": "m23l7-01",
+        "caption": "Aula: arpegios, campanella, pedales, armónicos y tremolo.",
+        "narrate": "La guitarra no solo toca acordes: los despliega, los hace resonar, los tiñe de armónicos y los convierte en campanadas o en un bajo persistente. Estos recursos no son adornos externos a la armonía: son formas concretas de presentarla y prolongarla. Primero decide la función; después elige el efecto.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 07</div><div class=\"cb-title\">Recursos idiomáticos</div><p class=\"cb-text\">La armonía también es timbre, resonancia y gesto.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Cinco recursos</div><ul class=\"cb-list\"><li>Arpegio y campanella.</li><li>Pedal o bordón.</li><li>Armónicos naturales y artificiales.</li><li>Tremolo y ornamentos.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Regla de oro</div><div class=\"cb-chips\"><span class=\"cb-chip\">Primero la función y el bajo</span><span class=\"cb-chip\">Después el efecto y la figuración</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Arpegio</span><span class=\"cap-pill green\">Campanella</span><span class=\"cap-pill red\">Tremolo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l7-02",
+        "caption": "Arpegio de Mi menor en corcheas: Mi3–Si3–Mi4–Sol4–Si4–Sol4–Mi4–Si3.",
+        "narrate": "Escucha este arpegio de Mi menor. El pulgar toca las notas graves y los dedos índice, medio y anular completan el dibujo de corcheas. La armonía de Mi menor se percibe aunque nunca suene en bloque. Cambia el orden de las notas y el mismo acorde tendrá otra luz.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Arpegio de Mi menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Ocho corcheas que despliegan Mi–Sol–Si en un compás de 4/4.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Arpegio de Em</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Pulgar: Mi3</span><span class=\"cap-pill green\">i–m–a: dibujo</span><span class=\"cap-pill red\">Em completo</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1"
+            ],
+            "events": [
+              {
+                "n": [
+                  "E3"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B3"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B3"
+                ],
+                "d": 0.5
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l7-03",
+        "caption": "Escala ascendente en campanella: las notas se reparten entre cuerdas y quedan resonando.",
+        "narrate": "La campanella consiste en tocar una línea melódica de modo que las notas queden superpuestas y resonando como campanas. Aquí la escala asciende de La a La repartida entre distintas cuerdas. Si dejas sonar cada nota, la melodía se convierte en una pequeña trama polifónica.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Escala en campanella</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La3–Si3–Do4–Re4–Mi4–Fa4–Sol4–La4 repartida entre cuerdas que resuenan.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Campanella</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Campanella</span><span class=\"cap-pill green\">Deja resonar</span><span class=\"cap-pill red\">Trama polifónica</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1"
+            ],
+            "events": [
+              {
+                "n": [
+                  "A3"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B3"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "D4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "F4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l7-04",
+        "caption": "Pedal, armónicos naturales y artificiales, y tremolo.",
+        "narrate": "Otros recursos muy guitarrísticos son el pedal, una nota grave que se mantiene mientras cambia la armonía; los armónicos naturales, que se obtienen rozando los trastes doce, siete o cinco; los armónicos artificiales, que amplían el registro agudo; y el tremolo, que repite la melodía con los dedos índice, medio y anular mientras el pulgar sostiene el bajo.",
+        "html": "<div class=\"cap-kicker\">Timbre y efecto</div><h2 class=\"cap-h2\">Más allá del arpegio</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Pedal o bordón</h3><p>Una nota grave —a menudo al aire— se mantiene mientras la armonía superior cambia.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Armónicos naturales</h3><p>Se rozan los trastes 12, 7 o 5: octava, quinta y tercera mayor. Sonido claro y suspendido.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Armónicos artificiales</h3><p>Se pisa una nota y se roza una octava o quinta más arriba; amplían el registro agudo.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Tremolo</h3><p>La melodía se repite con i–m–a mientras el pulgar mantiene el bajo y las voces internas.</p></div></div>"
+      },
+      {
+        "id": "m23l7-05",
+        "caption": "Elegir el recurso según el carácter y la claridad armónica.",
+        "narrate": "No hay un recurso mejor que otro: el arpegio da fluidez, la campanella transparencia y resonancia, el tremolo brillo y continuidad. Elige según el carácter del pasaje y comprueba que la armonía sigue siendo clara. Un efecto nunca arregla una progresión mal conducida.",
+        "html": "<div class=\"cap-kicker\">Elegir el recurso</div><h2 class=\"cap-h2\">El efecto al servicio de la música</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Arpegio</h3><p>Para un carácter fluido, continuo, que deja respirar la melodía.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Campanella</h3><p>Para un pasaje transparente y resonante, con cuerdas al aire.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Tremolo</h3><p>Para un clímax brillante y sostenido; exige pulso estable y armonía clara.</p></div></div>"
+      },
+      {
+        "id": "m23l7-06",
+        "caption": "Aula: resumen de los recursos idiomáticos de la guitarra.",
+        "narrate": "En resumen: el arpegio, la campanella, el pedal, los armónicos y el tremolo son formas de presentar y prolongar la armonía. Elige el recurso según el carácter y cuida siempre la claridad de las funciones, el bajo y la melodía. La guitarra respira a través de la resonancia de sus cuerdas.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">La guitarra respira</div><ul class=\"cb-list\"><li>El arpegio presenta la armonía en el tiempo.</li><li>La campanella vive de la resonancia.</li><li>Pedales y armónicos dan color; el tremolo, brillo.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Prueba</div><div class=\"cb-chips\"><span class=\"cb-chip\">Arpegia Em en corcheas</span><span class=\"cb-chip\">Mantén Mi al aire como pedal</span><span class=\"cb-chip\">Toca un armónico en el traste 12</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Arpegio</span><span class=\"cap-pill green\">Campanella</span><span class=\"cap-pill red\">Tremolo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M23L8 · Taller: leer, digitar y tocar una progresión */
+  C.m23l8 = {
+    "id": "m23l8",
+    "kicker": "Módulo 23",
+    "title": "Taller: leer, digitar y tocar una progresión",
+    "subtitle": "Del cifrado al mástil: tonalidad, bajo, voicings, posición, figuración y revisión.",
+    "scenes": [
+      {
+        "id": "m23l8-01",
+        "caption": "Aula: método para llevar una progresión cifrada a la guitarra.",
+        "narrate": "Llega el momento de integrar todo en un método de trabajo. Una progresión cifrada no se convierte en música hasta que decides el bajo, la posición, los voicings y la figuración. Este taller propone seis decisiones ordenadas y una revisión final en tres escuchas: bajo solo, melodía sola y conjunto.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 23 · Cápsula 08</div><div class=\"cb-title\">Del cifrado al mástil</div><p class=\"cb-text\">Un método en seis decisiones para convertir una progresión en música.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Seis decisiones</div><ul class=\"cb-list\"><li>Tonalidad y cejilla.</li><li>Bajo y línea.</li><li>Voicings y notas que conservas.</li><li>Posición, figuración y revisión.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Revisa</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo solo</span><span class=\"cb-chip\">Melodía sola</span><span class=\"cb-chip\">Conjunto</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo</span><span class=\"cap-pill green\">Voicings</span><span class=\"cap-pill red\">Revisión</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m23l8-02",
+        "caption": "I–V–vi–IV en Do mayor: Do–Sol–La menor–Fa.",
+        "narrate": "Escucha I–V–vi–IV en Do mayor: Do, Sol, La menor y Fa. El bajo hace Do–Sol–La–Fa y las voces superiores buscan notas comunes y grados conjuntos. Es una progresión muy usada en el acompañamiento. Prueba primero el bajo solo, después el arpegio y por último la melodía.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">I–V–vi–IV en Do mayor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Do–Sol–La menor–Fa, una progresión muy usada en acompañamiento.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–V–vi–IV</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Do</span><span class=\"cap-pill green\">Sol</span><span class=\"cap-pill red\">La menor</span><span class=\"cap-pill gold\">Fa</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "V",
+                "s": "Sol mayor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "F4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "IV",
+                "s": "Fa mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.4,
+            "dur": 1.22,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m23l8-03",
+        "caption": "Esquema de 8 compases: I–vi–ii–V7–I–V7, con semicadencia final.",
+        "narrate": "Mira un esquema de ocho compases: tónica, relativa, segundo grado, dominante séptima, tónica y dominante séptima final. Sobre esta base puedes escribir una melodía sencilla y arpegiar cada acorde. El último V7 deja la frase abierta, como semicadencia, para continuar o repetir.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Esquema de un estudio de 8 compases</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">I–vi–ii–V7–I–V7: tónica, relativa, preparación, cierre y semicadencia.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–vi–ii–V7–I–V7</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">I–vi–ii–V7</span><span class=\"cap-pill green\">I: cierre</span><span class=\"cap-pill red\">V7: semicadencia</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "compases 1–2"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "compases 3–4"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "ii",
+                "s": "compás 5"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "compás 6"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "compás 7"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "compás 8: semicadencia"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.1,
+            "dur": 0.98,
+            "vel": 0.43
+          }
+        ]
+      },
+      {
+        "id": "m23l8-04",
+        "caption": "Bajo, voicings, posición y figuración: cuatro decisiones que suenan a la vez.",
+        "narrate": "Al llevar una progresión al mástil tomas cuatro decisiones que suenan a la vez: el bajo y su línea; los voicings y las notas que conservas; la posición de la mano izquierda; y la figuración de la mano derecha. Si el bajo funciona y la mano no salta, el resto se acomoda con mucha más facilidad.",
+        "html": "<div class=\"cap-kicker\">Decisiones</div><h2 class=\"cap-h2\">Cuatro planos que suenan a la vez</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bajo</h3><p>Elige la nota y la cuerda del bajo de cada acorde; comprueba que la línea camina con sentido.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Voicings</h3><p>Decide qué notas conservas, en qué grupo de cuerdas y con qué duplicaciones.</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Posición</h3><p>Busca una zona del mástil donde la mano izquierda atienda varios acordes sin saltos bruscos.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Figuración</h3><p>Bloque, arpegio o campanella según el carácter; cuida la mano derecha.</p></div></div>"
+      },
+      {
+        "id": "m23l8-05",
+        "caption": "Lista de comprobación: bajo y mano izquierda, melodía y equilibrio, cuerdas al aire, prueba lenta y grabación.",
+        "narrate": "Para revisar, comprueba el bajo y la comodidad de la mano izquierda; la claridad de la melodía y el equilibrio con el acompañamiento; el uso de las cuerdas al aire; y la digitación de la mano derecha. Toca lento con metrónomo, canta el bajo y escucha una grabación. Si el bajo suena convincente, casi todo lo demás funciona.",
+        "html": "<div class=\"cap-kicker\">Revisión</div><h2 class=\"cap-h2\">Lista de comprobación guitarrística</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bajo y mano izquierda</h3><p>¿El bajo camina con sentido? ¿La mano puede sostener los dedos comunes sin levantar en cada acorde?</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Melodía y equilibrio</h3><p>¿La melodía se oye por encima del acompañamiento? ¿El bajo no tapa la melodía?</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Cuerdas al aire</h3><p>¿Pertenecen al acorde o son notas de paso justificadas? Comprueba que no apaguen otras notas.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Prueba final</h3><p>Toca lento con metrónomo y canta el bajo; después graba y escucha.</p></div></div><div class=\"cap-row\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Bajo primero</span><span class=\"cap-pill green\">Después voces</span><span class=\"cap-pill red\">Después conjunto</span></div>"
+      },
+      {
+        "id": "m23l8-06",
+        "caption": "Aula: resumen del taller de lectura, digitación e interpretación.",
+        "narrate": "En resumen: del cifrado al mástil hay seis decisiones: tonalidad y cejilla, bajo, voicings, posición, figuración y revisión. El bajo es la columna vertebral; las notas comunes y los dedos comunes permiten que la mano izquierda no salte. Y la revisión final se hace cantando el bajo, tocando cada voz por separado y escuchando el equilibrio del conjunto.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 23 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Método de taller</div><ul class=\"cb-list\"><li>Tonalidad/cejilla, bajo, voicings, posición, figuración y revisión.</li><li>El bajo es la columna vertebral.</li><li>Canta el bajo y toca cada voz por separado.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Lleva una progresión al mástil</div><div class=\"cb-chips\"><span class=\"cb-chip\">I–V–vi–IV en Do</span><span class=\"cb-chip\">I–vi–ii–V7 en Do</span><span class=\"cb-chip\">i–VII–VI–V en La menor</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo = columna</span><span class=\"cap-pill green\">Notas comunes</span><span class=\"cap-pill red\">Cantar el bajo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L1 · Del Renacimiento al Barroco: vihuela, tablatura y bajo continuo */
+  C.m24l1 = {
+    "id": "m24l1",
+    "kicker": "Módulo 24",
+    "title": "Del Renacimiento al Barroco: vihuela, tablatura y bajo continuo",
+    "subtitle": "Modalidad, cifra, intabulación y bajo continuo en la guitarra.",
+    "scenes": [
+      {
+        "id": "m24l1-01",
+        "caption": "Aula: vihuela, tablatura, modalidad y bajo continuo.",
+        "narrate": "Antes de la guitarra clásica existieron la vihuela y la guitarra de cuatro y cinco órdenes. Su música se escribía en tablatura y se pensaba modalmente: la armonía nacía del encuentro de voces. En el Barroco, la guitarra también realizó el bajo continuo, esa línea cifrada que sostiene toda la armonía.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 01</div><div class=\"cb-title\">Vihuela, tablatura y bajo continuo</div><p class=\"cb-text\">De la polifonía renacentista al continuo barroco.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Vihuela y cifra</div><ul class=\"cb-list\"><li>La <strong>tablatura</strong> indica cuerda y traste.</li><li>La <strong>intabulación</strong> adapta obras vocales.</li><li>La armonía es <strong>modal</strong>; la ficta forma sensibles.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Barroco</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo continuo</span><span class=\"cb-chip\">Guitarra de 5 órdenes</span><span class=\"cb-chip\">Rasgueado y arpegio</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Tablatura</span><span class=\"cap-pill green\">Modal</span><span class=\"cap-pill red\">Continuo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l1-02",
+        "caption": "Cadencia modal en Re con bajo descendente Re–Do–Si♭–La.",
+        "narrate": "Escucha un bajo de passacaglia en Re: Re, Do, Si bemol, La. El Si bemol es música ficta para evitar el tritono, y el Do sostenido del último acorde forma la sensible de Re. Sobre este bajo podrían sucederse variaciones durante toda una pieza; es el motor armónico del Renacimiento y del Barroco.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Bajo de passacaglia en Re</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Re menor–Do–Si♭–La, con descenso del bajo y ficta.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cadencia modal y bajo descendente</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Bajo: Re–Do–Si♭–La</span><span class=\"cap-pill green\">Si♭: ficta</span><span class=\"cap-pill red\">Do♯: sensible</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "i",
+                "s": "Re menor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "VII",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "Bb3",
+                  "D4",
+                  "F4",
+                  "Bb4"
+                ],
+                "l": "VI",
+                "s": "Si♭ mayor (ficta)"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C#4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "V",
+                "s": "La mayor (Do♯)"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l1-03",
+        "caption": "El bajo de passacaglia en redondas: Re–Do–Si♭–La.",
+        "narrate": "Aísla ahora el bajo: Re, Do, Si bemol, La, cuatro redondas que descienden por grados. Ese tetracordio descendente se repite y sostiene variaciones, danzas y chaconas. La guitarra lo toca en las cuerdas graves y deja que las voces superiores cambien encima.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">El bajo de passacaglia aislado</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Cuatro redondas: Re–Do–Si♭–La.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Bajo de passacaglia</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Re–Do–Si♭–La</span><span class=\"cap-pill green\">Tetracordio descendente</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "events": [
+              {
+                "n": [
+                  "D4"
+                ],
+                "d": 4
+              },
+              {
+                "n": [
+                  "C4"
+                ],
+                "d": 4
+              },
+              {
+                "n": [
+                  "Bb3"
+                ],
+                "d": 4
+              },
+              {
+                "n": [
+                  "A3"
+                ],
+                "d": 4
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.5,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l1-04",
+        "caption": "Tablatura, intabulación y música ficta.",
+        "narrate": "Tres ideas ordenan este repertorio. La tablatura indica cuerda y traste, no altura absoluta. La intabulación adapta una obra vocal a la cuerda conservando sus voces. Y la música ficta agrupa las alteraciones que el intérprete aplicaba sin verlas escritas: el Si bemol contra el tritono, el Do sostenido o el Fa sostenido para formar sensibles de cadencia.",
+        "html": "<div class=\"cap-kicker\">Claves</div><h2 class=\"cap-h2\">Tres ideas del repertorio antiguo</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Tablatura</h3><p>Línea por cuerda, número o letra por traste. Indica posición, no altura absoluta.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Intabulación</h3><p>Adaptación de una obra vocal polifónica a la cuerda: se conservan las voces principales.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Música ficta</h3><p>Alteraciones no escritas: Si♭ contra el tritono, Do♯ o Fa♯ para las sensibles de cadencia.</p></div></div>"
+      },
+      {
+        "id": "m24l1-05",
+        "caption": "El bajo continuo: línea cifrada que la guitarra realiza con acordes.",
+        "narrate": "El bajo continuo es una línea de bajo cifrada que el intérprete completa con acordes. La guitarra de cinco órdenes se usó como instrumento de continuo: rasgueaba o arpegiaba el cifrado. El cifrado indica intervalos sobre el bajo, y el guitarrista los realiza cuidando que la línea del bajo y las funciones sigan siendo claras.",
+        "html": "<div class=\"cap-kicker\">Bajo continuo</div><h2 class=\"cap-h2\">La guitarra como acompañante</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Qué es</h3><p>Una línea de bajo cifrada (6, 6/4, 7, 6/5…) que el intérprete completa con acordes.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Cómo se toca</h3><p>El guitarrista sostiene el bajo y realiza las voces superiores según las cifras, ajustando la disposición a las cuerdas.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Qué importa</h3><p>La claridad del bajo y de las funciones; los ornamentos y rasgueos aportan color, pero no tapan la armonía.</p></div></div>"
+      },
+      {
+        "id": "m24l1-06",
+        "caption": "Aula: resumen del repertorio antiguo y del bajo continuo.",
+        "narrate": "En resumen: la vihuela y la guitarra barroca se escribían en tablatura y se pensaban modalmente; la música ficta aportaba sensibles y evitaba tritonos. El bajo de passacaglia, Re, Do, Si bemol, La, es un motor de variaciones. Y el bajo continuo convierte a la guitarra en instrumento de acompañamiento armónico.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Del Renacimiento al Barroco</div><ul class=\"cb-list\"><li>Tablatura: cuerda y traste.</li><li>Modalidad con ficta: Si♭ y sensibles.</li><li>Bajo continuo: línea cifrada que se completa.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Toca y reconoce</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo Re–Do–Si♭–La</span><span class=\"cb-chip\">Cifra 6 y 6/4 sobre un bajo</span><span class=\"cb-chip\">Cadencia con Do♯ → Re</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Tablatura</span><span class=\"cap-pill green\">Ficta</span><span class=\"cap-pill red\">Continuo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L2 · El clasicismo de la guitarra: Sor, Aguado y Giuliani */
+  C.m24l2 = {
+    "id": "m24l2",
+    "kicker": "Módulo 24",
+    "title": "El clasicismo de la guitarra: Sor, Aguado y Giuliani",
+    "subtitle": "Frase clásica, melodía acompañada y estudio como microforma.",
+    "scenes": [
+      {
+        "id": "m24l2-01",
+        "caption": "Aula: el clasicismo de la guitarra y la frase clásica.",
+        "narrate": "A finales del siglo dieciocho la guitarra de seis cuerdas sustituyó a la de cinco órdenes. Sor, Aguado y Giuliani construyeron un repertorio y una pedagogía que aún son la base de la enseñanza. Su ideal es la claridad: melodía cantable, bajo funcional, arpegio transparente y frases simétricas que se responden.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 02</div><div class=\"cb-title\">El clasicismo de la guitarra</div><p class=\"cb-text\">Sor, Aguado y Giuliani: claridad, simetría y buen gusto.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tres nombres</div><ul class=\"cb-list\"><li><strong>Sor</strong>: melodía, pulgar y buen gusto.</li><li><strong>Aguado</strong>: digitación e igualdad de sonido.</li><li><strong>Giuliani</strong>: arpegios y brillantez.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">La frase clásica</div><div class=\"cb-chips\"><span class=\"cb-chip\">Oración</span><span class=\"cb-chip\">Período</span><span class=\"cb-chip\">Semicadencia → cadencia perfecta</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Bajo</span><span class=\"cap-pill red\">Arpegio</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l2-02",
+        "caption": "Oración clásica: Do–Sol–Do–Sol7, con semicadencia final.",
+        "narrate": "Escucha una oración clásica en Do mayor. La idea básica presenta la tónica; la respuesta mueve a la dominante; la continuación repite la idea y la frase se detiene en Sol séptima. Esa semicadencia deja la música abierta para que una segunda frase responda con la cadencia perfecta.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Esquema de oración clásica en Do</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Idea básica, respuesta, continuación y semicadencia en V7.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Oración clásica</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">I–V–I</span><span class=\"cap-pill green\">V7: semicadencia</span><span class=\"cap-pill red\">Frase abierta</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "idea básica"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "V",
+                "s": "respuesta"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "continuación"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "semicadencia"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l2-03",
+        "caption": "Estudio modelo en Mi menor: i–V7–i (Mi menor–Si7–Mi menor).",
+        "narrate": "Mira el esqueleto de un estudio clásico en Mi menor. La armonía es tónica, dominante séptima y tónica. En el Si7, la sensible Re sostenido sube a Mi y la séptima La baja a Sol. Un estudio de arpegios puede desarrollar este esquema durante muchas páginas sin salir de su claridad armónica.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Estudio modelo en Mi menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–V7–i: Mi menor–Si7–Mi menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Estudio de arpegios</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Re♯ ↑ Mi</span><span class=\"cap-pill green\">La ↓ Sol</span><span class=\"cap-pill red\">Cadencia auténtica</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D#4",
+                  "F#4",
+                  "A4"
+                ],
+                "l": "V7",
+                "s": "Si7"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.6,
+            "dur": 1.4,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l2-04",
+        "caption": "Tres rasgos del estilo clásico de guitarra.",
+        "narrate": "En el clasicismo guitarrístico la melodía debe ser cantable; el bajo conduce la armonía con claridad y a veces comparte protagonismo con la voz superior; y el estudio funciona como una microforma dedicada a un solo problema: un arpegio, una cejilla, una extensión o un cambio de posición.",
+        "html": "<div class=\"cap-kicker\">Rasgos de estilo</div><h2 class=\"cap-h2\">El guitarrista clásico</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Melodía cantabile</h3><p>La voz superior debe poder cantarse: frases claras, contorno cuidado, sin saltos gratuitos.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Bajo funcional</h3><p>El pulgar conduce la armonía; a veces el bajo o una voz interna lleva la melodía.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Estudio como microforma</h3><p>Un solo problema técnico-armónico por estudio: arpegio, cejilla, extensión, cambio de posición.</p></div></div>"
+      },
+      {
+        "id": "m24l2-05",
+        "caption": "Reducir un estudio clásico a bajo y melodía antes de tocar toda la textura.",
+        "narrate": "Antes de tocar un estudio clásico, redúcelo a sus voces esenciales: el bajo y la melodía superior. Si esas dos líneas forman una cadena con sentido, el acompañamiento es comprensible. Después añade las voces internas y los arpegios, comprobando que la melodía sigue oyéndose por encima.",
+        "html": "<div class=\"cap-kicker\">Leer un estudio</div><h2 class=\"cap-h2\">Reducir antes de tocar</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bajo y melodía</h3><p>Toca solo el bajo y la voz superior. Si forman una cadena con sentido, el acompañamiento es comprensible.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Voces internas</h3><p>Añade después el relleno y los arpegios, comprobando que no tapan la melodía.</p></div></div>"
+      },
+      {
+        "id": "m24l2-06",
+        "caption": "Aula: resumen del clasicismo guitarrístico.",
+        "narrate": "En resumen: Sor, Aguado y Giuliani consolidan la guitarra clásica y su pedagogía. La frase clásica se organiza en miembros simétricos con semicadencia y cadencia perfecta. El estudio suele ser una melodía acompañada con bajo funcional y arpegios, y para entenderlo conviene reducirlo primero a bajo y melodía.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Clasicismo en la guitarra</div><ul class=\"cb-list\"><li>Sor, Aguado y Giuliani consolidan la guitarra de seis cuerdas.</li><li>Frases simétricas: semicadencia y cadencia perfecta.</li><li>El estudio es una microforma con un problema técnico-armónico.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Reduce y analiza</div><div class=\"cb-chips\"><span class=\"cb-chip\">Toca el bajo solo</span><span class=\"cb-chip\">Canta la melodía</span><span class=\"cb-chip\">Identifica las cadencias</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Sor</span><span class=\"cap-pill green\">Aguado</span><span class=\"cap-pill red\">Giuliani</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L3 · Carcassi, Tárrega y la guitarra romántica */
+  C.m24l3 = {
+    "id": "m24l3",
+    "kicker": "Módulo 24",
+    "title": "Carcassi, Tárrega y la guitarra romántica",
+    "subtitle": "Estudios progresivos, cromatismo, disminuidos y expresión.",
+    "scenes": [
+      {
+        "id": "m24l3-01",
+        "caption": "Aula: Carcassi, Tárrega y la guitarra romántica.",
+        "narrate": "El siglo diecinueve lleva la guitarra del salón clásico al Romanticismo expresivo. Carcassi sistematiza la técnica en estudios progresivos; Tárrega, ya en el cambio de siglo, convierte la guitarra en un instrumento de matices delicados, con un lenguaje que incorpora cromatismos, acordes alterados y giros modales.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 03</div><div class=\"cb-title\">Carcassi y Tárrega</div><p class=\"cb-text\">De los estudios progresivos al Romanticismo expresivo.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Carcassi</div><ul class=\"cb-list\"><li>Estudios op. 60.</li><li>Arpegios y posiciones.</li><li>Armonía clara con color.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Tárrega</div><div class=\"cb-chips\"><span class=\"cb-chip\">Portamento</span><span class=\"cb-chip\">Armónicos</span><span class=\"cb-chip\">Rubato</span><span class=\"cb-chip\">Tremolo</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Carcassi</span><span class=\"cap-pill green\">Tárrega</span><span class=\"cap-pill red\">Color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l3-02",
+        "caption": "Estudio modelo en Do: I–vi–ii–V7–I, textura de arpegio y armonía clara.",
+        "narrate": "Escucha un esquema de estudio al estilo de Carcassi: Do, La menor, Re menor, Sol séptima y Do. El bajo y el arpegio se mueven con regularidad, y el Sol séptima conserva la sensible Si y la séptima Fa. La digitación busca formas abiertas y cómodas para que la mano izquierda no interrumpa el flujo.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Estudio modelo de Carcassi en Do</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">I–vi–ii–V7–I con textura de arpegio.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–vi–ii–V7–I</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Do–La m–Re m–Sol7–Do</span><span class=\"cap-pill green\">Bajo claro</span><span class=\"cap-pill red\">Arpegio regular</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "ii",
+                "s": "Re menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "Sol7"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.2,
+            "dur": 1.05,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l3-03",
+        "caption": "Preludio romántico en Mi menor: i–iv–V7–i, con el Si7 aportando la sensible Re♯.",
+        "narrate": "Mira un esquema de preludio romántico: Mi menor, La menor, Si séptima y vuelta a Mi menor. El Si séptima aporta la sensible Re sostenido y la séptima La; ambas resuelven en Mi y Sol. En la guitarra se realiza con arpegios y un pequeño ritardando antes de la tónica.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Preludio romántico en Mi menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–iv–V7–i: Mi menor–La menor–Si7–Mi menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Preludio romántico</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Mi menor</span><span class=\"cap-pill green\">La menor</span><span class=\"cap-pill red\">Si7 → Mi menor</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "iv",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D#4",
+                  "F#4",
+                  "A4"
+                ],
+                "l": "V7",
+                "s": "Si7"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.45,
+            "dur": 1.25,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l3-04",
+        "caption": "Dominantes secundarias, séptimas disminuidas y préstamos modales en la guitarra romántica.",
+        "narrate": "El Romanticismo amplía el color con dominantes secundarias, como La7 que toniciza Re menor o Mi7 que toniciza La menor; con séptimas disminuidas, acordes simétricos de gran tensión; y con préstamos modales como el cuarto menor o el sexto rebajado. Son recursos expresivos, no adornos: deben resolver con dirección clara.",
+        "html": "<div class=\"cap-kicker\">Lenguaje romántico</div><h2 class=\"cap-h2\">Tres recursos</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Dominantes secundarias</h3><p>Tonicizan grados intermedios: La7 → Re menor, Mi7 → La menor.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Séptimas disminuidas</h3><p>Acordes simétricos de gran tensión que resuelven a distintas tonalidades.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Préstamos modales</h3><p>IV menor, ♭VI, ♭III: cambian el color sin abandonar la tonalidad.</p></div></div>"
+      },
+      {
+        "id": "m24l3-05",
+        "caption": "Tárrega: portamento, rubato, armónicos y frases íntimas.",
+        "narrate": "Tárrega renueva la técnica y el repertorio con el portamento, el rubato, los armónicos y un cuidado extremo por el timbre. Sus preludios y estudios breves son frases íntimas donde la armonía acompaña al gesto melódico. El fraseo y el timbre forman parte del análisis armónico, no son un añadido superficial.",
+        "html": "<div class=\"cap-kicker\">Tárrega</div><h2 class=\"cap-h2\">Expresión y timbre</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Portamento y rubato</h3><p>El deslizamiento entre notas y la flexibilidad del tempo subrayan la expresión sin perder la línea.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Armónicos y timbre</h3><p>Los armónicos, los apagados y los cambios de posición cambian el color de un mismo acorde.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Frases íntimas</h3><p>Preludios y estudios breves: la armonía acompaña el gesto melódico y crea un mundo delicado.</p></div></div>"
+      },
+      {
+        "id": "m24l3-06",
+        "caption": "Aula: resumen de la guitarra romántica.",
+        "narrate": "En resumen: Carcassi organiza la técnica en estudios progresivos con arpegios claros; Tárrega lleva a la guitarra el cromatismo, los préstamos modales, el rubato y el refinamiento de timbre. Las dominantes secundarias y las séptimas disminuidas amplían la tensión expresiva sin abandonar del todo la tonalidad.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Carcassi y Tárrega</div><ul class=\"cb-list\"><li>Carcassi: estudios progresivos y arpegios claros.</li><li>Tárrega: cromatismo, timbre y expresividad.</li><li>La séptima disminuida y las secundarias amplían la tensión.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Toca y escucha</div><div class=\"cb-chips\"><span class=\"cb-chip\">Identifica el V7 en un estudio</span><span class=\"cb-chip\">Busca un IV menor o un disminuido</span><span class=\"cb-chip\">Compara dos posiciones del mismo acorde</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Carcassi</span><span class=\"cap-pill green\">Tárrega</span><span class=\"cap-pill red\">Expresión</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L4 · España y la guitarra: nacionalismo, transcripciones y flamenco */
+  C.m24l4 = {
+    "id": "m24l4",
+    "kicker": "Módulo 24",
+    "title": "España y la guitarra: nacionalismo, transcripciones y flamenco",
+    "subtitle": "Modo frigio, cadencia andaluza, transcripción y rasgueado.",
+    "scenes": [
+      {
+        "id": "m24l4-01",
+        "caption": "Aula: la guitarra española, el modo frigio y la transcripción.",
+        "narrate": "La guitarra se convirtió en emblema de lo español y después de lo latinoamericano. En el siglo diecinueve y sobre todo en el veinte, Albéniz, Granados, Falla y Tárrega llevaron a la guitarra ritmos andaluces, modos frigios y giros flamencos. Es un repertorio que exige entender el modo frigio y la cadencia andaluza tanto como la digitación.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 04</div><div class=\"cb-title\">España y la guitarra</div><p class=\"cb-text\">Modo frigio, cadencia andaluza y transcripción.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Color español</div><ul class=\"cb-list\"><li>Modo frigio y frigio dominante.</li><li>Cadencia andaluza i–VII–VI–V.</li><li>Cuerdas al aire y rasgueado.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Transcripción</div><div class=\"cb-chips\"><span class=\"cb-chip\">Albéniz</span><span class=\"cb-chip\">Granados</span><span class=\"cb-chip\">Falla</span><span class=\"cb-chip\">Tárrega</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Frigio</span><span class=\"cap-pill green\">i–VII–VI–V</span><span class=\"cap-pill red\">Rasgueado</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l4-02",
+        "caption": "Cadencia andaluza i–VII–VI–V en La menor, con bajo descendente y Mi mayor final.",
+        "narrate": "Escucha la cadencia andaluza en La menor: La menor, Sol, Fa y Mi mayor. El bajo desciende La, Sol, Fa, Mi y el Mi mayor aporta el Sol sostenido. Es el gesto armónico más reconocible de la música española y aparece constantemente en la guitarra, en el flamenco y en la música de concierto.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cadencia andaluza en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–VII–VI–V con bajo descendente La–Sol–Fa–Mi.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i–VII–VI–V</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">La–Sol–Fa–Mi</span><span class=\"cap-pill green\">Sol♯: sensible</span><span class=\"cap-pill red\">Color español</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "VII",
+                "s": "Sol mayor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "A3",
+                  "C4",
+                  "F4"
+                ],
+                "l": "VI",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.3,
+            "dur": 1.15,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l4-03",
+        "caption": "Cadencia frigia: Fa mayor → Mi mayor, con el semitono Fa–Mi y el Sol♯.",
+        "narrate": "Escucha la cadencia frigia sobre Mi: Fa mayor y Mi mayor. El bajo desciende un semitono, Fa a Mi, y el acorde de Mi lleva Sol sostenido. Esa cadencia es uno de los sellos del modo frigio español. En la guitarra se asocia al rasgueado y a la música de inspiración andaluza.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cadencia frigia: Fa mayor → Mi mayor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">El semitono Fa–Mi y el Sol♯ del acorde de Mi definen el color frigio.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">♭II → I</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Fa → Mi</span><span class=\"cap-pill green\">Sol♯: tercera de Mi</span><span class=\"cap-pill red\">Cadencia frigia</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "F3",
+                  "A3",
+                  "C4",
+                  "F4"
+                ],
+                "l": "♭II",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "I",
+                "s": "Mi mayor (frigio dominante)"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.9,
+            "dur": 1.6,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l4-04",
+        "caption": "Modo frigio, transcripción y gestos de rasgueado y tremolo.",
+        "narrate": "El modo frigio tiene un semitono entre el segundo grado y la tónica, como Fa–Mi en Mi frigio; el quinto grado mayor aporta la sensible. Al transcribir se conservan melodía, bajo y funciones, adaptando registro y textura. El rasgueado y el tremolo añaden el gesto rítmico y expresivo de este repertorio.",
+        "html": "<div class=\"cap-kicker\">Claves</div><h2 class=\"cap-h2\">Frigio, transcripción y gesto</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Modo frigio</h3><p>Semitono entre el segundo grado y la tónica (Fa–Mi en Mi frigio). El V mayor aporta la sensible.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Transcripción</h3><p>Se conservan melodía, bajo y funciones; se adaptan registro, octavas y textura a las seis cuerdas.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Rasgueado y tremolo</h3><p>Aportan el gesto rítmico y expresivo; el rasgueado se asocia a lo español y el tremolo a la melodía sostenida.</p></div></div>"
+      },
+      {
+        "id": "m24l4-05",
+        "caption": "Albéniz, Granados y Falla: la guitarra como imaginario y como instrumento real.",
+        "narrate": "Muchas obras de Albéniz y Granados nacieron para piano, pero suenan a guitarra y fueron transcritas para ella. Falla dialogó directamente con el instrumento en su Homenaje a Debussy. Al escuchar una transcripción, pregúntate qué voces se conservan y qué se simplifica: la armonía esencial debe seguir de pie.",
+        "html": "<div class=\"cap-kicker\">Escucha</div><h2 class=\"cap-h2\">Del piano a la guitarra</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Albéniz y Granados</h3><p>Obras pianísticas llenas de resonancias guitarrísticas, transcritas por Tárrega y otros.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Manuel de Falla</h3><p>El Homenaje a Debussy dialoga con la guitarra y con el flamenco.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Tu oído</h3><p>Pregunta siempre qué voz se conserva y qué se simplifica al pasar de un instrumento a otro.</p></div></div>"
+      },
+      {
+        "id": "m24l4-06",
+        "caption": "Aula: resumen de la guitarra española.",
+        "narrate": "En resumen: la música española de guitarra se apoya en el modo frigio y en la cadencia andaluza i–VII–VI–V; la cadencia frigia Fa–Mi y el Sol sostenido del quinto grado mayor son rasgos de color. La transcripción conserva melodía, bajo y función armónica, y adapta textura y registro. Rasgueado, arpegio y tremolo forman parte de su retórica expresiva.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Color español</div><ul class=\"cb-list\"><li>Modo frigio y frigio dominante.</li><li>Cadencia andaluza: i–VII–VI–V.</li><li>Transcribir es conservar melodía, bajo y funciones.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Toca y transpórtala</div><div class=\"cb-chips\"><span class=\"cb-chip\">La m–Sol–Fa–Mi</span><span class=\"cb-chip\">Mi m–Re–Do–Si</span><span class=\"cb-chip\">Fa → Mi en Mi frigio</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Frigio</span><span class=\"cap-pill green\">Andaluza</span><span class=\"cap-pill red\">Transcribir</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L5 · La guitarra del siglo XX I: Ponce, Villa-Lobos y la expansión de la armonía */
+  C.m24l5 = {
+    "id": "m24l5",
+    "kicker": "Módulo 24",
+    "title": "La guitarra del siglo XX I: Ponce, Villa-Lobos y la expansión de la armonía",
+    "subtitle": "Acordes añadidos, pedal, arpegio amplio y color modal.",
+    "scenes": [
+      {
+        "id": "m24l5-01",
+        "caption": "Aula: Ponce, Villa-Lobos y la expansión armónica de la guitarra.",
+        "narrate": "En el siglo veinte la guitarra pasa del salón romántico a la sala de concierto con Ponce, Villa-Lobos y Segovia. La armonía se amplía: acordes añadidos, novenas, relaciones modales, pedales y resonancias que aprovechan las cuerdas al aire. La guitarra deja de imitar al piano para convertirse en un laboratorio de timbre.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 05</div><div class=\"cb-title\">Ponce y Villa-Lobos</div><p class=\"cb-text\">La guitarra entra en la sala de concierto y amplía su armonía.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Dos nombres</div><ul class=\"cb-list\"><li><strong>Ponce</strong>: México, nacionalismo e impresionismo.</li><li><strong>Villa-Lobos</strong>: Brasil, Bach y color brasileño.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Recursos</div><div class=\"cb-chips\"><span class=\"cb-chip\">Acordes añadidos</span><span class=\"cb-chip\">Séptimas y novenas</span><span class=\"cb-chip\">Pedal</span><span class=\"cb-chip\">Cuartas</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Ponce</span><span class=\"cap-pill green\">Villa-Lobos</span><span class=\"cap-pill red\">Color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l5-02",
+        "caption": "Em(add9)–Cmaj7–B7–Em: el Fa♯ añadido y el Do séptima mayor dan un color modal.",
+        "narrate": "Escucha Mi menor con novena añadida: Mi, Si, Fa sostenido, Sol. El Fa sostenido es una nota añadida que da color modal. Sigue Do séptima mayor, que actúa como sexto grado, y Si séptima, dominante que resuelve en Mi menor. La armonía sigue siendo tonal, pero el color es más rico.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Em(add9) → Cmaj7 → B7 → Em</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Un acorde añadido y un sexto grado con séptima mayor dan color modal.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Em(add9) – Cmaj7 – B7 – Em</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Em(add9): color</span><span class=\"cap-pill green\">Cmaj7 = VI7</span><span class=\"cap-pill red\">B7 → Em</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "F#4",
+                  "G4"
+                ],
+                "l": "Em(add9)",
+                "s": "Mi–Si–Fa♯–Sol"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "Cmaj7",
+                "s": "Do–Mi–Sol–Si"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D#4",
+                  "F#4",
+                  "A4"
+                ],
+                "l": "B7",
+                "s": "Si–Re♯–Fa♯–La"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "Em",
+                "s": "Mi menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.45,
+            "dur": 1.25,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l5-03",
+        "caption": "Cadena modal i–iv–VI–V7–i en Mi menor: el Do mayor ilumina el relativo antes de la dominante.",
+        "narrate": "Escucha otra progresión de sabor modal y romántico: Mi menor, La menor, Do mayor, Si séptima y Mi menor. El Do mayor, sexto grado, ilumina el relativo mayor antes de volver a la dominante. Es un esquema frecuente en preludios y estudios del siglo veinte y muestra cómo la guitarra puede cantar con armonías amplias.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cadena modal: Em–Am–C–B7–Em</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">IV y VI iluminan el relativo mayor antes de la dominante.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i–iv–VI–V7–i</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">La menor</span><span class=\"cap-pill green\">Do mayor = VI</span><span class=\"cap-pill red\">Si7 → Mi menor</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "iv",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "VI",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D#4",
+                  "F#4",
+                  "A4"
+                ],
+                "l": "V7",
+                "s": "Si7"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.08,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l5-04",
+        "caption": "Acordes añadidos, séptimas y novenas, pedal y cuerdas al aire.",
+        "narrate": "El vocabulario del siglo veinte incluye acordes añadidos como add9 o add11, séptimas y novenas que aportan densidad, y el pedal, una nota mantenida que hace resonar la armonía y cohesiona la progresión. En la guitarra, las cuerdas al aire son pedales naturales que dan un color inconfundible.",
+        "html": "<div class=\"cap-kicker\">Vocabulario</div><h2 class=\"cap-h2\">Ampliación de la armonía</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Acordes añadidos</h3><p>add9, add11: notas de color sobre tríadas y séptimas, sin perder la función.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Séptimas y novenas</h3><p>Cmaj7, Am7, D9… aportan densidad y nuevas tensiones.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Pedal y cuerdas al aire</h3><p>Una nota mantenida hace resonar la armonía y cohesiona la progresión.</p></div></div>"
+      },
+      {
+        "id": "m24l5-05",
+        "caption": "Ponce y Villa-Lobos: dos maestros que amplían el lenguaje de la guitarra.",
+        "narrate": "Manuel Ponce, mexicano, y Heitor Villa-Lobos, brasileño, son dos pilares de la guitarra del siglo veinte. Ponce escribe sonatas, preludios y variaciones con un lenguaje que mezcla nacionalismo e impresionismo. Villa-Lobos deja doce Estudios y cinco Preludios, donde el contrapunto de Bach se encuentra con ritmos y colores de Brasil.",
+        "html": "<div class=\"cap-kicker\">Dos maestros</div><h2 class=\"cap-h2\">Ponce y Villa-Lobos</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Manuel M. Ponce</h3><p>Mexicano. Sonatas, preludios, variaciones y obras breves: nacionalismo, impresionismo y escritura idiomática.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Heitor Villa-Lobos</h3><p>Brasileño. Doce Estudios, cinco Preludios, Bachianas: contrapunto de Bach, ritmos y colores de Brasil.</p></div></div>"
+      },
+      {
+        "id": "m24l5-06",
+        "caption": "Aula: resumen de Ponce, Villa-Lobos y la expansión armónica.",
+        "narrate": "En resumen: Ponce y Villa-Lobos amplían el lenguaje de la guitarra con acordes añadidos, séptimas, novenas, pedal y color modal. La escritura guitarrística del siglo veinte piensa en la resonancia y el timbre como parte de la armonía. Para analizar un arpegio, redúcelo a sus notas reales y descubre su función.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Siglo XX I</div><ul class=\"cb-list\"><li>Acordes añadidos, séptimas y novenas.</li><li>Pedal y cuerdas al aire como resonancia.</li><li>El arpegio amplio es textura y armonía.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Reduce y analiza</div><div class=\"cb-chips\"><span class=\"cb-chip\">Toca un arpegio y reduce sus notas</span><span class=\"cb-chip\">Busca el pedal de una pieza</span><span class=\"cb-chip\">Identifica un acorde añadido</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">add9</span><span class=\"cap-pill green\">Pedal</span><span class=\"cap-pill red\">Color modal</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L6 · Leo Brouwer: pensamiento armónico y composición para guitarra */
+  C.m24l6 = {
+    "id": "m24l6",
+    "kicker": "Módulo 24",
+    "title": "Leo Brouwer: pensamiento armónico y composición para guitarra",
+    "subtitle": "Anacrusa, silencio, ostinato, cuartas, ritmos cubanos y timbre.",
+    "scenes": [
+      {
+        "id": "m24l6-01",
+        "caption": "Aula: Leo Brouwer, la anacrusa y el silencio como material compositivo.",
+        "narrate": "Leo Brouwer, nacido en La Habana en mil novecientos treinta y nueve, es una de las figuras mayores de la guitarra y de la composición latinoamericana. Su música recorre el nacionalismo cubano, la experimentación y una síntesis personalísima. Para Brouwer, la anacrusa, el silencio y la célula inicial generan toda la forma.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 06</div><div class=\"cb-title\">Leo Brouwer</div><p class=\"cb-text\">Anacrusa, silencio, capas: otra manera de pensar la guitarra.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Ideas clave</div><ul class=\"cb-list\"><li>La <strong>anacrusa</strong> genera el material.</li><li>El <strong>silencio</strong> es forma y ritmo.</li><li>El <strong>ostinato</strong> crea capas y continuidad.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Sonoridades</div><div class=\"cb-chips\"><span class=\"cb-chip\">Cuartas</span><span class=\"cb-chip\">Cuerdas al aire</span><span class=\"cb-chip\">Ritmos cubanos</span><span class=\"cb-chip\">Técnica extendida</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Anacrusa</span><span class=\"cap-pill green\">Silencio</span><span class=\"cap-pill red\">Capas</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l6-02",
+        "caption": "Célula de anacrusa y silencio: La–Do–Si–La y respuesta Mi–Re–Do–Si–La.",
+        "narrate": "Escucha una célula brouweriana: después de un silencio suena La, Do, Si, La. Esa anacrusa genera el material. La respuesta amplía el ámbito: Mi, Re, Do, Si, La, y vuelve a cerrar. El silencio no es un hueco: articula la frase y da espacio a la resonancia.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Célula de anacrusa con silencios</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Do–Si–La tras un silencio; respuesta Mi–Re–Do–Si–La.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Anacrusa y silencio</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Silencio</span><span class=\"cap-pill green\">La–Do–Si–La</span><span class=\"cap-pill red\">Respuesta</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "rest": true,
+                "d": 1.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "rest": true,
+                "d": 1
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "D5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "rest": true,
+                "d": 1
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l6-03",
+        "caption": "Dos sonoridades por cuartas: La–Re–Sol–Do y las cuerdas al aire Mi–La–Re–Sol, con retorno.",
+        "narrate": "Mira dos sonoridades por cuartas que se alternan. La primera, La, Re, Sol, Do, con notas pisadas; la segunda, Mi, La, Re, Sol, con cuerdas al aire. No hay función tonal ni cadencia: la forma nace de la alternancia, de la resonancia y del timbre. Es una textura por capas más que una progresión de acordes.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cuartas y cuerdas al aire</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Re–Sol–Do / Mi–La–Re–Sol / La–Re–Sol–Do.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cuartas y cuerdas al aire</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Cuartas</span><span class=\"cap-pill green\">Cuerdas al aire</span><span class=\"cap-pill red\">Sin cadencia</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "D4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "Cuartas",
+                "s": "La–Re–Sol–Do"
+              },
+              {
+                "n": [
+                  "E3",
+                  "A3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "Cuerdas al aire",
+                "s": "Mi–La–Re–Sol"
+              },
+              {
+                "n": [
+                  "A3",
+                  "D4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "Cuartas",
+                "s": "retorno"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.7,
+            "dur": 1.45,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l6-04",
+        "caption": "Anacrusa, silencio y ostinato como herramientas de composición.",
+        "narrate": "La anacrusa es el impulso previo al tiempo fuerte que genera el material. El silencio recorta, articula y crea expectativa: es material compositivo. Y el ostinato es una célula que se repite y se transforma, ya sea rítmica, melódica o armónica. Con estas tres herramientas Brouwer construye capas y microformas.",
+        "html": "<div class=\"cap-kicker\">Herramientas</div><h2 class=\"cap-h2\">Anacrusa, silencio y ostinato</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Anacrusa</h3><p>Impulso previo al tiempo fuerte que genera el material: una o dos notas, un intervalo, un ritmo.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Silencio</h3><p>Recorta, articula y da expectativa. Es material compositivo, no ausencia de música.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Ostinato</h3><p>Célula que se repite y se transforma; puede ser rítmica, melódica o armónica.</p></div></div>"
+      },
+      {
+        "id": "m24l6-05",
+        "caption": "Cuartas, timbre, técnica extendida y ritmos cubanos.",
+        "narrate": "Brouwer trabaja con acordes por cuartas y cuerdas al aire que producen sonoridades abiertas. El timbre se vuelve material: armónicos, apagados, percusión sobre la tapa, tapping. Y los ritmos cubanos —son, guajira, rumba, danzón— aportan síncopas y contratiempos que se superponen en capas.",
+        "html": "<div class=\"cap-kicker\">Color y ritmo</div><h2 class=\"cap-h2\">Cuartas, timbre y Cuba</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Cuartas y cuerdas al aire</h3><p>Sonoridades abiertas, sin tercera funcional, que se acercan a la armonía modal.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Timbre y técnica extendida</h3><p>Armónicos, apagados, percusión sobre la tapa y tapping: el sonido es material.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Ritmos cubanos</h3><p>Son, guajira, rumba, danzón: síncopas, contratiempos y celdas rítmicas que se superponen.</p></div></div>"
+      },
+      {
+        "id": "m24l6-06",
+        "caption": "Aula: resumen del pensamiento compositivo de Leo Brouwer.",
+        "narrate": "En resumen: Brouwer integra anacrusa, silencio, ostinato, cuartas, ritmos cubanos y técnicas extendidas. La forma puede nacer de capas y transformaciones, no solo de frases simétricas. La alternancia de cuartas y cuerdas al aire crea sonoridades abiertas. Y la libertad contemporánea exige una notación y una digitación muy precisas.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Pensar con Brouwer</div><ul class=\"cb-list\"><li>Anacrusa, silencio y ostinato generan forma.</li><li>Cuartas y cuerdas al aire crean sonoridades abiertas.</li><li>La libertad exige notación y digitación precisas.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Componer con capas</div><div class=\"cb-chips\"><span class=\"cb-chip\">Ostinato de 4 notas</span><span class=\"cb-chip\">Melodía en anacrusa</span><span class=\"cb-chip\">Un silencio que separe</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Anacrusa</span><span class=\"cap-pill green\">Silencio</span><span class=\"cap-pill red\">Capas</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L7 · La guitarra venezolana y latinoamericana: Alirio Díaz, Lauro y el vals */
+  C.m24l7 = {
+    "id": "m24l7",
+    "kicker": "Módulo 24",
+    "title": "La guitarra venezolana y latinoamericana: Alirio Díaz, Lauro y el vals",
+    "subtitle": "Vals criollo, joropo, pasaje y la escuela guitarrística venezolana.",
+    "scenes": [
+      {
+        "id": "m24l7-01",
+        "caption": "Aula: la guitarra venezolana, Alirio Díaz y Antonio Lauro.",
+        "narrate": "La guitarra llegó a América con la colonia y se convirtió en el instrumento central de la música popular venezolana. En el siglo veinte, Alirio Díaz la llevó a los grandes escenarios del mundo e impulsó la obra de Antonio Lauro, cuyos valses y joropos son hoy repertorio obligado. Su armonía combina claridad tonal, giros modales y ritmos sincopados.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 07</div><div class=\"cb-title\">Guitarra venezolana</div><p class=\"cb-text\">Alirio Díaz, Antonio Lauro, vals y joropo.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Dos nombres</div><ul class=\"cb-list\"><li><strong>Alirio Díaz</strong>: intérprete y difusor universal.</li><li><strong>Antonio Lauro</strong>: valses, suite y joropos.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Géneros</div><div class=\"cb-chips\"><span class=\"cb-chip\">Vals criollo 3/4</span><span class=\"cb-chip\">Joropo</span><span class=\"cb-chip\">Pasaje</span><span class=\"cb-chip\">Hemiolas</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Alirio Díaz</span><span class=\"cap-pill green\">Lauro</span><span class=\"cap-pill red\">Vals y joropo</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l7-02",
+        "caption": "Vals criollo en La menor: i–iv–V7–i, con bajo en el tiempo 1 y acordes o arpegios en 2 y 3.",
+        "narrate": "Escucha el esqueleto de un vals criollo en La menor: La menor, Re menor, Mi séptima y La menor. El bajo marca el tiempo uno y los acordes o arpegios responden en dos y tres. La melodía se mueve por grados y diseña el fraseo; el Mi séptima aporta la sensible Sol sostenido.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Vals criollo en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–iv–V7–i: La menor–Re menor–Mi7–La menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Vals criollo</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">3/4: bajo en 1</span><span class=\"cap-pill green\">Acordes en 2 y 3</span><span class=\"cap-pill red\">Sol♯: sensible</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "iv",
+                "s": "Re menor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "D4"
+                ],
+                "l": "V7",
+                "s": "Mi7"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.45,
+            "dur": 1.25,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l7-03",
+        "caption": "Melodía de vals en 3/4: Mi–Re–Mi–Re–Do | Si–Do–La.",
+        "narrate": "Escucha un pequeño giro melódico en tres cuartos: Mi, Re, Mi, Re, Do, y después Si, Do, La. La melodía dibuja un arco y cae en la tónica La. En el vals criollo, esta línea se acompaña con bajo en el uno y acordes o arpegios en dos y tres; en el joropo, el acento desplazado y las hemiolas le dan un carácter más danzante.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Giro melódico de vals en 3/4</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Mi–Re–Mi–Re–Do | Si–Do–La.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Melodía en 3/4</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Tres tiempos</span><span class=\"cap-pill green\">Arco melódico</span><span class=\"cap-pill red\">Cae en La</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              3,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "D5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "D5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 2
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.42,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l7-04",
+        "caption": "Alirio Díaz, Antonio Lauro y el vals criollo.",
+        "narrate": "Alirio Díaz nació en Carora y fue uno de los grandes guitarristas del siglo veinte; difundió la obra de Antonio Lauro y la música latinoamericana. Lauro dejó valses, una suite venezolana y piezas inspiradas en el joropo. El vals criollo se escribe en tres cuartos, con bajo en el tiempo uno y acordes o arpegios en dos y tres.",
+        "html": "<div class=\"cap-kicker\">La escuela venezolana</div><h2 class=\"cap-h2\">Alirio Díaz y Antonio Lauro</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Alirio Díaz</h3><p>Nacido en Carora, fue uno de los grandes guitarristas del siglo XX. Difundió a Lauro y la música latinoamericana y escribió ensayos sobre la guitarra venezolana.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Antonio Lauro</h3><p>Compositor y guitarrista. Valses venezolanos, Suite venezolana, El marabino, Carora, Angostura, Natalia y piezas de inspiración popular.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Vals criollo</h3><p>3/4; bajo en el tiempo 1 y acordes o arpegios en 2 y 3; melodía cantable y adornada.</p></div></div>"
+      },
+      {
+        "id": "m24l7-05",
+        "caption": "Joropo, pasaje y acompañamiento: ritmo y carácter de la guitarra venezolana.",
+        "narrate": "El joropo combina tres cuartos y seis octavos en hemiolas, acentúa los contratiempos y usa rasgueos y arpegios vivos. El pasaje es una forma instrumental lírica y virtuosa del joropo. En ambos, el pulgar mantiene el bajo y la mano derecha responde con acordes o arpegios: la independencia rítmica es esencial.",
+        "html": "<div class=\"cap-kicker\">Ritmo y carácter</div><h2 class=\"cap-h2\">Vals y joropo</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Joropo</h3><p>Combina 3/4 y 6/8 (hemiola), acentos desplazados, rasgueos y arpegios vivos.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Pasaje</h3><p>Forma instrumental lírica y virtuosa del joropo; la melodía y el acompañamiento se cruzan.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Acompañamiento</h3><p>El pulgar mantiene el bajo; la mano derecha responde con acordes o arpegios. La independencia rítmica es esencial.</p></div></div>"
+      },
+      {
+        "id": "m24l7-06",
+        "caption": "Aula: resumen de la guitarra venezolana y latinoamericana.",
+        "narrate": "En resumen: Alirio Díaz y Antonio Lauro llevan la guitarra venezolana al concierto internacional. El vals criollo combina bajo en uno, acordes o arpegios en dos y tres, y una melodía cantable; el joropo y el pasaje aportan hemiolas, síncopas y rasgueos. La armonía es tonal, con dominantes secundarias y giros modales frecuentes.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Guitarra venezolana</div><ul class=\"cb-list\"><li>Alirio Díaz y Antonio Lauro: escuela y repertorio.</li><li>Vals criollo en 3/4: bajo en 1, acordes en 2 y 3.</li><li>Joropo y pasaje: hemiolas, síncopas y rasgueos.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Toca un vals</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo en 1</span><span class=\"cb-chip\">Acordes en 2 y 3</span><span class=\"cb-chip\">Canta la melodía</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Vals 3/4</span><span class=\"cap-pill green\">Joropo</span><span class=\"cap-pill red\">Alirio Díaz</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M24L8 · Taller de análisis armónico y transcripción */
+  C.m24l8 = {
+    "id": "m24l8",
+    "kicker": "Módulo 24",
+    "title": "Taller de análisis armónico y transcripción",
+    "subtitle": "Reducir, cifrar, interpretar y comentar una obra de guitarra.",
+    "scenes": [
+      {
+        "id": "m24l8-01",
+        "caption": "Aula: método de análisis armónico y transcripción para guitarra.",
+        "narrate": "Analizar una obra de guitarra no es hacer una lista de acordes: es reconstruir la arquitectura que hay detrás de un arpegio, un pedal o una melodía acompañada. Este taller propone cinco pasos: escuchar con partitura, reducir la textura, cifrar las funciones, interpretar cadencias y regiones, y comentar la relación entre armonía, textura y digitación.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 24 · Cápsula 08</div><div class=\"cb-title\">Taller de análisis</div><p class=\"cb-text\">Escuchar, reducir, cifrar, interpretar y comentar.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Cinco pasos</div><ul class=\"cb-list\"><li>Escuchar con partitura.</li><li>Reducir a bajo, melodía y armonía.</li><li>Cifrar funciones.</li><li>Interpretar cadencias y regiones.</li><li>Comentar textura, digitación y efecto.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Objetivo</div><div class=\"cb-chips\"><span class=\"cb-chip\">Explicar lo que se oye</span><span class=\"cb-chip\">No solo etiquetar acordes</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Reducir</span><span class=\"cap-pill green\">Cifrar</span><span class=\"cap-pill red\">Comentar</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.3,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m24l8-02",
+        "caption": "Reducción de un estudio en Sol mayor: I–vi–ii–V7–I–V7, con semicadencia final.",
+        "narrate": "Mira la reducción de un estudio de ocho compases en Sol mayor: tónica, relativa, segundo grado, dominante séptima, tónica y dominante séptima final. La textura original podría ser un arpegio, pero la reducción deja ver la simetría y el equilibrio de funciones. La frase principal cierra en la tónica en el compás siete y el último V7 abre una semicadencia.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Modelo para reducir en Sol mayor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">I–vi–ii–V7–I–V7: ocho compases con semicadencia final.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">I–vi–ii–V7–I–V7</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">I–vi–ii–V7–I–V7</span><span class=\"cap-pill green\">Cierre en I</span><span class=\"cap-pill red\">Semicadencia final</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "I",
+                "s": "compases 1–2"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "vi",
+                "s": "compases 3–4"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "ii",
+                "s": "compás 5"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F#4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "V7",
+                "s": "compás 6"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "I",
+                "s": "compás 7"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F#4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "V7",
+                "s": "compás 8: semicadencia"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.1,
+            "dur": 0.98,
+            "vel": 0.43
+          }
+        ]
+      },
+      {
+        "id": "m24l8-03",
+        "caption": "Do–Sol/Si–La menor–Fa–Sol7: un bajo caminante Do–Si–La–Fa–Sol.",
+        "narrate": "Escucha un modelo con bajo caminante: Do, Sol con Si en el bajo, La menor, Fa y Sol séptima. El bajo desciende Do, Si, La, Fa, Sol y las voces superiores se conducen con suavidad. La armonía se enriquece por la línea del bajo y no por acordes más complejos. Es un recurso muy idiomático en la guitarra.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Modelo con bajo caminante</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Do–Sol/Si–La menor–Fa–Sol7: el bajo desciende Do–Si–La–Fa–Sol.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Do–Sol/Si–La m–Fa–Sol7</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">I–V6–vi–IV–V7</span><span class=\"cap-pill green\">Bajo: Do–Si–La–Fa–Sol</span><span class=\"cap-pill red\">Bajo caminante</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do"
+              },
+              {
+                "n": [
+                  "B3",
+                  "D4",
+                  "G4",
+                  "B4"
+                ],
+                "l": "V6",
+                "s": "Sol/Si"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "A3",
+                  "C4",
+                  "F4"
+                ],
+                "l": "IV",
+                "s": "Fa"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "Sol7"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.1,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m24l8-04",
+        "caption": "Reducir, cifrar y comentar: las tres operaciones del análisis.",
+        "narrate": "El análisis se apoya en tres operaciones. Reducir es quedarse con el bajo estructural y la melodía principal en valores largos, eliminando arpegios y adornos. Cifrar es asignar grado y función a cada acorde reducido, señalando inversiones. Y comentar es relacionar la armonía con la textura, la digitación, el registro y el carácter expresivo.",
+        "html": "<div class=\"cap-kicker\">Operaciones</div><h2 class=\"cap-h2\">Reducir, cifrar, comentar</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Reducir</h3><p>Escribir el bajo estructural y la melodía principal en valores largos; eliminar arpegios y adornos.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Cifrar</h3><p>Asignar grado y función a los acordes reducidos; señalar inversiones y notas del bajo.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Comentar</h3><p>Relacionar armonía con textura, digitación, registro y carácter expresivo.</p></div></div>"
+      },
+      {
+        "id": "m24l8-05",
+        "caption": "Preguntas para analizar una obra de guitarra: bajo y cadencias, textura, cromatismos y digitación, y comparación.",
+        "narrate": "Al analizar una obra pregúntate por el bajo estructural y las cadencias; por la textura y cómo afecta a la percepción; por los cromatismos, préstamos y el condicionamiento de las cuerdas al aire; y compara tu reducción con la partitura, otras grabaciones y otras ediciones. La reducción no es única, pero debe explicar lo que oyes.",
+        "html": "<div class=\"cap-kicker\">Qué mirar</div><h2 class=\"cap-h2\">Preguntas para una obra de guitarra</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bajo y cadencias</h3><p>¿Cuál es el bajo estructural? ¿Dónde están las cadencias y de qué tipo son?</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Textura</h3><p>¿Bloque, arpegio, campanella, melodía con bajo o tremolo? ¿Cómo afecta a la percepción?</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:2\"><h3>Cromatismos y digitación</h3><p>¿Hay préstamos modales o alteraciones? ¿Las cuerdas al aire condicionan la armonía?</p></div><div class=\"cap-card red cap-anim\" style=\"--i:3\"><h3>Comparar</h3><p>Compara tu reducción con la partitura y con otras grabaciones o ediciones.</p></div></div><div class=\"cap-row\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Escuchar</span><span class=\"cap-pill green\">Reducir</span><span class=\"cap-pill red\">Explicar</span></div>"
+      },
+      {
+        "id": "m24l8-06",
+        "caption": "Aula: resumen del taller de análisis y transcripción.",
+        "narrate": "En resumen: el análisis de una obra de guitarra requiere escuchar, reducir, cifrar, interpretar y comentar. La reducción separa bajo estructural, melodía y armonía de arpegios y adornos. El bajo caminante enriquece la armonía con movimientos por grados. Y el comentario debe relacionar armonía, textura, digitación y efecto expresivo.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de guitarra</span><span class=\"cap-class-topic\">Módulo 24 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Escuchar con mapa</div><ul class=\"cb-list\"><li>Escuchar, reducir, cifrar, interpretar y comentar.</li><li>El bajo caminante enriquece la armonía.</li><li>La reducción debe explicar lo que se oye.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Analiza una obra</div><div class=\"cb-chips\"><span class=\"cb-chip\">Marca las cadencias</span><span class=\"cb-chip\">Escribe el bajo estructural</span><span class=\"cb-chip\">Comenta la textura</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Reducir</span><span class=\"cap-pill green\">Cifrar</span><span class=\"cap-pill red\">Comentar</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L1 · La idea compositiva y el taller de guitarra */
+  C.m25l1 = {
+    "id": "m25l1",
+    "kicker": "Módulo 25",
+    "title": "La idea compositiva y el taller de guitarra",
+    "subtitle": "Célula, motivo, tema, textura y el oficio de componer para guitarra.",
+    "scenes": [
+      {
+        "id": "m25l1-01",
+        "caption": "Aula de composición: célula, motivo y tema; componer en la guitarra y planificar en papel.",
+        "narrate": "Bienvenidos al aula de composición. Componer para guitarra empieza con una idea que pertenece al instrumento: un intervalo que la mano encuentra con facilidad, un ritmo que el pulgar y los dedos pueden sostener, una resonancia de cuerda al aire. Hoy pensamos la obra como un proyecto que va de la célula al plan formal, sin separar invención y digitación.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 01</div><div class=\"cb-title\">La idea compositiva</div><p class=\"cb-text\">De la célula al tema: pensar con el oído y con el mástil.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tres niveles</div><ul class=\"cb-list\"><li><strong>Célula</strong>: dos o tres notas, un intervalo, un ritmo.</li><li><strong>Motivo</strong>: figura breve con identidad.</li><li><strong>Tema</strong>: frase que integra motivo, armonía y carácter.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Dos maneras</div><div class=\"cb-chips\"><span class=\"cb-chip\">Componer en la guitarra</span><span class=\"cb-chip\">Planificar en papel</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Célula</span><span class=\"cap-pill green\">Motivo</span><span class=\"cap-pill red\">Tema</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l1-02",
+        "caption": "Célula y respuesta en La menor: Mi–Re–Do–Si–La | Do–Si–La (silencio).",
+        "narrate": "Escucha una célula y su respuesta. Primero desciende por grados: Mi, Re, Do, Si, La. Después responde Do, Si, La y deja un silencio. La célula ya contiene el ADN melódico de la pieza: el descenso por grados y el ritmo. El silencio final abre espacio a la repetición o a la transformación.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Célula y respuesta en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Mi–Re–Do–Si–La | Do–Si–La y silencio.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Célula y respuesta</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Mi–Re–Do–Si–La</span><span class=\"cap-pill green\">Respuesta más breve</span><span class=\"cap-pill red\">Silencio final</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "D5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "rest": true,
+                "d": 2
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l1-03",
+        "caption": "Esquema armónico en La menor: i–VI–III–V (La menor–Fa–Do–Mi).",
+        "narrate": "Mira un esquema armónico sencillo para un estudio: La menor, Fa, Do y Mi mayor. La mano izquierda encuentra formas abiertas y la melodía puede desarrollarse sobre él con la célula anterior. Observa el descenso del bajo La–Fa–Do–Mi y el Sol sostenido del último acorde, sensible de La.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Esquema armónico de taller en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–VI–III–V: La menor–Fa–Do–Mi.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i–VI–III–V</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">La menor</span><span class=\"cap-pill green\">Fa–Do</span><span class=\"cap-pill red\">Mi: sensible Sol♯</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "E4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "C4",
+                  "F4",
+                  "A4"
+                ],
+                "l": "VI",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "III",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G#4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l1-04",
+        "caption": "Repetición, variación, secuencia, inversión y fragmentación.",
+        "narrate": "Para desarrollar la célula puedes repetirla, variarla, trasladarla a otro grado en secuencia, invertir la dirección de sus intervalos o fragmentarla. Cada transformación conserva algo reconocible y cambia otra cosa. Schoenberg llama a esto trabajo temático: la obra entera nace de una idea breve que se despliega.",
+        "html": "<div class=\"cap-kicker\">Desarrollo</div><h2 class=\"cap-h2\">Transformar la célula</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Repetición y variación</h3><p>Repite la célula igual o cambia su ritmo, su intervalo, su armonía o su timbre.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Secuencia</h3><p>Traslada la célula a otro grado o altura, manteniendo su perfil.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Inversión y fragmentación</h3><p>Cambia la dirección de los intervalos o usa solo una parte del motivo.</p></div></div>"
+      },
+      {
+        "id": "m25l1-05",
+        "caption": "Taller: componer en la guitarra o para la guitarra, y planificar antes de escribir.",
+        "narrate": "Componer en la guitarra aprovecha la resonancia, las cuerdas al aire y los gestos de la mano, pero corre el riesgo de repetir fórmulas cómodas. Componer para la guitarra, lejos del instrumento, favorece la imaginación formal pero exige comprobar la digitación. El mejor método combina ambos: boceto en el instrumento y plan en papel.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller</div><div class=\"cb-title\">¿En la guitarra o para la guitarra?</div><ul class=\"cb-list\"><li><strong>En</strong> la guitarra: aprovecha resonancia y gestos; riesgo de fórmulas cómodas.</li><li><strong>Para</strong> la guitarra: libertad formal; exige comprobar digitación y registro.</li><li><strong>Método</strong>: boceto en el instrumento, plan en papel.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Antes de escribir</div><div class=\"cb-chips\"><span class=\"cb-chip\">Célula</span><span class=\"cb-chip\">Esquema armónico</span><span class=\"cb-chip\">Textura</span><span class=\"cb-chip\">Plan de 8 compases</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Boceto</span><span class=\"cap-pill green\">Plan</span><span class=\"cap-pill red\">Revisión</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l1-06",
+        "caption": "Aula: resumen de la idea compositiva y del taller inicial.",
+        "narrate": "En resumen: célula, motivo y tema son niveles de una misma idea; la célula es la unidad mínima. La repetición, la variación, la secuencia, la inversión y la fragmentación la desarrollan. Componer en la guitarra y planificar en papel se complementan. Y recuerda: la idea manda, pero la guitarra responde.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 01</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">La idea manda</div><ul class=\"cb-list\"><li>Célula → motivo → tema.</li><li>Repetición, variación, secuencia, inversión, fragmentación.</li><li>La guitarra responde: si una célula pide cuerda al aire, déjala crecer.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Cinco minutos</div><div class=\"cb-chips\"><span class=\"cb-chip\">Escribe una célula de 4 notas</span><span class=\"cb-chip\">Inventa una respuesta</span><span class=\"cb-chip\">Arpegia un acorde con ella</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Célula</span><span class=\"cap-pill green\">Plan</span><span class=\"cap-pill red\">Guitarra</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L2 · Taller de estilo barroco: invención, danza y bajo continuo */
+  C.m25l2 = {
+    "id": "m25l2",
+    "kicker": "Módulo 25",
+    "title": "Taller de estilo barroco: invención, danza y bajo continuo",
+    "subtitle": "Bajo cifrado, secuencias, forma binaria y ornamentos en la guitarra.",
+    "scenes": [
+      {
+        "id": "m25l2-01",
+        "caption": "Aula: gramática del Barroco para componer en la guitarra.",
+        "narrate": "El Barroco es el gran laboratorio del bajo continuo y de la forma binaria. Componer para guitarra en este estilo no consiste en imitar a Bach, sino en comprender sus reglas: una línea de bajo que camina, secuencias que impulsan el discurso, cadencias que modulan y una textura que puede ser contrapuntística o de arpegio.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 02</div><div class=\"cb-title\">Taller de estilo barroco</div><p class=\"cb-text\">Bajo continuo, secuencia, forma binaria y ornamentos.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">La gramática</div><ul class=\"cb-list\"><li>El <strong>bajo</strong> define la armonía.</li><li>Las <strong>secuencias</strong> impulsan el desarrollo.</li><li>La <strong>forma binaria</strong> A–B organiza las danzas.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">La guitarra</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo primero</span><span class=\"cb-chip\">Cifra y voces</span><span class=\"cb-chip\">Campanella y ornamentos</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo</span><span class=\"cap-pill green\">Secuencia</span><span class=\"cap-pill red\">Binaria</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l2-02",
+        "caption": "Secuencia barroca por quintas: Do–La menor–Re menor–Sol7–Do.",
+        "narrate": "Escucha una secuencia barroca por quintas: Do, La menor, Re menor, Sol séptima y Do. El bajo desciende por quintas, Do, La, Re, Sol, Do, y cada acorde prepara el siguiente. Es un modelo que puede ornamentarse con notas de paso en las voces superiores y repetirse en otra posición para ganar desarrollo.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Secuencia por quintas con bajo caminante</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Do–La menor–Re menor–Sol7–Do: I–vi–ii–V7–I.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Secuencia por quintas</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Do–La–Re–Sol–Do</span><span class=\"cap-pill green\">Bajo por quintas</span><span class=\"cap-pill red\">Secuencia</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "ii",
+                "s": "Re menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "Sol7"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "Do mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.1,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l2-03",
+        "caption": "Plan armónico binario en Sol: A va de la tónica a la dominante; B explora la relativa y vuelve a la dominante.",
+        "narrate": "Mira un plan armónico binario en Sol mayor. La sección A parte de la tónica y se detiene en la dominante. La sección B explora la relativa menor, Mi menor, y vuelve a la dominante para cerrar. En una forma binaria completa se añade la vuelta a la tónica tras el V7. Diseña primero este viaje tonal y después escribe las notas.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Plan armónico de una forma binaria</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">A: I–vi–IV–V7 | B: vi–V7 (y vuelta a I).</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Forma binaria en Sol</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">A: Sol → Re7</span><span class=\"cap-pill green\">B: Mi menor → Re7</span><span class=\"cap-pill red\">Forma binaria</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "A",
+                "s": "I"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "A",
+                "s": "vi"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "A",
+                "s": "IV"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F#4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "A",
+                "s": "V7"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "B",
+                "s": "vi (nueva región)"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F#4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "B",
+                "s": "V7 → I"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.15,
+            "dur": 1.02,
+            "vel": 0.43
+          }
+        ]
+      },
+      {
+        "id": "m25l2-04",
+        "caption": "Bajo, secuencia e imitación, ornamentos: tres decisiones del taller barroco.",
+        "narrate": "En el taller barroco hay tres decisiones fundamentales. Primero, el bajo y su cifra: escribe el bajo en valores largos, cántalo y realiza las voces con cuerdas al aire. Segundo, la secuencia y la imitación: repite un modelo en distintos grados o haz que una voz responda a otra. Tercero, los ornamentos: trinos, mordentes y apoyaturas que resuelven por grado conjunto.",
+        "html": "<div class=\"cap-kicker\">Oficio barroco</div><h2 class=\"cap-h2\">Tres decisiones</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Bajo y cifra</h3><p>Escribe el bajo en valores largos y cántalo. Después realiza el cifrado con voces cercanas y cuerdas al aire.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Secuencia e imitación</h3><p>Repite un modelo en distintos grados o imita una voz en otra; genera desarrollo sin perder unidad.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Ornamentos</h3><p>Trinos, mordentes y apoyaturas en la melodía o el bajo; siempre resuelven por grado conjunto.</p></div></div>"
+      },
+      {
+        "id": "m25l2-05",
+        "caption": "Taller barroco: pasos para una invención o danza y errores que evitar.",
+        "narrate": "Para componer una invención o una danza barroca, empieza por el bajo y la secuencia; realiza el cifrado con dos o tres voces; planifica la sección A hacia la dominante y la B de vuelta a la tónica; y añade ornamentos y campanella con criterio. Evita quedarte en acordes en bloque sin movimiento, los ornamentos sin dirección y las secuencias interminables.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller barroco</div><div class=\"cb-title\">Pasos de una invención o danza</div><ul class=\"cb-list\"><li>Elige el bajo y la secuencia.</li><li>Realiza el cifrado con dos o tres voces.</li><li>Planifica A hacia la dominante y B de vuelta.</li><li>Añade ornamentos y campanella.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Evita</div><div class=\"cb-chips\"><span class=\"cb-chip\">Acordes en bloque sin movimiento</span><span class=\"cb-chip\">Ornamentos sin dirección</span><span class=\"cb-chip\">Secuencias interminables</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo</span><span class=\"cap-pill green\">Cifra</span><span class=\"cap-pill red\">Ornamento</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l2-06",
+        "caption": "Aula: resumen del taller de estilo barroco.",
+        "narrate": "En resumen: el barroco se organiza sobre el bajo continuo, la secuencia, la imitación y la forma binaria. La secuencia por quintas es un motor de desarrollo y modulación. En la guitarra, escribe y canta primero el bajo; después realiza las voces con cuerdas al aire, campanella y ornamentos. El movimiento de las voces es lo que hace barroco al estilo.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 02</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Barroco en la guitarra</div><ul class=\"cb-list\"><li>Bajo continuo, secuencia e imitación.</li><li>Forma binaria con viaje tonal.</li><li>Campanella, cuerdas al aire y ornamentos.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Ocho compases</div><div class=\"cb-chips\"><span class=\"cb-chip\">Bajo por quintas</span><span class=\"cb-chip\">Sección A → V</span><span class=\"cb-chip\">Sección B → I</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Bajo</span><span class=\"cap-pill green\">Secuencia</span><span class=\"cap-pill red\">Binaria</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L3 · Taller de estilo clásico: frase, simetría y variación */
+  C.m25l3 = {
+    "id": "m25l3",
+    "kicker": "Módulo 25",
+    "title": "Taller de estilo clásico: frase, simetría y variación",
+    "subtitle": "Oración, período, ritmo armónico, tema con variaciones y minueto.",
+    "scenes": [
+      {
+        "id": "m25l3-01",
+        "caption": "Aula: la frase clásica, la oración, el período y el tema con variaciones.",
+        "narrate": "El clasicismo no busca la sorpresa constante sino el equilibrio: frases que se responden, cadencias que puntúan, un tema que se reconoce y se transforma. En la guitarra, Sor y Aguado demostraron que ese ideal podía realizarse con melodía cantable, bajo funcional y un acompañamiento transparente.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 03</div><div class=\"cb-title\">Taller de estilo clásico</div><p class=\"cb-text\">Claridad, simetría y equilibrio: la frase que respira.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Formas de frase</div><ul class=\"cb-list\"><li><strong>Oración</strong>: idea básica + continuación + cadencia.</li><li><strong>Período</strong>: antecedente + consecuente.</li><li>Cadencias simétricas y claras.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Recursos</div><div class=\"cb-chips\"><span class=\"cb-chip\">Tema con variaciones</span><span class=\"cb-chip\">Minueto</span><span class=\"cb-chip\">Arpegio y melodía acompañada</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Simetría</span><span class=\"cap-pill green\">Cadencia</span><span class=\"cap-pill red\">Variación</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l3-02",
+        "caption": "Tema clásico en Do mayor: I–vi–ii–V7–I, con cadencia final.",
+        "narrate": "Escucha un tema clásico en Do mayor: tónica, relativa, segundo grado, dominante séptima y tónica. La idea básica ocupa los primeros compases, el contraste sigue y la cadencia cierra. El Sol séptima conserva la sensible y la séptima. La mano izquierda puede acompañar con arpegios y una melodía sencilla.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Tema clásico en Do mayor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">I–vi–ii–V7–I: idea, contraste, preparación y cadencia.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Tema clásico</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">I–vi–ii–V7–I</span><span class=\"cap-pill green\">Simetría</span><span class=\"cap-pill red\">Cadencia final</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "idea básica"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "vi",
+                "s": "contraste"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "ii",
+                "s": "preparación"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "F4"
+                ],
+                "l": "V7",
+                "s": "dominante"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "I",
+                "s": "cadencia"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.1,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l3-03",
+        "caption": "Gesto de minueto en 3/4: Sol (blanca)–La (negra) | Si (blanca)–Do (negra).",
+        "narrate": "Escucha un gesto de minueto en tres cuartos. La melodía sube Sol, La, Si, Do con ritmo de blanca y negra. El tres por tres se apoya en ese balance. Una segunda semifrase podría responder descendiendo y cerrar en la tónica. Fíjate en la claridad del contorno y en la simetría de los dos compases.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Gesto de minueto en 3/4</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Sol–La | Si–Do: blanca–negra en dos compases.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Minueto en 3/4</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">3/4: blanca–negra</span><span class=\"cap-pill green\">Ascenso por grados</span><span class=\"cap-pill red\">Respuesta descendente</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              3,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "G4"
+                ],
+                "d": 2
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 2
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 1
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.42,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l3-04",
+        "caption": "Oración, período y tema con variaciones: las formas clásicas básicas.",
+        "narrate": "La oración presenta una idea básica, la continúa y cierra con una cadencia, activando el ritmo armónico hacia el final. El período tiene un antecedente que suspende y un consecuente que concluye. Y el tema con variaciones mantiene la estructura armónica mientras transforma textura, ritmo, color o registro. Son las formas clásicas básicas.",
+        "html": "<div class=\"cap-kicker\">Estructura</div><h2 class=\"cap-h2\">Oración, período y variaciones</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Oración</h3><p>Idea básica (2 compases) + continuación + cadencia. El ritmo armónico se activa hacia el final.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Período</h3><p>Antecedente que suspende en semicadencia + consecuente que concluye con cadencia perfecta.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Tema con variaciones</h3><p>Se mantiene la estructura armónica y se transforman textura, ritmo, color o registro.</p></div></div>"
+      },
+      {
+        "id": "m25l3-05",
+        "caption": "Taller clásico: plan de variaciones y regla de reconocibilidad armónica.",
+        "narrate": "Para escribir un tema con variaciones, planifica al menos cuatro variaciones. La primera puede arpegiar el acompañamiento y mantener la melodía arriba. La segunda lleva la melodía al bajo o a una voz interna. La tercera añade figuraciones rítmicas o un cambio de modo. La cuarta usa campanella, armónicos o una coda. La armonía debe seguir reconociéndose.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller clásico</div><div class=\"cb-title\">Plan de variaciones</div><ul class=\"cb-list\"><li><strong>Tema</strong>: melodía clara, 8 o 16 compases.</li><li><strong>Var. 1</strong>: arpegio y melodía arriba.</li><li><strong>Var. 2</strong>: melodía en el bajo o voz interna.</li><li><strong>Var. 3</strong>: figuraciones rítmicas o cambio de modo.</li><li><strong>Var. 4</strong>: campanella, armónicos o coda.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Regla</div><div class=\"cb-chips\"><span class=\"cb-chip\">La armonía se reconoce</span><span class=\"cb-chip\">La melodía se canta primero</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Tema</span><span class=\"cap-pill green\">Variación</span><span class=\"cap-pill red\">Coda</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l3-06",
+        "caption": "Aula: resumen del taller de estilo clásico.",
+        "narrate": "En resumen: la frase clásica se organiza en semifrases simétricas con cadencias claras. La oración y el período son los esquemas básicos. El tema con variaciones mantiene la armonía y transforma textura, ritmo, color o registro. Y recuerda: escribe y canta primero la melodía; después armonízala con el bajo y el relleno.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 03</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Clasicismo</div><ul class=\"cb-list\"><li>Simetría de frases y cadencias claras.</li><li>Melodía primero; después el bajo y el relleno.</li><li>Variar sin perder la estructura armónica.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Oración en 4 compases</div><div class=\"cb-chips\"><span class=\"cb-chip\">Idea básica</span><span class=\"cb-chip\">Continuación</span><span class=\"cb-chip\">Semicadencia en V</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Frase</span><span class=\"cap-pill green\">Simetría</span><span class=\"cap-pill red\">Variación</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L4 · Primer romanticismo: canción, arpegio y color */
+  C.m25l4 = {
+    "id": "m25l4",
+    "kicker": "Módulo 25",
+    "title": "Primer romanticismo: canción, arpegio y color",
+    "subtitle": "Melodía lírica, arpegio, dominantes secundarias, disminuidos y relaciones de tercera.",
+    "scenes": [
+      {
+        "id": "m25l4-01",
+        "caption": "Aula: el primer romanticismo y sus formas para guitarra.",
+        "narrate": "El primer romanticismo convierte la armonía en vehículo de emoción. La melodía se vuelve canción, el acompañamiento se arpegia y los acordes se enriquecen con séptimas, dominantes secundarias y relaciones de tercera que sorprenden sin romper el centro tonal. En la guitarra, este estilo encontró un cauce natural en el preludio, la romanza y el nocturno.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 04</div><div class=\"cb-title\">Primer romanticismo</div><p class=\"cb-text\">La armonía como emoción: canción, arpegio y color.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Rasgos</div><ul class=\"cb-list\"><li>Melodía <strong>lírica</strong> y cantable.</li><li>Acompañamiento <strong>arpegiado</strong>.</li><li>Color: secundarias, disminuidos, préstamos.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Formas</div><div class=\"cb-chips\"><span class=\"cb-chip\">Preludio</span><span class=\"cb-chip\">Romanza</span><span class=\"cb-chip\">Nocturno</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Arpegio</span><span class=\"cap-pill red\">Color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l4-02",
+        "caption": "Preludio romántico en La menor: i–VI–III–V–i.",
+        "narrate": "Escucha un preludio romántico en La menor: La menor, Fa, Do, Mi mayor y vuelta a La menor. La progresión recorre la relativa mayor y regresa a la tónica. Con un acompañamiento en arpegio y una melodía que asciende hacia el Mi agudo antes de descender se obtiene el carácter de preludio romántico.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Preludio romántico en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–VI–III–V7–i: La menor–Fa–Do–Mi–La menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Preludio en La menor</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">La m–Fa–Do–Mi</span><span class=\"cap-pill green\">Sol♯: sensible</span><span class=\"cap-pill red\">Vuelta a La menor</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "E4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "C4",
+                  "F4",
+                  "A4"
+                ],
+                "l": "VI",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "III",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G#4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "E4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "i",
+                "s": "La menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.25,
+            "dur": 1.1,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l4-03",
+        "caption": "Color romántico: Mi menor–Do mayor–Re♯ disminuido–Mi menor.",
+        "narrate": "Escucha un recurso de color romántico: Mi menor, Do mayor, un acorde disminuido sobre Re sostenido y vuelta a Mi menor. El Re sostenido es la sensible de Mi y el acorde actúa como dominante sin fundamental. Llega desde Do por cromatismo y resuelve en la tónica. Es una pequeña puerta de color expresivo.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Color romántico: disminuido de paso</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">Mi menor–Do mayor–Re♯ disminuido–Mi menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Mi m–Do–vii°7–Mi m</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Re♯: sensible de Mi</span><span class=\"cap-pill green\">Do: séptima</span><span class=\"cap-pill red\">Color cromático</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "VI",
+                "s": "Do mayor"
+              },
+              {
+                "n": [
+                  "D#4",
+                  "F#4",
+                  "A4",
+                  "C5"
+                ],
+                "l": "vii°7",
+                "s": "Re♯ disminuido (paso)"
+              },
+              {
+                "n": [
+                  "E3",
+                  "B3",
+                  "E4",
+                  "G4"
+                ],
+                "l": "i",
+                "s": "Mi menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.4,
+            "dur": 1.22,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l4-04",
+        "caption": "Dominantes secundarias, séptimas disminuidas y relaciones de tercera.",
+        "narrate": "El romanticismo temprano amplía el color con dominantes secundarias, séptimas disminuidas y relaciones de tercera. La7 toniciza Re menor; Mi7 toniciza La menor; un disminuido puede resolver a varias tonalidades; y los acordes relacionados por terceras, como Do, La bemol y Mi, cambian el color sin seguir el círculo de quintas.",
+        "html": "<div class=\"cap-kicker\">Recursos</div><h2 class=\"cap-h2\">Tres colores románticos</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Dominantes secundarias</h3><p>La7 → Re menor, Mi7 → La menor: tensiones pasajeras que iluminan un grado.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Séptimas disminuidas</h3><p>Acordes simétricos que resuelven a distintas tonalidades y crean gran tensión.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Relaciones de tercera</h3><p>Do–La♭–Mi o Do–La menor: acordes que cambian de color sin seguir el círculo de quintas.</p></div></div>"
+      },
+      {
+        "id": "m25l4-05",
+        "caption": "Taller romántico: receta expresiva para un preludio o romanza.",
+        "narrate": "Para componer un preludio o una romanza romántica, empieza por una melodía cantable de cuatro u ocho compases. Elige una célula de arpegio que la sostenga. Añade un color: un cuarto menor, una dominante secundaria o un disminuido de paso. Busca un contraste de modo, registro o dinámica. Y resuelve cada cromatismo con dirección clara.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller romántico</div><div class=\"cb-title\">Receta expresiva</div><ul class=\"cb-list\"><li>1. Melodía cantable de 4 u 8 compases.</li><li>2. Célula de arpegio que la sostenga.</li><li>3. Un color: IV menor, secundaria o disminuido.</li><li>4. Contraste de modo, registro o dinámica.</li><li>5. Resolver cada cromatismo con dirección clara.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Recuerda</div><div class=\"cb-chips\"><span class=\"cb-chip\">La melodía respira</span><span class=\"cb-chip\">El arpegio acompaña</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Arpegio</span><span class=\"cap-pill red\">Color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l4-06",
+        "caption": "Aula: resumen del taller de primer romanticismo.",
+        "narrate": "En resumen: el primer romanticismo enriquece la armonía con dominantes secundarias, disminuidos, préstamos modales y relaciones de tercera. La melodía lírica y el acompañamiento arpegiado son su textura característica. El color se consigue por cromatismo y cambio de modo, siempre con resolución cuidada. La guitarra encuentra en el preludio y la romanza sus formas naturales.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 04</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Romanticismo temprano</div><ul class=\"cb-list\"><li>Melodía lírica y arpegio.</li><li>Cromatismo con dirección: sensible ↑, séptima ↓.</li><li>El color expresa; no sustituye la conducción.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Cuatro compases</div><div class=\"cb-chips\"><span class=\"cb-chip\">Tema en La menor</span><span class=\"cb-chip\">Arpegio en corcheas</span><span class=\"cb-chip\">Un IV menor o un disminuido</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Arpegio</span><span class=\"cap-pill red\">Color</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L5 · Romanticismo tardío y nacionalismo: Tárrega, la guitarra española e impresionismo */
+  C.m25l5 = {
+    "id": "m25l5",
+    "kicker": "Módulo 25",
+    "title": "Romanticismo tardío y nacionalismo: Tárrega, la guitarra española e impresionismo",
+    "subtitle": "Sextas aumentadas, enarmonía, color español y recursos de guitarra.",
+    "scenes": [
+      {
+        "id": "m25l5-01",
+        "caption": "Aula: el romanticismo tardío, las sextas aumentadas y el color español.",
+        "narrate": "En las últimas décadas del siglo diecinueve la tonalidad se expande hasta sus límites: sextas aumentadas, acordes alterados, modulaciones enarmónicas y un cromatismo expresivo que anuncia a Wagner y a los impresionistas. Al mismo tiempo, la guitarra se convierte en emblema de lo español. Tárrega recoge ese color y lo lleva al concierto.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 05</div><div class=\"cb-title\">Romanticismo tardío</div><p class=\"cb-text\">Sextas aumentadas, enarmonía y color nacional.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tensiones</div><ul class=\"cb-list\"><li><strong>6.ª aumentada</strong>: se expande hacia la octava del V.</li><li><strong>Modulación enarmónica</strong>: misma sonoridad, otra función.</li><li><strong>Color español</strong>: frigio y cadencia andaluza.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Tárrega</div><div class=\"cb-chips\"><span class=\"cb-chip\">Portamento</span><span class=\"cb-chip\">Armónicos</span><span class=\"cb-chip\">Tremolo</span><span class=\"cb-chip\">Rasgueado</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">6.ª aumentada</span><span class=\"cap-pill green\">Enarmonía</span><span class=\"cap-pill red\">España</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l5-02",
+        "caption": "Sexta aumentada alemana en La menor: Fa–La–Do–Re♯, que se expande hacia Mi.",
+        "narrate": "Escucha una sexta aumentada alemana en La menor: Fa, La, Do, Re sostenido. El Fa baja a Mi y el Re sostenido sube a Mi, expandiéndose hacia la octava de la dominante. Ese acorde es también enarmónico de una séptima de dominante: la misma sonoridad puede llevar a otra tonalidad. Es una de las grandes puertas del cromatismo tardorromántico.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Sexta aumentada alemana en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La menor–Fa–La–Do–Re♯ → Mi → La menor.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i – 6.ª alemana – V – i</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Fa–La–Do–Re♯</span><span class=\"cap-pill green\">Fa ↓ Mi · Re♯ ↑ Mi</span><span class=\"cap-pill red\">Resuelve en Mi</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "A3",
+                  "C4",
+                  "D#4"
+                ],
+                "l": "6.ª alemana",
+                "s": "Fa–La–Do–Re♯"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.55,
+            "dur": 1.35,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l5-03",
+        "caption": "Cadencia andaluza i–VII–VI–V en La menor.",
+        "narrate": "Junto al cromatismo tardorromántico, la guitarra española desarrolla un color propio con el modo frigio y la cadencia andaluza: La menor, Sol, Fa y Mi mayor. El bajo desciende La, Sol, Fa, Mi. Puede enmarcarse entre secciones cromáticas o combinarse con una melodía ornamentada y un acompañamiento de arpegios o rasgueos.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Color español: i–VII–VI–V</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La menor–Sol–Fa–Mi: el bajo desciende por grados.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cadencia andaluza</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">La–Sol–Fa–Mi</span><span class=\"cap-pill green\">Sol♯</span><span class=\"cap-pill red\">Color español</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "La menor"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "VII",
+                "s": "Sol mayor"
+              },
+              {
+                "n": [
+                  "F3",
+                  "A3",
+                  "C4",
+                  "F4"
+                ],
+                "l": "VI",
+                "s": "Fa mayor"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "E4"
+                ],
+                "l": "V",
+                "s": "Mi mayor"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.35,
+            "dur": 1.18,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l5-04",
+        "caption": "Sexta aumentada, enarmonía y nacionalismo.",
+        "narrate": "Tres claves del tardorromanticismo: la sexta aumentada, que se expande hacia la octava de la dominante y cuya versión alemana es enarmónica de una séptima de dominante; la modulación enarmónica, que reescribe un sonido para cambiar su función; y el nacionalismo, que lleva modos, ritmos y danzas locales a la sala de concierto.",
+        "html": "<div class=\"cap-kicker\">Tres claves</div><h2 class=\"cap-h2\">Tardorromanticismo</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Sexta aumentada</h3><p>Italiana, francesa o alemana: se expande hacia la octava del V. La alemana es enarmónica de una 7.ª de dominante.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Enarmonía</h3><p>Reescribir un sonido para cambiar su función y su tonalidad de destino. La séptima disminuida y el acorde aumentado son simétricos.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Nacionalismo</h3><p>El color local —modos, ritmos, danzas— entra en la sala de concierto y se convierte en lenguaje.</p></div></div>"
+      },
+      {
+        "id": "m25l5-05",
+        "caption": "Taller tardorromántico: color con dirección y recursos de guitarra.",
+        "narrate": "Para componer en estilo tardorromántico, elige un centro tonal y un color, modal o español. Diseña un contraste en la relativa o en la mediante, o con otra textura. Usa una sexta aumentada o un séptimo disminuido como puerta hacia la dominante. Reserva el tremolo, los armónicos o el rasgueado para el clímax. Y recuerda: cada alteración debe resolver en la misma voz.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller tardorromántico</div><div class=\"cb-title\">Color con dirección</div><ul class=\"cb-list\"><li>Elige un centro tonal y un color (modal o español).</li><li>Diseña un contraste: relativa, mediante u otra textura.</li><li>Usa una 6.ª aumentada o un disminuido como puerta al V.</li><li>Reserva tremolo, armónicos o rasgueado para el clímax.</li><li>Cada alteración debe resolver en la misma voz.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Ojo</div><div class=\"cb-chips\"><span class=\"cb-chip\">Sin dirección, el cromatismo se vuelve niebla</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Color</span><span class=\"cap-pill green\">Dirección</span><span class=\"cap-pill red\">Clímax</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l5-06",
+        "caption": "Aula: resumen del taller de romanticismo tardío y nacionalismo.",
+        "narrate": "En resumen: el romanticismo tardío usa sextas aumentadas, alteraciones y modulaciones enarmónicas. La sexta alemana se expande hacia la octava del V; su reescritura enarmónica abre otras tonalidades. El nacionalismo español aporta modo frigio, cadencia andaluza y recursos como rasgueado, tremolo y armónicos. Cada cromatismo debe resolverse con dirección clara.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 05</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Tardorromanticismo</div><ul class=\"cb-list\"><li>6.ª aumentada: se expande hacia el V.</li><li>La enarmonía cambia la función, no los sonidos.</li><li>El color español vive del frigio y del bajo descendente.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Modula</div><div class=\"cb-chips\"><span class=\"cb-chip\">Do: La♭–Do–Mi♭–Fa♯ → Sol</span><span class=\"cb-chip\">La menor: Fa–La–Do–Re♯ → Mi</span><span class=\"cb-chip\">La m–Sol–Fa–Mi</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">6.ª aumentada</span><span class=\"cap-pill green\">Enarmonía</span><span class=\"cap-pill red\">Frigio</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L6 · El siglo XX y Leo Brouwer: anacrusa, ostinato y nuevas texturas */
+  C.m25l6 = {
+    "id": "m25l6",
+    "kicker": "Módulo 25",
+    "title": "El siglo XX y Leo Brouwer: anacrusa, ostinato y nuevas texturas",
+    "subtitle": "Ritmo, silencio, capas, cuartas, técnicas extendidas y notación precisa.",
+    "scenes": [
+      {
+        "id": "m25l6-01",
+        "caption": "Aula: composición contemporánea para guitarra inspirada en Brouwer.",
+        "narrate": "El siglo veinte abre la guitarra a territorios nuevos: el ruido, el silencio, el timbre, el ritmo y la forma abierta. Leo Brouwer sintetiza la herencia clásica con la experimentación y los ritmos afrocubanos. Componer hoy exige conocer esos recursos e integrarlos con oficio, sin convertirlos en un catálogo de efectos.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 06</div><div class=\"cb-title\">Siglo XX y Brouwer</div><p class=\"cb-text\">Anacrusa, silencio, ostinato y capas sonoras.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Ideas</div><ul class=\"cb-list\"><li>La <strong>anacrusa</strong> genera la célula.</li><li>El <strong>silencio</strong> articula la forma.</li><li>El <strong>ostinato</strong> crea capas y continuidad.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Materiales</div><div class=\"cb-chips\"><span class=\"cb-chip\">Cuartas</span><span class=\"cb-chip\">Cuerdas al aire</span><span class=\"cb-chip\">Ritmos cubanos</span><span class=\"cb-chip\">Técnica extendida</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Anacrusa</span><span class=\"cap-pill green\">Ostinato</span><span class=\"cap-pill red\">Capas</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l6-02",
+        "caption": "Ostinato y respuesta: La–Do–Si–La (silencio) | Mi–Re–Do–Si–La.",
+        "narrate": "Escucha un ostinato y su respuesta. La primera célula hace La, Do, Si, La y deja dos tiempos de silencio. La segunda responde Mi, Re, Do, Si, La y aterriza en La. El silencio separa las capas y da espacio a la resonancia. La armonía ya no se organiza por funciones, sino por repetición, color y textura.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Ostinato y respuesta en 4/4</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Do–Si–La (silencio) | Mi–Re–Do–Si–La.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Ostinato y respuesta</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Ostinato: La–Do–Si–La</span><span class=\"cap-pill green\">Silencio de 2 tiempos</span><span class=\"cap-pill red\">Respuesta ampliada</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "rest": true,
+                "d": 2
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "D5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 2
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.36,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l6-03",
+        "caption": "Dos sonoridades por cuartas: La–Re–Sol–Do y las cuerdas al aire Mi–La–Re–Sol.",
+        "narrate": "Mira dos sonoridades por cuartas que se alternan: La, Re, Sol, Do, con notas pisadas, y Mi, La, Re, Sol, con cuerdas al aire. No hay función tonal ni cadencia: la forma nace de la alternancia y de la resonancia. Es una textura por capas, más cercana a la sonoridad que a la progresión de acordes.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Cuartas y cuerdas al aire</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Re–Sol–Do / Mi–La–Re–Sol / retorno.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Cuartas y cuerdas al aire</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Cuartas pisadas</span><span class=\"cap-pill green\">Cuerdas al aire</span><span class=\"cap-pill red\">Alternancia</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "D4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "Cuartas",
+                "s": "La–Re–Sol–Do"
+              },
+              {
+                "n": [
+                  "E3",
+                  "A3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "Cuerdas al aire",
+                "s": "Mi–La–Re–Sol"
+              },
+              {
+                "n": [
+                  "A3",
+                  "D4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "Cuartas",
+                "s": "retorno"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.7,
+            "dur": 1.45,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l6-04",
+        "caption": "Anacrusa, ostinato y silencio: herramientas para componer por capas.",
+        "narrate": "Para componer con capas, usa la anacrusa como impulso inicial, el ostinato como célula que se repite y se transforma, y el silencio como material que recorta y articula. Cambia una capa cada vez: desplaza el ostinato, invierte la melodía, alarga el silencio. Observa cómo cambia la forma sin necesidad de acordes funcionales.",
+        "html": "<div class=\"cap-kicker\">Herramientas</div><h2 class=\"cap-h2\">Componer con capas</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Anacrusa</h3><p>Empieza antes del tiempo fuerte: un impulso breve que genera la célula y la forma.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Ostinato</h3><p>Repite una célula de dos o cuatro notas y transfórmala por registro, ritmo o silencio.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Silencio</h3><p>Recorta y articula. Un silencio bien colocado vale tanto como una nota.</p></div></div>"
+      },
+      {
+        "id": "m25l6-05",
+        "caption": "Taller contemporáneo: cinco decisiones para componer con capas y notación precisa.",
+        "narrate": "En el taller contemporáneo hay cinco decisiones: elige un ostinato de dos o cuatro notas con cuerdas al aire; superpón una melodía en anacrusa o contratiempo; prueba compases de tres más tres más dos o cambios de acento; usa el silencio como parte de la frase; y anota con precisión las cuerdas, los dedos, las técnicas extendidas y su duración. La libertad necesita notación precisa.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller contemporáneo</div><div class=\"cb-title\">Cinco decisiones</div><ul class=\"cb-list\"><li>Elige un ostinato de 2 o 4 notas con cuerdas al aire.</li><li>Superpón una melodía en anacrusa o contratiempo.</li><li>Prueba 3+3+2 o cambios de acento.</li><li>Usa el silencio como parte de la frase.</li><li>Anota con precisión cuerdas, dedos, técnicas y duración.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Ojo</div><div class=\"cb-chips\"><span class=\"cb-chip\">Libertad = notación precisa</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Ostinato</span><span class=\"cap-pill green\">Silencio</span><span class=\"cap-pill red\">Notación</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l6-06",
+        "caption": "Aula: resumen del taller de siglo XX y Brouwer.",
+        "narrate": "En resumen: Brouwer integra anacrusa, silencio, ostinato, cuartas, ritmos cubanos y técnicas extendidas. La forma puede nacer de capas y transformaciones, no solo de frases simétricas. La alternancia de cuartas y cuerdas al aire crea sonoridades abiertas. Y la libertad contemporánea exige una notación y una digitación muy precisas.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 06</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Siglo XX</div><ul class=\"cb-list\"><li>Anacrusa, silencio, ostinato y capas.</li><li>Cuartas y cuerdas al aire: sonoridad abierta.</li><li>La técnica extendida exige notación precisa.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Microforma</div><div class=\"cb-chips\"><span class=\"cb-chip\">Ostinato de 4 notas</span><span class=\"cb-chip\">Respuesta que amplía el ámbito</span><span class=\"cb-chip\">Un silencio que separe</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Anacrusa</span><span class=\"cap-pill green\">Ostinato</span><span class=\"cap-pill red\">Silencio</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L7 · Planificar una obra: forma, tonalidad, textura y digitación */
+  C.m25l7 = {
+    "id": "m25l7",
+    "kicker": "Módulo 25",
+    "title": "Planificar una obra: forma, tonalidad, textura y digitación",
+    "subtitle": "Arquitectura formal, plan tonal, transformación de motivos, clímax y escritura idiomática.",
+    "scenes": [
+      {
+        "id": "m25l7-01",
+        "caption": "Aula: planificación formal y tonal antes de escribir la obra.",
+        "narrate": "Una obra no se sostiene solo con ideas aisladas: necesita arquitectura. Este taller enseña a planificar antes de escribir notas: elegir forma y estilo, distribuir las secciones, decidir el viaje tonal, desarrollar los motivos, graduar la tensión y preparar la digitación. Es el puente entre los talleres de estilo y el proyecto final.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 07</div><div class=\"cb-title\">Planificar la obra</div><p class=\"cb-text\">Antes de escribir notas: mapa formal, tonal y textural.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Formas</div><ul class=\"cb-list\"><li><strong>Binaria</strong>: A–B.</li><li><strong>Ternaria</strong>: A–B–A'.</li><li><strong>Tema con variaciones</strong>.</li><li><strong>Microformas</strong> enlazadas.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Plan tonal</div><div class=\"cb-chips\"><span class=\"cb-chip\">Tónica</span><span class=\"cb-chip\">Dominante / relativa</span><span class=\"cb-chip\">Mediante</span><span class=\"cb-chip\">Cadencia final</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Forma</span><span class=\"cap-pill green\">Tonalidad</span><span class=\"cap-pill red\">Textura</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l7-02",
+        "caption": "Plan ternario en La menor: A (i–iv–V7), B (III–VII–V7) y reexposición A'.",
+        "narrate": "Mira un plan ternario en La menor. La sección A presenta la tónica y cierra con el Mi séptima. La sección B explora la relativa mayor, Do, y pasa por Sol antes de preparar el regreso con el V7. En la reexposición A prima se puede variar la textura o el registro. Diseña el mapa antes de escribir los compases.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Plan de una forma ternaria en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">A: i–iv–V7 | B: III–VII–V7; reexposición A'.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">A–B–A' en La menor</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">A: La m–Re m–Mi7</span><span class=\"cap-pill green\">B: Do–Sol–Mi7</span><span class=\"cap-pill red\">A': reexposición</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "A · i",
+                "s": "compases 1–8"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "A · iv",
+                "s": "compases 5–6"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "D4"
+                ],
+                "l": "A · V7",
+                "s": "compases 7–8"
+              },
+              {
+                "n": [
+                  "C4",
+                  "E4",
+                  "G4",
+                  "C5"
+                ],
+                "l": "B · III",
+                "s": "compases 9–16"
+              },
+              {
+                "n": [
+                  "G3",
+                  "B3",
+                  "D4",
+                  "G4"
+                ],
+                "l": "B · VII",
+                "s": "compases 13–14"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "D4"
+                ],
+                "l": "B · V7",
+                "s": "compases 15–16"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.1,
+            "dur": 0.98,
+            "vel": 0.43
+          }
+        ]
+      },
+      {
+        "id": "m25l7-03",
+        "caption": "Motivo La–Do–Si–La e inversión La–Fa–Sol–La.",
+        "narrate": "Escucha un motivo y su inversión. El primer compás hace La, Do, Si, La: sube una tercera menor y baja por grados. El segundo invierte los intervalos: La, Fa, Sol, La, bajando una tercera mayor y subiendo por grados. La inversión conserva el ritmo y crea una respuesta reconocible. Es una herramienta sencilla para desarrollar sin repetir.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Motivo e inversión en 4/4</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Do–Si–La | La–Fa–Sol–La: la inversión conserva el ritmo.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Motivo e inversión</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Motivo</span><span class=\"cap-pill green\">Inversión</span><span class=\"cap-pill red\">Mismo ritmo</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "F4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "G4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.42,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l7-04",
+        "caption": "Forma, plan tonal y clímax: tres decisiones globales antes de escribir.",
+        "narrate": "Antes de escribir notas toma tres decisiones globales. La forma: binaria, ternaria, tema con variaciones o microformas. El plan tonal: tonalidad de partida, regiones que visitarás y cadencia final. Y el clímax: llega una sola vez, hacia los dos tercios, preparado con ascenso de registro, densidad o armonía. Alterna texturas y ritmos armónicos para que la obra respire.",
+        "html": "<div class=\"cap-kicker\">Arquitectura</div><h2 class=\"cap-h2\">Tres decisiones globales</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Forma</h3><p>Binaria, ternaria, tema con variaciones o microformas. Elige la que mejor sirva a tu idea.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Plan tonal</h3><p>Decide la tonalidad de partida, las regiones que visitarás y la cadencia final.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Clímax y textura</h3><p>Clímax único hacia los dos tercios; alterna arpegio, bloque, campanella y silencios.</p></div></div>"
+      },
+      {
+        "id": "m25l7-05",
+        "caption": "Taller de planificación: desarrollo motívico, clímax y digitación.",
+        "narrate": "Para desarrollar la obra, presenta el motivo con claridad y transfórmalo por repetición, secuencia, inversión, aumento, fragmentación o cambio de modo. Coloca el clímax una sola vez, hacia los dos tercios. Planifica la digitación con posiciones, cuerdas y dedos. Y si un acorde o un salto resulta imposible en la guitarra, cambia la inversión o el registro antes de encariñarte con la idea.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Taller de planificación</div><div class=\"cb-title\">Desarrollar y graduar</div><ul class=\"cb-list\"><li>Presenta el motivo con claridad.</li><li>Transfórmalo: repetición, secuencia, inversión, aumento, fragmentación, cambio de modo.</li><li>Coloca el clímax una sola vez, hacia los dos tercios.</li><li>Planifica la digitación: posiciones, cuerdas y dedos.</li><li>Cierra con una cadencia o una resonancia conclusiva.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Ojo</div><div class=\"cb-chips\"><span class=\"cb-chip\">Una idea imposible se cambia antes de encariñarse</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Motivo</span><span class=\"cap-pill green\">Clímax</span><span class=\"cap-pill red\">Digitación</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.6,
+            "add": "step-b2"
+          }
+        ]
+      },
+      {
+        "id": "m25l7-06",
+        "caption": "Aula: resumen del taller de planificación compositiva.",
+        "narrate": "En resumen: antes de escribir notas, diseña un mapa formal y tonal de la obra. Binaria, ternaria, tema con variaciones y microformas son formas manejables para veinticuatro a treinta y dos compases. Los motivos se desarrollan por repetición, secuencia, inversión, aumento o fragmentación. Y la digitación, las posiciones y el clímax se planifican junto con la armonía y la textura.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 07</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Para recordar</div><div class=\"cb-title\">Mapa antes de notas</div><ul class=\"cb-list\"><li>Forma, plan tonal, textura y digitación.</li><li>Clímax único hacia los dos tercios.</li><li>La partitura debe ser legible y tocable.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu turno</div><div class=\"cb-title\">Dibuja tu mapa</div><div class=\"cb-chips\"><span class=\"cb-chip\">24–32 compases</span><span class=\"cb-chip\">Secciones y cadencias</span><span class=\"cb-chip\">Clímax y coda</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Forma</span><span class=\"cap-pill green\">Tonalidad</span><span class=\"cap-pill red\">Clímax</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
+        ]
+      }
+    ]
+  };
+
+  /* M25L8 · Taller final: escribe, toca y revisa tu estudio */
+  C.m25l8 = {
+    "id": "m25l8",
+    "kicker": "Módulo 25",
+    "title": "Taller final: escribe, toca y revisa tu estudio",
+    "subtitle": "Del boceto a la partitura definitiva: composición, digitación, interpretación y autoevaluación.",
+    "scenes": [
+      {
+        "id": "m25l8-01",
+        "caption": "Aula: taller final de composición para guitarra.",
+        "narrate": "Último taller del itinerario de guitarra. Aquí se reúne todo: el instrumento, la armonía, los estilos y la composición. El objetivo es que termines una obra propia, aunque sea breve, con partitura legible, digitación cuidada, grabación y una autoevaluación honesta. Componer es también escuchar, corregir y volver a tocar.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Módulo 25 · Cápsula 08</div><div class=\"cb-title\">Taller final</div><p class=\"cb-text\">Del boceto a la partitura definitiva y a la grabación.</p></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Fases</div><ul class=\"cb-list\"><li>Boceto, plan y borrador.</li><li>Revisión armónica y guitarrística.</li><li>Grabación y autoevaluación.</li></ul></div><div class=\"cap-pane cap-pane-3\"><div class=\"cb-kicker\">Rúbrica</div><div class=\"cb-chips\"><span class=\"cb-chip\">Idea</span><span class=\"cb-chip\">Armonía</span><span class=\"cb-chip\">Idiomatismo</span><span class=\"cb-chip\">Forma</span><span class=\"cb-chip\">Expresión</span><span class=\"cb-chip\">Partitura</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Boceto</span><span class=\"cap-pill green\">Revisión</span><span class=\"cap-pill red\">Grabación</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 1.2,
+            "add": "step-b2"
+          },
+          {
+            "at": 6.4,
+            "add": "step-b3"
+          }
+        ]
+      },
+      {
+        "id": "m25l8-02",
+        "caption": "Esquema de 24 compases en La menor: i–iv–V7–i y VI–V7.",
+        "narrate": "Mira un esquema orientativo para tu estudio de veinticuatro compases. La sección A afirma la tónica con La menor, Re menor, Mi séptima y La menor. La sección B aporta contraste con Fa mayor antes de preparar el regreso con Mi séptima. Sobre este plan puedes escribir melodía, arpegios, variaciones de textura y una coda.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Esquema de partida para un estudio en La menor</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">i–iv–V7–i | VI–V7: A afirma la tónica; B contrasta y prepara el regreso.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">i–iv–V7–i | VI–V7</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">A: La m–Re m–Mi7–La m</span><span class=\"cap-pill green\">B: Fa–Mi7</span><span class=\"cap-pill red\">V7: regreso</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "events": [
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "sección A"
+              },
+              {
+                "n": [
+                  "D4",
+                  "F4",
+                  "A4",
+                  "D5"
+                ],
+                "l": "iv",
+                "s": "sección A"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "D4"
+                ],
+                "l": "V7",
+                "s": "sección A"
+              },
+              {
+                "n": [
+                  "A3",
+                  "C4",
+                  "E4",
+                  "A4"
+                ],
+                "l": "i",
+                "s": "cierre de A"
+              },
+              {
+                "n": [
+                  "F3",
+                  "C4",
+                  "F4",
+                  "A4"
+                ],
+                "l": "VI",
+                "s": "sección B (color)"
+              },
+              {
+                "n": [
+                  "E3",
+                  "G#3",
+                  "B3",
+                  "D4"
+                ],
+                "l": "V7",
+                "s": "preparación del regreso"
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "each": 1.1,
+            "dur": 0.98,
+            "vel": 0.43
+          }
+        ]
+      },
+      {
+        "id": "m25l8-03",
+        "caption": "Modelo de estudio: La–Do–Si–La y su variante en arpegio La–Do–Mi–Do–La–Mi–Do–La.",
+        "narrate": "Escucha un modelo de estudio: el primer compás presenta la melodía La, Do, Si, La; el segundo la convierte en arpegio La, Do, Mi, Do, La, Mi, Do, La. La misma armonía de La menor admite texturas distintas: esa es la idea de la variación aplicada al taller final. Escribe una versión completa, aunque tenga imperfecciones, y después mejórala.",
+        "html": "<div class=\"cap-col\"><div class=\"cap-kicker\">Escucha y mira</div><h2 class=\"cap-h2\">Modelo de estudio: melodía y arpegio</h2><p class=\"cap-text\" style=\"margin-bottom:8px\">La–Do–Si–La | arpegio La–Do–Mi–Do–La–Mi–Do–La.</p><div style=\"margin-top:8px\"><div class=\"cap-staff-paper cap-anim\" style=\"--i:0\"><div class=\"cap-staff-label\">Melodía y variante de textura</div><div class=\"cap-staff\" data-cap-staff=\"0\"></div></div></div><div class=\"cap-row center\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Melodía</span><span class=\"cap-pill green\">Arpegio</span><span class=\"cap-pill red\">Misma armonía</span></div></div>",
+        "staff": [
+          {
+            "clef": "treble",
+            "key": 0,
+            "time": [
+              4,
+              4
+            ],
+            "barLabels": [
+              "1",
+              "2"
+            ],
+            "events": [
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "B4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 1
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C5"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "E4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "C4"
+                ],
+                "d": 0.5
+              },
+              {
+                "n": [
+                  "A3"
+                ],
+                "d": 0.5
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "at": 1.8,
+            "kind": "staff",
+            "slot": 0,
+            "beat": 0.38,
+            "vel": 0.44
+          }
+        ]
+      },
+      {
+        "id": "m25l8-04",
+        "caption": "Revisión armónica, revisión guitarrística y grabación.",
+        "narrate": "Antes de dar por terminada la obra, revisa la armonía: funciones, cadencias, resolución de sensibles y séptimas, y posibles paralelas. Después revisa la guitarra: toca despacio y ajusta posiciones, cuerdas y extensiones; si algo duele, cambia la inversión o la textura. Finalmente graba una versión completa y escúchala con oído crítico.",
+        "html": "<div class=\"cap-kicker\">Revisión</div><h2 class=\"cap-h2\">Antes de grabar</h2><div class=\"cap-grid three\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Revisión armónica</h3><p>Comprueba funciones, cadencias y resoluciones de sensibles y séptimas; evita paralelas evitables.</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Revisión guitarrística</h3><p>Toca despacio; ajusta posiciones, cuerdas y extensiones; si algo duele, cambia la inversión o la textura.</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Grabación</h3><p>Graba una versión completa y escúchala con oído crítico; anota tres cosas que mejorarías.</p></div></div>"
+      },
+      {
+        "id": "m25l8-05",
+        "caption": "Rúbrica de autoevaluación: idea y armonía, idiomatismo y forma, expresión y partitura, y plan de mejora.",
+        "narrate": "Aplica una rúbrica sencilla. Idea y armonía: reconocimiento del motivo y claridad de funciones. Idiomatismo y forma: comodidad de la escritura, posiciones, contraste, clímax y cierre. Expresión y partitura: dinámica, tempo, carácter y notación legible. Y un plan de mejora: elige un solo punto débil y corrige la segunda versión.",
+        "html": "<div class=\"cap-kicker\">Rúbrica</div><h2 class=\"cap-h2\">Autoevaluación de tu obra</h2><div class=\"cap-grid two\" style=\"margin-top:12px\"><div class=\"cap-card gold cap-anim\" style=\"--i:0\"><h3>Idea y armonía · 40 %</h3><p>¿Se reconoce un motivo? ¿Las funciones son claras? ¿Sensibles y séptimas resuelven?</p></div><div class=\"cap-card green cap-anim\" style=\"--i:1\"><h3>Idiomatismo y forma · 40 %</h3><p>¿La escritura es guitarrística? ¿Posiciones cómodas? ¿Hay contraste, clímax y cierre?</p></div><div class=\"cap-card red cap-anim\" style=\"--i:2\"><h3>Expresión y partitura · 20 %</h3><p>¿Dinámica, tempo y carácter claros? ¿Notación legible con digitación y compases?</p></div><div class=\"cap-card gold cap-anim\" style=\"--i:3\"><h3>Plan de mejora</h3><p>Elige un solo punto débil y corrige la segunda versión.</p></div></div><div class=\"cap-row\" style=\"margin-top:10px\"><span class=\"cap-pill gold\">Termina</span><span class=\"cap-pill green\">Escucha</span><span class=\"cap-pill red\">Mejora</span></div>"
+      },
+      {
+        "id": "m25l8-06",
+        "caption": "Aula: cierre del taller de composición para guitarra.",
+        "narrate": "En resumen: el proyecto final integra idea, armonía, estilo, digitación e interpretación. El proceso incluye boceto, plan, borrador, revisión armónica y guitarrística, grabación y autoevaluación. La rúbrica permite valorar la obra con criterios claros y elegir una prioridad de mejora. Termina una versión completa, escúchala críticamente y vuelve a tocar. Buen trabajo.",
+        "html": "<div class=\"cap-class cap-anim\" style=\"--i:0\">\n  <div class=\"cap-class-top\"><span class=\"cap-class-tag\">Aula de composición</span><span class=\"cap-class-topic\">Módulo 25 · Cápsula 08</span></div>\n  <div class=\"cap-class-stage\">\n    <div class=\"cap-board\">\n      <div class=\"cap-board-inner\"><div class=\"cap-pane cap-pane-1\"><div class=\"cb-kicker\">Fin del taller</div><div class=\"cb-title\">Termina, escucha, mejora</div><ul class=\"cb-list\"><li>Boceto → plan → borrador.</li><li>Revisión armónica y guitarrística.</li><li>Grabación y autoevaluación honesta.</li></ul></div><div class=\"cap-pane cap-pane-2\"><div class=\"cb-kicker\">Tu obra</div><div class=\"cb-chips\"><span class=\"cb-chip\">24–32 compases</span><span class=\"cb-chip\">Partitura con digitación</span><span class=\"cb-chip\">Grabación completa</span></div></div></div>\n      <div class=\"cap-board-tray\"><i></i><i></i><i></i></div>\n    </div>\n    <div class=\"cap-teacher\" aria-hidden=\"true\"><svg class=\"cap-teacher-svg\" viewBox=\"0 0 140 236\" aria-hidden=\"true\">\n  <ellipse cx=\"78\" cy=\"226\" rx=\"46\" ry=\"9\" fill=\"rgba(0,0,0,.35)\"/>\n  <path d=\"M60 166 L54 218 H70 L75 176 H82 L90 218 H106 L100 166 Z\" fill=\"#2c2433\"/>\n  <path d=\"M44 218 h28 v11 h-32 z\" fill=\"#19141d\"/><path d=\"M86 218 h26 l4 11 h-32 z\" fill=\"#19141d\"/>\n  <path d=\"M50 96 Q72 86 98 96 L108 172 Q74 182 42 172 Z\" fill=\"#7a3f5a\"/>\n  <path d=\"M62 94 L74 113 L86 94 Z\" fill=\"#f4e8da\"/>\n  <rect x=\"68\" y=\"76\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#e7b08e\"/>\n  <circle cx=\"75\" cy=\"58\" r=\"24\" fill=\"#f1bf9d\"/>\n  <path d=\"M50 58 Q48 28 75 26 Q103 26 100 60 Q94 42 75 42 Q58 42 50 58 Z\" fill=\"#3a2620\"/>\n  <circle cx=\"98\" cy=\"32\" r=\"11\" fill=\"#3a2620\"/>\n  <circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"84\" cy=\"58\" r=\"7\" fill=\"rgba(255,255,255,.18)\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <path d=\"M73 58 h4\" stroke=\"#3a2620\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/><circle cx=\"84\" cy=\"59\" r=\"1.8\" fill=\"#2a1c16\"/>\n  <path d=\"M69 69 Q75 73 81 69\" stroke=\"#9a4a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M98 104 Q112 126 104 150\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"94\" y=\"146\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#3f6f8a\"/><path d=\"M109 148 v17\" stroke=\"#e9dcc9\" stroke-width=\"1.5\"/>\n  <g class=\"cap-teacher-arm\">\n    <path d=\"M52 106 Q34 112 20 95\" stroke=\"#7a3f5a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>\n    <circle cx=\"20\" cy=\"94\" r=\"6\" fill=\"#f1bf9d\"/>\n    <line x1=\"20\" y1=\"94\" x2=\"2\" y2=\"64\" stroke=\"#f3e4c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n</svg></div>\n    <div class=\"cap-class-floor\"></div>\n  </div><div class=\"cap-class-foot\"><span class=\"cap-pill gold\">Termina</span><span class=\"cap-pill green\">Escucha</span><span class=\"cap-pill red\">Mejora</span></div>\n</div>",
+        "steps": [
+          {
+            "at": 4.8,
+            "add": "step-b2"
+          }
         ]
       }
     ]

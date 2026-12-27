@@ -2064,5 +2064,725 @@ window.COURSE_CAPSULAS_AUDIO = {
     "dur": 36.4,
     "src": "audio/capsulas/m10l8-06.mp3",
     "audio": 35.52
+  },
+  "m23l1-01": {
+    "dur": 16.5,
+    "src": "audio/capsulas/m23l1-01.mp3",
+    "audio": 15.7
+  },
+  "m23l1-02": {
+    "dur": 22.2,
+    "src": "audio/capsulas/m23l1-02.mp3",
+    "audio": 21.36
+  },
+  "m23l1-03": {
+    "dur": 19.5,
+    "src": "audio/capsulas/m23l1-03.mp3",
+    "audio": 18.67
+  },
+  "m23l1-04": {
+    "dur": 19.9,
+    "src": "audio/capsulas/m23l1-04.mp3",
+    "audio": 19.03
+  },
+  "m23l1-05": {
+    "dur": 18.8,
+    "src": "audio/capsulas/m23l1-05.mp3",
+    "audio": 17.95
+  },
+  "m23l1-06": {
+    "dur": 19.6,
+    "src": "audio/capsulas/m23l1-06.mp3",
+    "audio": 18.79
+  },
+  "m23l2-01": {
+    "dur": 18.0,
+    "src": "audio/capsulas/m23l2-01.mp3",
+    "audio": 17.18
+  },
+  "m23l2-02": {
+    "dur": 19.3,
+    "src": "audio/capsulas/m23l2-02.mp3",
+    "audio": 18.41
+  },
+  "m23l2-03": {
+    "dur": 17.7,
+    "src": "audio/capsulas/m23l2-03.mp3",
+    "audio": 16.82
+  },
+  "m23l2-04": {
+    "dur": 18.4,
+    "src": "audio/capsulas/m23l2-04.mp3",
+    "audio": 17.52
+  },
+  "m23l2-05": {
+    "dur": 21.3,
+    "src": "audio/capsulas/m23l2-05.mp3",
+    "audio": 20.42
+  },
+  "m23l2-06": {
+    "dur": 20.3,
+    "src": "audio/capsulas/m23l2-06.mp3",
+    "audio": 19.42
+  },
+  "m23l3-01": {
+    "dur": 19.9,
+    "src": "audio/capsulas/m23l3-01.mp3",
+    "audio": 19.03
+  },
+  "m23l3-02": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m23l3-02.mp3",
+    "audio": 21.17
+  },
+  "m23l3-03": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m23l3-03.mp3",
+    "audio": 21.19
+  },
+  "m23l3-04": {
+    "dur": 22.1,
+    "src": "audio/capsulas/m23l3-04.mp3",
+    "audio": 21.29
+  },
+  "m23l3-05": {
+    "dur": 18.9,
+    "src": "audio/capsulas/m23l3-05.mp3",
+    "audio": 18.05
+  },
+  "m23l3-06": {
+    "dur": 20.2,
+    "src": "audio/capsulas/m23l3-06.mp3",
+    "audio": 19.37
+  },
+  "m23l4-01": {
+    "dur": 20.0,
+    "src": "audio/capsulas/m23l4-01.mp3",
+    "audio": 19.15
+  },
+  "m23l4-02": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m23l4-02.mp3",
+    "audio": 20.71
+  },
+  "m23l4-03": {
+    "dur": 19.7,
+    "src": "audio/capsulas/m23l4-03.mp3",
+    "audio": 18.84
+  },
+  "m23l4-04": {
+    "dur": 19.7,
+    "src": "audio/capsulas/m23l4-04.mp3",
+    "audio": 18.84
+  },
+  "m23l4-05": {
+    "dur": 19.2,
+    "src": "audio/capsulas/m23l4-05.mp3",
+    "audio": 18.31
+  },
+  "m23l4-06": {
+    "dur": 21.0,
+    "src": "audio/capsulas/m23l4-06.mp3",
+    "audio": 20.18
+  },
+  "m23l5-01": {
+    "dur": 18.4,
+    "src": "audio/capsulas/m23l5-01.mp3",
+    "audio": 17.57
+  },
+  "m23l5-02": {
+    "dur": 20.3,
+    "src": "audio/capsulas/m23l5-02.mp3",
+    "audio": 19.49
+  },
+  "m23l5-03": {
+    "dur": 21.0,
+    "src": "audio/capsulas/m23l5-03.mp3",
+    "audio": 20.11
+  },
+  "m23l5-04": {
+    "dur": 26.2,
+    "src": "audio/capsulas/m23l5-04.mp3",
+    "audio": 25.34
+  },
+  "m23l5-05": {
+    "dur": 17.7,
+    "src": "audio/capsulas/m23l5-05.mp3",
+    "audio": 16.82
+  },
+  "m23l5-06": {
+    "dur": 21.9,
+    "src": "audio/capsulas/m23l5-06.mp3",
+    "audio": 21.07
+  },
+  "m23l6-01": {
+    "dur": 18.8,
+    "src": "audio/capsulas/m23l6-01.mp3",
+    "audio": 17.93
+  },
+  "m23l6-02": {
+    "dur": 18.4,
+    "src": "audio/capsulas/m23l6-02.mp3",
+    "audio": 17.59
+  },
+  "m23l6-03": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m23l6-03.mp3",
+    "audio": 21.6
+  },
+  "m23l6-04": {
+    "dur": 18.5,
+    "src": "audio/capsulas/m23l6-04.mp3",
+    "audio": 17.66
+  },
+  "m23l6-05": {
+    "dur": 21.9,
+    "src": "audio/capsulas/m23l6-05.mp3",
+    "audio": 21.1
+  },
+  "m23l6-06": {
+    "dur": 22.9,
+    "src": "audio/capsulas/m23l6-06.mp3",
+    "audio": 22.08
+  },
+  "m23l7-01": {
+    "dur": 20.6,
+    "src": "audio/capsulas/m23l7-01.mp3",
+    "audio": 19.8
+  },
+  "m23l7-02": {
+    "dur": 18.8,
+    "src": "audio/capsulas/m23l7-02.mp3",
+    "audio": 17.9
+  },
+  "m23l7-03": {
+    "dur": 18.3,
+    "src": "audio/capsulas/m23l7-03.mp3",
+    "audio": 17.45
+  },
+  "m23l7-04": {
+    "dur": 22.7,
+    "src": "audio/capsulas/m23l7-04.mp3",
+    "audio": 21.86
+  },
+  "m23l7-05": {
+    "dur": 18.6,
+    "src": "audio/capsulas/m23l7-05.mp3",
+    "audio": 17.74
+  },
+  "m23l7-06": {
+    "dur": 20.0,
+    "src": "audio/capsulas/m23l7-06.mp3",
+    "audio": 19.1
+  },
+  "m23l8-01": {
+    "dur": 20.6,
+    "src": "audio/capsulas/m23l8-01.mp3",
+    "audio": 19.78
+  },
+  "m23l8-02": {
+    "dur": 20.3,
+    "src": "audio/capsulas/m23l8-02.mp3",
+    "audio": 19.49
+  },
+  "m23l8-03": {
+    "dur": 21.0,
+    "src": "audio/capsulas/m23l8-03.mp3",
+    "audio": 20.11
+  },
+  "m23l8-04": {
+    "dur": 19.1,
+    "src": "audio/capsulas/m23l8-04.mp3",
+    "audio": 18.26
+  },
+  "m23l8-05": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m23l8-05.mp3",
+    "audio": 20.74
+  },
+  "m23l8-06": {
+    "dur": 24.1,
+    "src": "audio/capsulas/m23l8-06.mp3",
+    "audio": 23.21
+  },
+  "m24l1-01": {
+    "dur": 20.3,
+    "src": "audio/capsulas/m24l1-01.mp3",
+    "audio": 19.44
+  },
+  "m24l1-02": {
+    "dur": 20.8,
+    "src": "audio/capsulas/m24l1-02.mp3",
+    "audio": 19.92
+  },
+  "m24l1-03": {
+    "dur": 19.1,
+    "src": "audio/capsulas/m24l1-03.mp3",
+    "audio": 18.22
+  },
+  "m24l1-04": {
+    "dur": 24.2,
+    "src": "audio/capsulas/m24l1-04.mp3",
+    "audio": 23.38
+  },
+  "m24l1-05": {
+    "dur": 20.7,
+    "src": "audio/capsulas/m24l1-05.mp3",
+    "audio": 19.82
+  },
+  "m24l1-06": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m24l1-06.mp3",
+    "audio": 21.17
+  },
+  "m24l2-01": {
+    "dur": 21.2,
+    "src": "audio/capsulas/m24l2-01.mp3",
+    "audio": 20.35
+  },
+  "m24l2-02": {
+    "dur": 19.2,
+    "src": "audio/capsulas/m24l2-02.mp3",
+    "audio": 18.34
+  },
+  "m24l2-03": {
+    "dur": 20.6,
+    "src": "audio/capsulas/m24l2-03.mp3",
+    "audio": 19.78
+  },
+  "m24l2-04": {
+    "dur": 18.1,
+    "src": "audio/capsulas/m24l2-04.mp3",
+    "audio": 17.23
+  },
+  "m24l2-05": {
+    "dur": 20.1,
+    "src": "audio/capsulas/m24l2-05.mp3",
+    "audio": 19.22
+  },
+  "m24l2-06": {
+    "dur": 20.7,
+    "src": "audio/capsulas/m24l2-06.mp3",
+    "audio": 19.85
+  },
+  "m24l3-01": {
+    "dur": 20.9,
+    "src": "audio/capsulas/m24l3-01.mp3",
+    "audio": 20.04
+  },
+  "m24l3-02": {
+    "dur": 20.4,
+    "src": "audio/capsulas/m24l3-02.mp3",
+    "audio": 19.54
+  },
+  "m24l3-03": {
+    "dur": 18.8,
+    "src": "audio/capsulas/m24l3-03.mp3",
+    "audio": 17.93
+  },
+  "m24l3-04": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m24l3-04.mp3",
+    "audio": 20.76
+  },
+  "m24l3-05": {
+    "dur": 20.5,
+    "src": "audio/capsulas/m24l3-05.mp3",
+    "audio": 19.61
+  },
+  "m24l3-06": {
+    "dur": 19.6,
+    "src": "audio/capsulas/m24l3-06.mp3",
+    "audio": 18.77
+  },
+  "m24l4-01": {
+    "dur": 22.2,
+    "src": "audio/capsulas/m24l4-01.mp3",
+    "audio": 21.31
+  },
+  "m24l4-02": {
+    "dur": 20.4,
+    "src": "audio/capsulas/m24l4-02.mp3",
+    "audio": 19.56
+  },
+  "m24l4-03": {
+    "dur": 19.4,
+    "src": "audio/capsulas/m24l4-03.mp3",
+    "audio": 18.55
+  },
+  "m24l4-04": {
+    "dur": 21.0,
+    "src": "audio/capsulas/m24l4-04.mp3",
+    "audio": 20.18
+  },
+  "m24l4-05": {
+    "dur": 19.7,
+    "src": "audio/capsulas/m24l4-05.mp3",
+    "audio": 18.82
+  },
+  "m24l4-06": {
+    "dur": 24.2,
+    "src": "audio/capsulas/m24l4-06.mp3",
+    "audio": 23.35
+  },
+  "m24l5-01": {
+    "dur": 21.5,
+    "src": "audio/capsulas/m24l5-01.mp3",
+    "audio": 20.69
+  },
+  "m24l5-02": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m24l5-02.mp3",
+    "audio": 20.71
+  },
+  "m24l5-03": {
+    "dur": 21.5,
+    "src": "audio/capsulas/m24l5-03.mp3",
+    "audio": 20.66
+  },
+  "m24l5-04": {
+    "dur": 18.9,
+    "src": "audio/capsulas/m24l5-04.mp3",
+    "audio": 18.07
+  },
+  "m24l5-05": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m24l5-05.mp3",
+    "audio": 21.6
+  },
+  "m24l5-06": {
+    "dur": 21.1,
+    "src": "audio/capsulas/m24l5-06.mp3",
+    "audio": 20.21
+  },
+  "m24l6-01": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m24l6-01.mp3",
+    "audio": 20.78
+  },
+  "m24l6-02": {
+    "dur": 21.2,
+    "src": "audio/capsulas/m24l6-02.mp3",
+    "audio": 20.3
+  },
+  "m24l6-03": {
+    "dur": 24.2,
+    "src": "audio/capsulas/m24l6-03.mp3",
+    "audio": 23.4
+  },
+  "m24l6-04": {
+    "dur": 22.4,
+    "src": "audio/capsulas/m24l6-04.mp3",
+    "audio": 21.53
+  },
+  "m24l6-05": {
+    "dur": 21.6,
+    "src": "audio/capsulas/m24l6-05.mp3",
+    "audio": 20.74
+  },
+  "m24l6-06": {
+    "dur": 25.1,
+    "src": "audio/capsulas/m24l6-06.mp3",
+    "audio": 24.29
+  },
+  "m24l7-01": {
+    "dur": 22.6,
+    "src": "audio/capsulas/m24l7-01.mp3",
+    "audio": 21.72
+  },
+  "m24l7-02": {
+    "dur": 19.3,
+    "src": "audio/capsulas/m24l7-02.mp3",
+    "audio": 18.41
+  },
+  "m24l7-03": {
+    "dur": 23.9,
+    "src": "audio/capsulas/m24l7-03.mp3",
+    "audio": 23.09
+  },
+  "m24l7-04": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m24l7-04.mp3",
+    "audio": 21.12
+  },
+  "m24l7-05": {
+    "dur": 20.8,
+    "src": "audio/capsulas/m24l7-05.mp3",
+    "audio": 19.94
+  },
+  "m24l7-06": {
+    "dur": 23.1,
+    "src": "audio/capsulas/m24l7-06.mp3",
+    "audio": 22.3
+  },
+  "m24l8-01": {
+    "dur": 23.4,
+    "src": "audio/capsulas/m24l8-01.mp3",
+    "audio": 22.56
+  },
+  "m24l8-02": {
+    "dur": 24.3,
+    "src": "audio/capsulas/m24l8-02.mp3",
+    "audio": 23.42
+  },
+  "m24l8-03": {
+    "dur": 22.7,
+    "src": "audio/capsulas/m24l8-03.mp3",
+    "audio": 21.89
+  },
+  "m24l8-04": {
+    "dur": 24.2,
+    "src": "audio/capsulas/m24l8-04.mp3",
+    "audio": 23.35
+  },
+  "m24l8-05": {
+    "dur": 21.0,
+    "src": "audio/capsulas/m24l8-05.mp3",
+    "audio": 20.11
+  },
+  "m24l8-06": {
+    "dur": 24.5,
+    "src": "audio/capsulas/m24l8-06.mp3",
+    "audio": 23.69
+  },
+  "m25l1-01": {
+    "dur": 22.1,
+    "src": "audio/capsulas/m25l1-01.mp3",
+    "audio": 21.24
+  },
+  "m25l1-02": {
+    "dur": 23.1,
+    "src": "audio/capsulas/m25l1-02.mp3",
+    "audio": 22.25
+  },
+  "m25l1-03": {
+    "dur": 19.3,
+    "src": "audio/capsulas/m25l1-03.mp3",
+    "audio": 18.43
+  },
+  "m25l1-04": {
+    "dur": 20.7,
+    "src": "audio/capsulas/m25l1-04.mp3",
+    "audio": 19.9
+  },
+  "m25l1-05": {
+    "dur": 21.9,
+    "src": "audio/capsulas/m25l1-05.mp3",
+    "audio": 21.1
+  },
+  "m25l1-06": {
+    "dur": 22.6,
+    "src": "audio/capsulas/m25l1-06.mp3",
+    "audio": 21.79
+  },
+  "m25l2-01": {
+    "dur": 20.0,
+    "src": "audio/capsulas/m25l2-01.mp3",
+    "audio": 19.1
+  },
+  "m25l2-02": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m25l2-02.mp3",
+    "audio": 21.17
+  },
+  "m25l2-03": {
+    "dur": 23.9,
+    "src": "audio/capsulas/m25l2-03.mp3",
+    "audio": 23.02
+  },
+  "m25l2-04": {
+    "dur": 26.3,
+    "src": "audio/capsulas/m25l2-04.mp3",
+    "audio": 25.46
+  },
+  "m25l2-05": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m25l2-05.mp3",
+    "audio": 21.67
+  },
+  "m25l2-06": {
+    "dur": 24.1,
+    "src": "audio/capsulas/m25l2-06.mp3",
+    "audio": 23.28
+  },
+  "m25l3-01": {
+    "dur": 19.0,
+    "src": "audio/capsulas/m25l3-01.mp3",
+    "audio": 18.14
+  },
+  "m25l3-02": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m25l3-02.mp3",
+    "audio": 21.65
+  },
+  "m25l3-03": {
+    "dur": 22.2,
+    "src": "audio/capsulas/m25l3-03.mp3",
+    "audio": 21.36
+  },
+  "m25l3-04": {
+    "dur": 23.2,
+    "src": "audio/capsulas/m25l3-04.mp3",
+    "audio": 22.37
+  },
+  "m25l3-05": {
+    "dur": 26.0,
+    "src": "audio/capsulas/m25l3-05.mp3",
+    "audio": 25.18
+  },
+  "m25l3-06": {
+    "dur": 23.3,
+    "src": "audio/capsulas/m25l3-06.mp3",
+    "audio": 22.44
+  },
+  "m25l4-01": {
+    "dur": 22.4,
+    "src": "audio/capsulas/m25l4-01.mp3",
+    "audio": 21.53
+  },
+  "m25l4-02": {
+    "dur": 19.6,
+    "src": "audio/capsulas/m25l4-02.mp3",
+    "audio": 18.77
+  },
+  "m25l4-03": {
+    "dur": 21.8,
+    "src": "audio/capsulas/m25l4-03.mp3",
+    "audio": 21.0
+  },
+  "m25l4-04": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m25l4-04.mp3",
+    "audio": 21.67
+  },
+  "m25l4-05": {
+    "dur": 25.2,
+    "src": "audio/capsulas/m25l4-05.mp3",
+    "audio": 24.34
+  },
+  "m25l4-06": {
+    "dur": 25.3,
+    "src": "audio/capsulas/m25l4-06.mp3",
+    "audio": 24.48
+  },
+  "m25l5-01": {
+    "dur": 22.2,
+    "src": "audio/capsulas/m25l5-01.mp3",
+    "audio": 21.31
+  },
+  "m25l5-02": {
+    "dur": 24.2,
+    "src": "audio/capsulas/m25l5-02.mp3",
+    "audio": 23.3
+  },
+  "m25l5-03": {
+    "dur": 22.1,
+    "src": "audio/capsulas/m25l5-03.mp3",
+    "audio": 21.29
+  },
+  "m25l5-04": {
+    "dur": 20.4,
+    "src": "audio/capsulas/m25l5-04.mp3",
+    "audio": 19.54
+  },
+  "m25l5-05": {
+    "dur": 26.3,
+    "src": "audio/capsulas/m25l5-05.mp3",
+    "audio": 25.49
+  },
+  "m25l5-06": {
+    "dur": 26.4,
+    "src": "audio/capsulas/m25l5-06.mp3",
+    "audio": 25.58
+  },
+  "m25l6-01": {
+    "dur": 22.0,
+    "src": "audio/capsulas/m25l6-01.mp3",
+    "audio": 21.19
+  },
+  "m25l6-02": {
+    "dur": 23.9,
+    "src": "audio/capsulas/m25l6-02.mp3",
+    "audio": 23.09
+  },
+  "m25l6-03": {
+    "dur": 22.5,
+    "src": "audio/capsulas/m25l6-03.mp3",
+    "audio": 21.65
+  },
+  "m25l6-04": {
+    "dur": 22.6,
+    "src": "audio/capsulas/m25l6-04.mp3",
+    "audio": 21.77
+  },
+  "m25l6-05": {
+    "dur": 24.8,
+    "src": "audio/capsulas/m25l6-05.mp3",
+    "audio": 23.95
+  },
+  "m25l6-06": {
+    "dur": 25.1,
+    "src": "audio/capsulas/m25l6-06.mp3",
+    "audio": 24.29
+  },
+  "m25l7-01": {
+    "dur": 22.9,
+    "src": "audio/capsulas/m25l7-01.mp3",
+    "audio": 22.06
+  },
+  "m25l7-02": {
+    "dur": 22.6,
+    "src": "audio/capsulas/m25l7-02.mp3",
+    "audio": 21.77
+  },
+  "m25l7-03": {
+    "dur": 25.3,
+    "src": "audio/capsulas/m25l7-03.mp3",
+    "audio": 24.46
+  },
+  "m25l7-04": {
+    "dur": 28.6,
+    "src": "audio/capsulas/m25l7-04.mp3",
+    "audio": 27.74
+  },
+  "m25l7-05": {
+    "dur": 27.1,
+    "src": "audio/capsulas/m25l7-05.mp3",
+    "audio": 26.28
+  },
+  "m25l7-06": {
+    "dur": 26.7,
+    "src": "audio/capsulas/m25l7-06.mp3",
+    "audio": 25.9
+  },
+  "m25l8-01": {
+    "dur": 23.4,
+    "src": "audio/capsulas/m25l8-01.mp3",
+    "audio": 22.54
+  },
+  "m25l8-02": {
+    "dur": 22.3,
+    "src": "audio/capsulas/m25l8-02.mp3",
+    "audio": 21.43
+  },
+  "m25l8-03": {
+    "dur": 25.3,
+    "src": "audio/capsulas/m25l8-03.mp3",
+    "audio": 24.46
+  },
+  "m25l8-04": {
+    "dur": 24.6,
+    "src": "audio/capsulas/m25l8-04.mp3",
+    "audio": 23.71
+  },
+  "m25l8-05": {
+    "dur": 26.3,
+    "src": "audio/capsulas/m25l8-05.mp3",
+    "audio": 25.44
+  },
+  "m25l8-06": {
+    "dur": 28.0,
+    "src": "audio/capsulas/m25l8-06.mp3",
+    "audio": 27.17
   }
 };

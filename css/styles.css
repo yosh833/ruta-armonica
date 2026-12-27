@@ -1130,6 +1130,11 @@ table.mx { border-collapse: collapse; font-family: var(--mono); font-size: 0.8re
 .book-cover.v19 { --bc: #3d4f7a; }
 .book-cover.v20 { --bc: #8a5a1f; }
 .book-cover.v21 { --bc: #8a4f3d; }
+  .book-cover.v22 { --bc: #8a5a2f; }
+  .book-cover.v23 { --bc: #6f4a2a; }
+  .book-cover.v24 { --bc: #3f6f8a; }
+  .book-cover.v25 { --bc: #7a3f6d; }
+  .book-cover.v26 { --bc: #2f6b6f; }
 .book-card h3 { margin-bottom: 2px; font-size: 1.38rem; }
 .book-card .bc-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
 .book-card p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.7; }
@@ -1558,6 +1563,29 @@ table.mx { border-collapse: collapse; font-family: var(--mono); font-size: 0.8re
   .progress-stats { gap: 10px 12px; }
 }
 
+/* ---------- 14b. Widget de mástil de guitarra ---------- */
+.gw { display: flex; flex-direction: column; gap: 10px; }
+.gw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.gw-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.gw-select { flex: 1 1 200px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.85rem; }
+.gw-board { min-width: 0; }
+.gw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.gw-grid { display: grid; grid-template-columns: 64px repeat(13, minmax(30px, 1fr)); gap: 3px; min-width: 470px; align-items: center; }
+.gw-head, .gw-fret { height: 18px; }
+.gw-fret { text-align: center; font-size: 0.62rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gw-str { padding-right: 5px; text-align: right; font-size: 0.64rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.gw-cell { display: flex; align-items: center; justify-content: center; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2, rgba(120, 100, 80, 0.05)); color: var(--muted); font: inherit; font-size: 0.56rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
+.gw-cell:hover { border-color: var(--accent); color: var(--ink); }
+.gw-cell.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); font-weight: 800; }
+.gw-cell.hit { transform: scale(0.9); background: var(--accent); color: #fff; }
+@media (max-width: 480px) {
+  .gw-label { flex: 1 1 100%; }
+  .gw-select { flex: 1 1 auto; font-size: 0.8rem; }
+  .gw-grid { grid-template-columns: 56px repeat(13, minmax(29px, 1fr)); gap: 2px; min-width: 440px; }
+  .gw-cell { height: 27px; font-size: 0.54rem; }
+  .gw-str { font-size: 0.58rem; }
+}
+
 /* ---------- 15. Cápsulas animadas nativas ---------- */
 .capsule-host { margin: 0 0 28px; }
 .capsule { --cap-accent: var(--mc, #8a6f4d); --cap-gold: #e2b66d; --cap-ink: #f7eddd; --cap-muted: #cdbca4; position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); }
@@ -1724,6 +1752,59 @@ table.mx { border-collapse: collapse; font-family: var(--mono); font-size: 0.8re
 @media (prefers-reduced-motion: reduce) {
   .cap-anim, .cap-draw, .capsule-scene, .cap-dot, .cap-hbar { animation-delay: 0s !important; animation-duration: 0.01ms !important; }
   .cap-showcase .cap-acc-note, .cap-showcase .cap-acc-badge, .cap-showcase .cap-acc-badge span, .cap-showcase .cap-acc-arrow, .cap-showcase .cap-note-pre, .cap-showcase .cap-note-alt { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- 15b. Aula de guitarra: profesora y pizarra animada ---------- */
+.cap-class { position: relative; }
+.cap-class-top { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cap-class-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid rgba(226, 182, 109, 0.45); border-radius: 999px; background: rgba(226, 182, 109, 0.12); color: var(--cap-gold); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.cap-class-topic { color: var(--cap-muted); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.04em; }
+.cap-class-stage { position: relative; min-height: clamp(230px, 31vw, 286px); padding: 4px 0 0; }
+.cap-class-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 6px; background: linear-gradient(180deg, rgba(226, 182, 109, 0.14), rgba(60, 38, 20, 0.45)); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.8); }
+.cap-board { position: relative; display: flex; flex-direction: column; width: 74%; min-height: clamp(198px, 27vw, 244px); padding: max(12px, 1.1vw) max(12px, 1.2vw) 18px; border: 6px solid #7d522c; border-radius: 8px; background: radial-gradient(ellipse at 70% 20%, rgba(255, 255, 255, 0.06), transparent 55%), linear-gradient(145deg, #1f3c34, #172d27 60%, #1c362e); box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 16px 26px -16px rgba(0, 0, 0, 0.9); color: #f4efe2; }
+.cap-board::after { content: "♩ ♪ ♫"; position: absolute; right: 12px; bottom: 8px; color: rgba(244, 239, 226, 0.18); font-size: 0.62rem; letter-spacing: 0.25em; pointer-events: none; }
+.cap-board-inner { display: grid; flex: 1; min-height: 0; }
+.cap-pane { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; opacity: 0; transform: translateY(5px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.cap-pane-1 { opacity: 1; transform: none; }
+.capsule-scene.step-b2 .cap-pane-1 { opacity: 0; transform: translateY(-5px); }
+.capsule-scene.step-b2 .cap-pane-2 { opacity: 1; transform: none; }
+.capsule-scene.step-b3 .cap-pane-1, .capsule-scene.step-b3 .cap-pane-2 { opacity: 0; transform: translateY(-5px); }
+.capsule-scene.step-b3 .cap-pane-3 { opacity: 1; transform: none; }
+.cap-board-tray { position: absolute; left: 7%; right: 7%; bottom: -13px; height: 8px; border-radius: 0 0 7px 7px; background: linear-gradient(180deg, #8a5a2f, #5c3a1e); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); }
+.cap-board-tray i { position: absolute; top: -3px; width: 18px; height: 4px; border-radius: 2px; }
+.cap-board-tray i:nth-child(1) { left: 16%; background: #f3ead8; }
+.cap-board-tray i:nth-child(2) { left: 30%; width: 12px; background: #f0c674; }
+.cap-board-tray i:nth-child(3) { left: 42%; width: 14px; background: #f2a9a0; }
+.cap-teacher { position: absolute; right: -2%; bottom: 2px; z-index: 3; width: 30%; max-width: 178px; animation: capTeacherIdle 5.2s ease-in-out infinite; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.45)); }
+.cap-teacher-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cap-teacher-arm { transform-box: view-box; transform-origin: 52px 106px; animation: capTeacherArm 4.6s ease-in-out infinite; }
+.capsule-scene.step-b2 .cap-teacher-arm { animation: capTeacherArm2 3.4s ease-in-out infinite; }
+.capsule-scene.step-b3 .cap-teacher-arm { animation: capTeacherArm3 2.8s ease-in-out infinite; }
+.cap-class-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 13px; }
+.cb-kicker { color: #f0c674; font-size: 0.54rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.3; }
+.cb-title { color: #fbf4e4; font-family: var(--serif); font-size: clamp(1.15rem, 2.3vw, 1.6rem); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.cb-text { margin: 0; color: #d7e4d6; font-size: clamp(0.62rem, 1.1vw, 0.84rem); line-height: 1.42; }
+.cb-text strong, .cb-list strong { color: #fff7e6; }
+.cb-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.cb-list li { position: relative; padding-left: 12px; color: #d7e4d6; font-size: clamp(0.58rem, 1.05vw, 0.8rem); line-height: 1.4; }
+.cb-list li::before { content: "•"; position: absolute; left: 0; top: 0; color: #f0c674; }
+.cb-chips { display: flex; flex-wrap: wrap; gap: 4px 5px; }
+.cb-chip { display: inline-flex; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(244, 239, 226, 0.28); border-radius: 999px; background: rgba(244, 239, 226, 0.08); color: #f4efe2; font-size: clamp(0.52rem, 0.95vw, 0.7rem); font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.cb-note { margin: 0; color: #f0c674; font-size: 0.62rem; font-weight: 700; line-height: 1.35; }
+.cb-rule { height: 1px; background: linear-gradient(90deg, rgba(240, 198, 116, 0.55), transparent); }
+@keyframes capTeacherIdle { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(0.4deg); } }
+@keyframes capTeacherArm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+@keyframes capTeacherArm2 { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(-8deg); } }
+@keyframes capTeacherArm3 { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg); } }
+@media (max-width: 480px) {
+  .cap-class-stage { min-height: 238px; }
+  .cap-board { width: 74%; min-height: 204px; padding: 10px 9px 15px; border-width: 5px; }
+  .cap-teacher { width: 33%; right: -4%; }
+  .cap-class-topic { font-size: 0.56rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap-teacher, .cap-teacher-arm { animation: none !important; }
+  .cap-pane { transition-duration: 0.01ms !important; }
 }
 
 /* ---------- 16. Cápsula especial: la sexta aumentada que se abre ---------- */

@@ -1550,9 +1550,84 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /*  Guitarra: mástil interactivo                                       */
+  /* ------------------------------------------------------------------ */
+  function guitarra(el, props) {
+    const tuning = [40, 45, 50, 55, 59, 64]; // 6.ª a 1.ª cuerda (sonido real)
+    const stringNames = ["6.ª · Mi", "5.ª · La", "4.ª · Re", "3.ª · Sol", "2.ª · Si", "1.ª · Mi"];
+    const names = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
+    const presets = [
+      { id: "cmaj", name: "Do mayor (tríada)", notes: [48, 52, 55, 60], kind: "chord" },
+      { id: "amin", name: "La menor (tríada)", notes: [45, 48, 52, 57], kind: "chord" },
+      { id: "gmaj", name: "Sol mayor (tríada)", notes: [43, 47, 50, 55], kind: "chord" },
+      { id: "emin", name: "Mi menor (tríada)", notes: [40, 43, 47, 52], kind: "chord" },
+      { id: "dmaj", name: "Re mayor (tríada)", notes: [38, 42, 45, 50], kind: "chord" },
+      { id: "fmaj", name: "Fa mayor (tríada)", notes: [41, 45, 48, 53], kind: "chord" },
+      { id: "g7", name: "Sol7 (dominante)", notes: [43, 47, 50, 53], kind: "chord" },
+      { id: "d7", name: "Re7 (dominante)", notes: [38, 42, 45, 48], kind: "chord" },
+      { id: "e7", name: "Mi7 (dominante)", notes: [40, 44, 47, 50], kind: "chord" },
+      { id: "a7", name: "La7 (dominante)", notes: [45, 49, 52, 55], kind: "chord" },
+      { id: "cmaj7", name: "Do maj7", notes: [48, 52, 55, 59], kind: "chord" },
+      { id: "dm7", name: "Re m7", notes: [38, 41, 45, 48], kind: "chord" },
+      { id: "am7", name: "La m7", notes: [45, 48, 52, 55], kind: "chord" },
+      { id: "cmajor", name: "Escala de Do mayor", notes: [48, 50, 52, 53, 55, 57, 59, 60], kind: "scale" },
+      { id: "aminor", name: "Escala de La menor natural", notes: [45, 47, 48, 50, 52, 53, 55, 57], kind: "scale" },
+      { id: "aharm", name: "Escala de La menor armónica", notes: [45, 47, 48, 50, 52, 53, 56, 57], kind: "scale" },
+      { id: "ephryg", name: "Escala de Mi frigio", notes: [40, 41, 43, 45, 47, 48, 50, 52], kind: "scale" }
+    ];
+    el.innerHTML = `<div class="gw">
+      <div class="gw-bar">
+        <label class="gw-label" for="gw-sel">Acorde o escala</label>
+        <select class="gw-select" id="gw-sel">${presets.map((p, i) => `<option value="${i}">${p.name}</option>`).join("")}</select>
+        <button type="button" class="btn sm gw-play">Escuchar</button>
+      </div>
+      <div class="gw-board"></div>
+      <p class="w-hint">Pulsa cualquier traste para oír la nota. Las notas resaltadas pertenecen al acorde o escala seleccionados; el 0 es la cuerda al aire. Desliza el mástil para ver más trastes.</p>
+    </div>`;
+    const sel = $(".gw-select", el);
+    const board = $(".gw-board", el);
+    const current = () => presets[Number(sel.value) || 0];
+    function draw() {
+      const p = current();
+      const pcs = new Set(p.notes.map(m => ((m % 12) + 12) % 12));
+      let html = '<div class="gw-scroll"><div class="gw-grid">';
+      html += '<div class="gw-head"></div>' + Array.from({ length: 13 }, (_, f) => `<div class="gw-fret">${f}</div>`).join("");
+      for (let s = 5; s >= 0; s--) {
+        html += `<div class="gw-str">${stringNames[s]}</div>`;
+        for (let f = 0; f <= 12; f++) {
+          const midi = tuning[s] + f;
+          const pc = ((midi % 12) + 12) % 12;
+          const on = pcs.has(pc);
+          html += `<button type="button" class="gw-cell${on ? " on" : ""}" data-midi="${midi}" aria-label="${stringNames[s]}, traste ${f}: ${names[pc]}"><span>${names[pc]}</span></button>`;
+        }
+      }
+      html += "</div></div>";
+      board.innerHTML = html;
+      $$(".gw-cell", board).forEach(btn => btn.addEventListener("click", () => {
+        const m = Number(btn.dataset.midi);
+        try { if (S && S.ensure) S.ensure(); if (S && S.chord) S.chord([m], { dur: 0.9, vel: 0.55 }); } catch (e) {}
+        btn.classList.add("hit");
+        setTimeout(() => btn.classList.remove("hit"), 220);
+      }));
+    }
+    function listen() {
+      const p = current();
+      try {
+        if (S && S.ensure) S.ensure();
+        if (!S) return;
+        if (p.kind === "chord") S.chord(p.notes, { dur: 2.0, vel: 0.45 });
+        else S.seq(p.notes, { step: 0.3, dur: 0.42, vel: 0.45 });
+      } catch (e) {}
+    }
+    sel.addEventListener("change", () => { draw(); listen(); });
+    $(".gw-play", el).addEventListener("click", listen);
+    draw();
+  }
+
+  /* ------------------------------------------------------------------ */
   /*  Montaje                                                            */
   /* ------------------------------------------------------------------ */
-  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta, contrapunto, fuga, generos, jazz };
+  const registry = { explorador, constructor, intervalos, progresiones, circulo, entrenamiento, especies, matriz, conjuntos, formas, orquesta, contrapunto, fuga, generos, jazz, guitarra };
   function mountAll(root) {
     $$("[data-widget]", root).forEach(holder => {
       if (holder.dataset.mounted === "1") return;

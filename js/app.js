@@ -57,12 +57,12 @@
     },
     {
       id: "p4", roman: "IV", color: "#b0622c",
-      name: "Orquestación, repertorios, jazz y creación",
-      short: "Orquestación, jazz y creación",
-      tagline: "Llevar la música a la orquesta, al jazz, a la canción y al arreglo.",
-      description: "La música en su contexto y en la práctica: orquestación según Piston, música venezolana y latinoamericana (Lengwinat, Alirio Díaz, Gómez y Rodríguez), armonía del jazz de Berklee, composición y arreglo musical del material a la partitura y composición y arreglo de música popular con el método de Alchourrón.",
-      certText: "por completar las lecciones y los módulos del Periodo IV, dedicados a la orquestación, a la música venezolana y latinoamericana, a la armonía del jazz de Berklee y a la composición y el arreglo general y de música popular.",
-      modules: ["m14", "m18", "m20", "m21", "m22"]
+      name: "Orquestación, repertorios, guitarra, jazz y creación",
+      short: "Orquestación, guitarra, jazz y creación",
+      tagline: "Llevar la música a la orquesta, a la guitarra, al jazz, a la canción y al arreglo.",
+      description: "La música en su contexto y en la práctica: orquestación según Piston, música venezolana y latinoamericana (Lengwinat, Alirio Díaz, Gómez y Rodríguez), armonía del jazz de Berklee, composición y arreglo musical del material a la partitura, composición y arreglo de música popular con el método de Alchourrón y el itinerario de guitarra clásica (tres módulos: técnica y armonía en el mástil, repertorio y análisis, y composición por estilos).",
+      certText: "por completar las lecciones y los módulos del Periodo IV, dedicados a la orquestación, a la música venezolana y latinoamericana, a la armonía del jazz de Berklee, a la composición y el arreglo general y de música popular, y a la guitarra clásica: su armonía, su repertorio y la composición para el instrumento.",
+      modules: ["m14", "m18", "m20", "m21", "m22", "m23", "m24", "m25"]
     }
   ];
   PERIODS.forEach(p => {
@@ -101,7 +101,8 @@
     { id: "contrapunto", name: "Taller de contrapunto (especies)", icon: "♯", desc: "Construye líneas de 1.ª, 2.ª y 3.ª especie sobre un cantus firmus en modo dórico, escúchalas y recibe correcciones automáticas.", w: "contrapunto", props: {} },
     { id: "fuga", name: "Práctica de fuga", icon: "§", desc: "Ocho preguntas al azar sobre sujeto, respuesta, contrasujeto, exposición, divertimentos, estrechos y pedal para dominar la fuga.", w: "fuga", props: {} },
     { id: "generos", name: "Práctica de géneros venezolanos y latinoamericanos", icon: "♫", desc: "Pon a prueba joropos, gaitas, carnaval, música no bailada y especies de América Latina con preguntas al azar.", w: "generos", props: {} },
-    { id: "jazz", name: "Práctica de armonía del jazz", icon: "♭", desc: "Ocho preguntas al azar sobre funciones, tensiones, dominantes secundarias, SubV, intercambio modal, blues, voicings y resoluciones en el jazz.", w: "jazz", props: {} }
+    { id: "jazz", name: "Práctica de armonía del jazz", icon: "♭", desc: "Ocho preguntas al azar sobre funciones, tensiones, dominantes secundarias, SubV, intercambio modal, blues, voicings y resoluciones en el jazz.", w: "jazz", props: {} },
+    { id: "guitarra", name: "Mástil de guitarra", icon: "♯", desc: "Explora el mástil de la guitarra: escucha cada nota, visualiza acordes y escalas por todo el registro y relaciona posiciones con armonía.", w: "guitarra", props: {} }
   ];
 
   const FUENTES = [
@@ -251,7 +252,43 @@
       desc: "Tratado de composición y arreglo de música popular en 29 lecciones y tres partes. El Curso básico trabaja armonía (sonido, intervalos armónicos, acordes, cifrado, centros y funciones tonales, seis tipos de acordes, agrupamientos, modulación, escalas y escalas-acordes), melodía (análisis melódico, dentro/fuera de la armonía, movimiento melódico, desarrollo motívico y elaboración melódica) y contrapunto. La Composición estudia la forma, la letra, la música para letra, la letra para melodía, la música para una letra y los detalles finales. Los Arreglos recorren la escritura a dos, tres, cuatro y cinco partes (bloque, cerrada, semiabierta, abierta, armonía tradicional), la rearmonización, la instrumentación (saxos, metales, maderas, cuerdas, sección rítmica, otros instrumentos), la orquestación (formaciones, cuerdas, doblajes, fusión de timbres, melodía con contracanto, voces), el arreglo múltiple o popurrí, el procedimiento de escritura y el trabajo posterior: copias, ensayo, grabación y mezcla.",
       note: "Es la fuente principal del Módulo 22 («Composición y arreglo de música popular: el método de Alchourrón») y complementa el Módulo 21. El PDF local de la carpeta «nuevo» está corrupto/truncado; el contenido se trabajó a partir de la edición de 106 páginas publicada en Scribd (enlace aportado por el usuario), resumida y reorganizada didácticamente.",
       chapters: "3 partes · 29 lecciones + apéndice", link: "#/ruta"
+    },
+    {
+      id: "sor", cls: "v22", kind: "Guitarra clásica · Método", title: "Méthode complète pour la guitare", author: "Fernando Sor",
+      meta: "París · 1830 · dominio público · referencia externa (sin PDF local)", file: null,
+      desc: "Método y escuela de la guitarra clásica. Sor ordena la afinación, la lectura, la digitación, los acordes, las escalas, los estudios y la composición para guitarra, con una atención constante a la claridad de la melodía, al bajo y al buen gusto. Sus estudios y piezas breves son modelo de escritura idiomática y de equilibrio entre técnica y música.",
+      note: "Fuente principal de los módulos 23–25: lectura, textura, voicings, cadencias, estudios y composición de estilo clásico.",
+      chapters: "Método y estudios", link: "#/ruta"
+    },
+    {
+      id: "aguado", cls: "v23", kind: "Guitarra clásica · Método", title: "Método completo de guitarra", author: "Dionisio Aguado",
+      meta: "Madrid · 1843 · dominio público · referencia externa (sin PDF local)", file: null,
+      desc: "Tratado y método de guitarra del clasicismo español. Aguado sistematiza la digitación, la igualdad de sonido, el uso del pulgar, los arpegios, las escalas y los estudios, prestando especial atención a la independencia de las voces y a la calidad del sonido. Sus indicaciones técnicas siguen siendo referencia en la pedagogía guitarrística.",
+      note: "Aporta el trabajo de digitación, independencia de voces y texto claro de los módulos 23–24.",
+      chapters: "Método y estudios", link: "#/ruta"
+    },
+    {
+      id: "carcassi", cls: "v24", kind: "Guitarra clásica · Método", title: "Méthode complète pour la guitare · Estudios op. 60", author: "Matteo Carcassi",
+      meta: "París · 1836 · dominio público · referencia externa (sin PDF local)", file: null,
+      desc: "Método progresivo de guitarra y colección de estudios op. 60. Carcassi organiza la técnica en etapas —posiciones abiertas, arpegios, cejillas, cambios de posición— con texturas claras y armonías tonales sencillas, ampliadas por alguna dominante secundaria o giro expresivo. Es una de las puertas de entrada al repertorio romántico de la guitarra.",
+      note: "Fuente de los talleres de textura, arpegios y estudios progresivos de los módulos 23–25.",
+      chapters: "Método y 25 estudios op. 60", link: "#/ruta"
+    },
+    {
+      id: "tarrega", cls: "v25", kind: "Guitarra clásica · Romanticismo", title: "Obras y estudios para guitarra", author: "Francisco Tárrega",
+      meta: "Siglo XIX–1909 · dominio público · referencia externa (sin PDF local)", file: null,
+      desc: "Preludios, estudios, obras breves y transcripciones que renovaron la guitarra romántica. Tárrega amplía el vocabulario expresivo del instrumento —portamento, armónicos, tremolo, matices de timbre— y enriquece la armonía con cromatismos, dominantes secundarias, préstamos modales y giros españoles. Su obra es puente entre el siglo XIX y la guitarra de concierto del siglo XX.",
+      note: "Modelo de expresión, color y armonía romántica en los módulos 23–25.",
+      chapters: "Preludios, estudios y transcripciones", link: "#/ruta"
+    },
+    {
+      id: "brouwer", cls: "v26", kind: "Guitarra · Siglo XX y creación", title: "Obras para guitarra y escritos sobre el instrumento", author: "Leo Brouwer",
+      meta: "Cuba · 1939 · referencia bibliográfica y de repertorio (sin reproducción de partituras)", file: null,
+      desc: "La obra y el pensamiento de Leo Brouwer ocupan un lugar central en la guitarra contemporánea. Sus composiciones exploran la anacrusa, el silencio, el ostinato, las microformas, los ritmos cubanos, los acordes por cuartas y las técnicas extendidas; sus escritos y su labor como intérprete y director reflexionan sobre la identidad, la técnica y la creación para guitarra.",
+      note: "Fuente de los talleres de composición contemporánea y de análisis del repertorio del siglo XX en los módulos 24 y 25.",
+      chapters: "Obras y escritos", link: "#/ruta"
     }
+
   ];
 
   /* ------------------------------------------------------------------ */
@@ -443,7 +480,8 @@
     contrapunto: { icon: "♯", tag: "Taller de especies" },
     fuga: { icon: "§", tag: "Práctica de fuga" },
     generos: { icon: "♫", tag: "Géneros y regiones" },
-    jazz: { icon: "♭", tag: "Armonía del jazz" }
+    jazz: { icon: "♭", tag: "Armonía del jazz" },
+    guitarra: { icon: "♯", tag: "Explora el mástil" }
   };
   const NOTE_META = {
     clave: { title: "Idea clave", icon: "★" }, ojo: { title: "Cuidado con esto", icon: "!" },
@@ -565,7 +603,7 @@
             <span class="hero-logo"><img src="logo.png" alt="UNEARTE" width="544" height="367"></span>
           </div>
           <h1>Armonía y Contrapunto:<br><em>de la tríada al siglo XX</em></h1>
-          <p>Una ruta completa de aprendizaje construida a partir de veintiuna obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación, jazz, composición y arreglo, música popular y músicas venezolana y latinoamericana— organizada en cuatro periodos con certificados simbólicos de culminación y un perfil de egreso que resume lo que serás capaz de hacer. Incluye la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
+          <p>Una ruta completa de aprendizaje construida a partir de veintiséis obras de referencia —tratados de armonía, contrapunto, formas musicales, orquestación, jazz, composición y arreglo, música popular y músicas venezolana y latinoamericana— organizada en cuatro periodos con certificados simbólicos de culminación y un perfil de egreso que resume lo que serás capaz de hacer. Incluye la teoría esencial, partituras que suenan, laboratorios para experimentar, ejercicios resueltos y evaluaciones.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#/leccion/${(next || ALL_LESSONS[0]).id}">${o.done ? "Continuar la ruta" : "Comenzar la ruta"} ${ICON.arrowRight}</a>
             <a class="btn ghost" href="#/ruta">Explorar el programa</a>
@@ -619,12 +657,12 @@
       <div class="section-head"><div><h2>Cómo funciona</h2><p>Cada lección está pensada para leerse, escucharse y practicarse.</p></div></div>
       <div class="steps-grid">
         <div class="step-card"><span class="n">1</span><h3>Comprende lo esencial</h3><p>Objetivos claros, teoría seleccionada de los textos y avisos sobre los errores frecuentes. Sin relleno.</p></div>
-        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Las cápsulas animadas de los Módulos 00–10 resumen cada lección con voz y movimiento; los laboratorios te dejan manipular la teoría.</p></div>
+        <div class="step-card"><span class="n">2</span><h3>Escucha y experimenta</h3><p>Los ejemplos se reproducen con sonido de piano y las partituras se dibujan al instante. Las cápsulas animadas de los Módulos 00–10 y 23–25 resumen cada lección con voz y movimiento; los laboratorios te dejan manipular la teoría.</p></div>
         <div class="step-card"><span class="n">3</span><h3>Resuelve y compruébate</h3><p>Ejercicios prácticos con pistas y soluciones, más un repaso de tres preguntas por lección con retroalimentación inmediata.</p></div>
         <div class="step-card"><span class="n">4</span><h3>Aplica y cierra</h3><p>Cada módulo propone un proyecto práctico. Al completar cada periodo obtienes un certificado simbólico y al final te esperan el perfil de egreso, el examen y tu cuaderno de apuntes.</p></div>
       </div>
 
-      <div class="section-head"><div><h2>Veintiuna obras, una ruta</h2><p>El programa está trazado sobre veintiuna obras de referencia: los tratados de armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición y arreglo de música popular y música venezolana y latinoamericana que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
+      <div class="section-head"><div><h2>Veintiséis obras, una ruta</h2><p>El programa está trazado sobre veintiséis obras de referencia: los tratados de armonía, contrapunto, formas musicales, orquestación, armonía del jazz, composición y arreglo de música popular y música venezolana y latinoamericana que acompañan a esta aplicación.</p></div><a class="btn sm ghost" href="#/fuentes">Ver fuentes y mapa ${ICON.arrowRight}</a></div>
       <div class="sources-strip">
         ${FUENTES.map(f => `<div class="source-mini"><b>${esc(f.title)}</b><span>${esc(f.author)} · ${esc(f.chapters)}</span></div>`).join("")}
       </div>
@@ -699,7 +737,7 @@
       <div>
         <div class="eyebrow">Cierre del curso</div>
         <h2>${cComplete ? "Has completado toda la ruta" : "Al completar los cuatro periodos"}</h2>
-        <p>${cComplete ? "Ya puedes consultar tu perfil de egreso y tu certificado simbólico del curso completo." : "El recorrido completo abarca 23 módulos, 163 lecciones y aproximadamente 77 horas de estudio. Al terminar podrás consultar tu perfil de egreso y obtener el certificado simbólico del curso completo."}</p>
+        <p>${cComplete ? "Ya puedes consultar tu perfil de egreso y tu certificado simbólico del curso completo." : "El recorrido completo abarca ${MODULES.length} módulos, ${ALL_LESSONS.length} lecciones y aproximadamente ${Math.round(TOTAL_MINUTES / 60)} horas de estudio. Al terminar podrás consultar tu perfil de egreso y obtener el certificado simbólico del curso completo."}</p>
         <div class="rp-meta">
           <span class="chip">${cs.done}/${cs.total} lecciones</span>
           <span class="chip">${PERIODS.filter(p => targetComplete(p)).length}/${PERIODS.length} periodos completos</span>
@@ -1504,7 +1542,7 @@
   /* ------------------------------------------------------------------ */
   function viewFuentes() {
     const books = FUENTES.map(f => `<article class="book-card">
-      <div class="book-cover ${f.cls}"><div><div class="bc-kicker">${esc(f.kind)}</div><div class="bc-title">${esc(f.title)}</div></div><div><div class="bc-author">${esc(f.author)}</div><div class="bc-author" style="opacity:.7;font-size:.72rem">Archivo: ${esc(f.file)}</div></div></div>
+      <div class="book-cover ${f.cls}"><div><div class="bc-kicker">${esc(f.kind)}</div><div class="bc-title">${esc(f.title)}</div></div><div><div class="bc-author">${esc(f.author)}</div><div class="bc-author" style="opacity:.7;font-size:.72rem">${f.file ? "Archivo: " + esc(f.file) : "Referencia externa (sin PDF local)"}</div></div></div>
       <div>
         <h3>${esc(f.title)}</h3>
         <div class="bc-meta">${esc(f.author)} · ${esc(f.meta)}</div>
